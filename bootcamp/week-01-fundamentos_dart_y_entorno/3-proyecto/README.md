@@ -3,6 +3,12 @@
 > Un programa de línea de comandos, en Dart puro (sin Flutter todavía), que modela y lista los
 > elementos de tu dominio asignado, simulando una carga asíncrona.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Integrar todo lo aprendido esta semana — null safety, colecciones, funciones, POO con mixins y

@@ -3,6 +3,12 @@
 > Extiende la pantalla de semana 2 con navegación real: dos tabs persistentes (Lista / Acerca
 > de) vía `ShellRoute`, y una pantalla de detalle alcanzable por `id` vía `/items/:id`.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Integrar `MaterialApp.router`, `ShellRoute` con bottom nav, y navegación lista→detalle con

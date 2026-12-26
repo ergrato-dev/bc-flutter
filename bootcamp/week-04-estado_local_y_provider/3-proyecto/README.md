@@ -3,6 +3,12 @@
 > Extiende la navegación de semana 3 con estado compartido real: marca/desmarca elementos como
 > favoritos desde la lista o el detalle, y ve el contador actualizarse en el `AppBar`.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Integrar `ChangeNotifier` + `ChangeNotifierProvider` + `context.watch`/`context.read` en una

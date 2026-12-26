@@ -2,6 +2,12 @@
 
 > 🚧 **Contenido en desarrollo.** Usa el prompt `nuevo-proyecto` para generar el proyecto completo.
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Implementar los conceptos de **CI/CD** aplicados a tu dominio asignado.
