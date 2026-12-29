@@ -16,6 +16,8 @@
 
 ---
 
+> 🚧 **En construcción: 15 de 19 semanas publicadas.** Hoy están disponibles las semanas 01 a 15; el resto está pendiente y su temario puede cambiar.
+
 ## 📋 Descripción
 
 Bootcamp intensivo de **19 semanas (~4.75 meses)** enfocado en **Dart y Flutter** para construir aplicaciones móviles multiplataforma modernas. Diseñado para llevar a desarrolladores con **conocimientos básicos de programación (POO)** — sin experiencia previa en Dart — hasta **Desarrollador Flutter Junior**, con énfasis en código limpio, arquitectura escalable y apps listas para producción.

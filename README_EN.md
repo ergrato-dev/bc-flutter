@@ -16,6 +16,8 @@
 
 ---
 
+> 🚧 **Under construction: 15 of 19 weeks published.** Weeks 01 to 15 are available today; the rest are pending and their syllabus may change.
+
 ## 📋 Description
 
 Intensive **19-week (~4.75 months)** bootcamp focused on **Dart and Flutter** for building modern cross-platform mobile applications. Designed to take developers with **basic OOP programming knowledge** — no prior Dart experience required — to **Junior Flutter Developer**, with an emphasis on clean code, scalable architecture, and production-ready apps.
