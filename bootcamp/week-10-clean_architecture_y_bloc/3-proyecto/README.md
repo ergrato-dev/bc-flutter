@@ -9,7 +9,10 @@
 ## 🎯 Objetivo
 
 Migrar el proyecto de semana 9 a Clean Architecture (features/domain/data/presentation) y de
-Riverpod a Bloc/Cubit — sin cambiar el comportamiento visible de la app.
+Riverpod a Bloc/Cubit, conservando lista, favoritos, formulario, cache y login.
+
+> 📌 Para que te concentres en la arquitectura, el código inicial no trae el perfil ni la renovación de la sesión de
+> semana 9.
 
 ## 📋 Tu Dominio Asignado
 
@@ -27,6 +30,7 @@ Igual que semanas 6-9: `jsonplaceholder.typicode.com` para tus datos de dominio,
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -55,8 +59,10 @@ case, `emit()` del estado final — ver teoría 03.
 
 1. App funcional en emulador/simulador iOS y/o Android
 2. Estructura `features/<feature>/{domain,data,presentation}` respetada
-3. README actualizado con descripción de tu implementación
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

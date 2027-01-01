@@ -15,6 +15,8 @@ import 'create_item_state.dart';
 class CreateItemCubit extends Cubit<CreateItemState> {
   CreateItemCubit(this._createItem) : super(const CreateItemIdle());
 
+  // Borra la siguiente línea cuando completes los TODOs.
+  // ignore: unused_field
   final CreateItem _createItem;
 
   Future<void> submit(Item item) async {

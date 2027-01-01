@@ -65,8 +65,7 @@ getIt<Dio>(instanceName: 'itemsDio')
 
 ### 4. Orden de registro: de afuera hacia adentro
 
-`injection_container.dart` registra en este orden — cada línea puede depender solo de líneas
-**anteriores**:
+`injection_container.dart` registra en este orden, de modo que cada grupo usa solo los anteriores:
 
 1. **Externos**: `Dio`, `Box`, `SharedPreferences`, `FlutterSecureStorage`
 2. **Datasources**: usan los externos
@@ -75,7 +74,12 @@ getIt<Dio>(instanceName: 'itemsDio')
 5. **Cubits**: usan los use cases
 
 Este orden **es** la regla de dependencia de Clean Architecture (teoría 01), aplicada al momento
-de construcción en vez de al momento de import.
+de construcción en vez de al momento de import. Con `registerLazySingleton()` el código funcionaría en otro orden,
+porque nada se construye hasta que alguien lo pide; con `registerSingleton()`, no. Mantenerlo hace que un registro
+fuera de lugar salte a la vista.
+
+En un test, `getIt.reset()` vacía el registro y `getIt.allowReassignment = true` permite cambiar una fuente de datos
+remota por una falsa sin tocar el resto del árbol. Así funciona `test/widget_test.dart` del proyecto.
 
 ### 5. Instancias async — `Box` y `SharedPreferences`
 
@@ -84,7 +88,7 @@ de construcción en vez de al momento de import.
 de llamar a `initDependencies()`, y las pasa como parámetros ya resueltos:
 
 ```dart
-final itemsBox = await Hive.openBox('items_cache');
+final itemsBox = await Hive.openBox<dynamic>('items_cache');
 final prefs = await SharedPreferences.getInstance();
 await initDependencies(itemsBox: itemsBox, prefs: prefs);
 ```

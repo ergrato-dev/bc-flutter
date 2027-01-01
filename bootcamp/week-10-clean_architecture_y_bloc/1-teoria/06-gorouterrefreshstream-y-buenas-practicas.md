@@ -27,8 +27,7 @@ antes, así que este proyecto usa la alternativa que la teoría 05 de semana 9 d
 ```dart
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {
-    notifyListeners();
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
+    _subscription = stream.listen((_) => notifyListeners());
   }
 
   late final StreamSubscription<dynamic> _subscription;
@@ -81,6 +80,9 @@ directa.
 - **Una entidad de domain nunca tiene `fromJson`/`toJson`** — esa responsabilidad es siempre del
   modelo (`data/models/`). Si una entidad empieza a necesitar serialización, es porque algo se
   está colando desde la capa exterior.
+- **Al cerrar sesión, limpia también la memoria** — un Cubit que vive toda la app conserva su estado tras el logout.
+  El repository de `auth` borra lo guardado en el dispositivo, y `main.dart` recarga `FavoritesCubit` con un
+  `BlocListener`; sin eso, el siguiente usuario vería los favoritos del anterior.
 - **`get_it` se configura en un solo lugar** (`core/di/injection_container.dart`) — nunca
   registres una dependencia dentro de un widget o un Cubit.
 

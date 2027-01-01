@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -34,10 +35,16 @@ class CounterCubit extends Cubit<int> {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: el `import` y la clase.
+
+El ejercicio trae un test que comprueba el resultado. Falla hasta que termines los tres pasos:
+
+```bash
+flutter test
+```
 
 > 💡 `state` dentro de un Cubit siempre es el valor actual — `emit(state + 1)` calcula el
-> siguiente estado a partir del actual, igual que `state = state + 1` en un `StateNotifier` de
+> siguiente estado a partir del actual, igual que `state = state + 1` en un `Notifier` de
 > Riverpod.
 
 ---
@@ -45,33 +52,44 @@ class CounterCubit extends Cubit<int> {
 ## Paso 2: BlocProvider + BlocBuilder
 
 ```dart
-BlocProvider(
+// En MyApp:
+home: BlocProvider(
   create: (context) => CounterCubit(),
-  child: Scaffold(
-    body: Center(
-      child: BlocBuilder<CounterCubit, int>(
-        builder: (context, count) => Text('$count'),
+  child: const HomeScreen(),
+),
+```
+
+```dart
+// En HomeScreen.build():
+Scaffold(
+  body: Center(
+    child: BlocBuilder<CounterCubit, int>(
+      builder: (context, count) => Text('$count'),
+    ),
+  ),
+  floatingActionButton: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      FloatingActionButton(
+        onPressed: () => context.read<CounterCubit>().decrement(),
+        child: const Icon(Icons.remove),
       ),
-    ),
-    floatingActionButton: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FloatingActionButton(
-          onPressed: () => context.read<CounterCubit>().decrement(),
-          child: const Icon(Icons.remove),
-        ),
-        const SizedBox(width: 12),
-        FloatingActionButton(
-          onPressed: () => context.read<CounterCubit>().increment(),
-          child: const Icon(Icons.add),
-        ),
-      ],
-    ),
+      const SizedBox(width: 12),
+      FloatingActionButton(
+        onPressed: () => context.read<CounterCubit>().increment(),
+        child: const Icon(Icons.add),
+      ),
+    ],
   ),
 )
 ```
 
-**Descomenta la sección `PASO 2`** y reemplaza el `body` de `HomeScreen` por este árbol.
+> ⚠️ **`BlocProvider` va por encima de `HomeScreen`, no dentro de su `build()`.** `context.read()` busca hacia arriba
+> desde el widget dueño de ese `context`. Si `HomeScreen` creara el provider en su propio `build()`, los botones
+> lanzarían `ProviderNotFoundException` al tocarlos.
+
+**Resuelve los bloques `PASO 2`**: en `MyApp` y en `HomeScreen.build()` borra la línea marcada con
+`Quita esta línea` y descomenta el código. Deja comentados los dos bloques del `PASO 3`, que van en medio.
 
 ✅ **Verifica**: los botones +/- deben cambiar el número en pantalla.
 
@@ -88,11 +106,11 @@ BlocListener<CounterCubit, int>(
       );
     }
   },
-  child: /* el BlocProvider del PASO 2 */,
+  child: Center(/* el mismo del PASO 2 */),
 )
 ```
 
-**Descomenta la sección `PASO 3`** y envuelve el árbol del PASO 2 con este `BlocListener`.
+**Descomenta los dos bloques `PASO 3`**: abren y cierran un `BlocListener` alrededor del `Center`, dentro del `body`.
 
 ✅ **Verifica**: al llegar a 5 (presionando "+" cinco veces), debe aparecer un `SnackBar` — una
 sola vez, no en cada rebuild.

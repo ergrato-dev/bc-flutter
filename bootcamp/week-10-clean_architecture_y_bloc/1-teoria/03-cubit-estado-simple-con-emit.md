@@ -13,7 +13,7 @@ Al finalizar este archivo, comprenderás:
 ### 1. Cubit — la unidad más simple de flutter_bloc
 
 Un `Cubit<State>` mantiene un estado y lo cambia llamando a `emit()` desde dentro de sus propios
-métodos — sin clases de evento, sin `mapEventToState`. Es la traducción más directa de lo que ya
+métodos — sin clases de evento. Es la traducción más directa de lo que ya
 sabías hacer con Riverpod:
 
 ```dart
@@ -80,8 +80,9 @@ class ItemsError extends ItemsState {
 
 `sealed class` (Dart 3) obliga al compilador a exigirte cubrir todos los casos en un `switch` —
 si agregas un nuevo estado y olvidas manejarlo en la UI, no compila. `Equatable` te da `==` y
-`hashCode` automáticos por `props` — sin esto, dos instancias de `ItemsLoaded` con la misma
-lista se considerarían distintas, y Bloc no reconstruiría la UI de forma óptima.
+`hashCode` automáticos por `props`. Importa porque Bloc **ignora** un `emit()` con un estado igual al actual: dos
+`ItemsError` con el mismo mensaje cuentan como el mismo estado y la UI no se reconstruye en vano. Si alguna vez un
+`BlocListener` no reacciona, revisa primero si emitiste dos veces el mismo estado.
 
 ### 3. Consumir un Cubit desde la UI
 
@@ -117,10 +118,15 @@ MultiBlocProvider(
 )
 ```
 
-`BlocProvider.value()` expone una instancia **ya creada** (por `get_it`, ver teoría 05) — a
-diferencia de `BlocProvider(create: (context) => Cubit())`, que crearía una instancia nueva cada
-vez que el provider se reconstruye. Como este proyecto quiere un solo `ItemsCubit` para toda la
-sesión (igual que `keepAlive: true` en Riverpod), `.value()` es la opción correcta.
+La diferencia está en quién es dueño del Cubit:
+
+- `BlocProvider(create: ...)` lo crea una vez y llama a su `close()` cuando el widget sale del árbol. Es la opción
+  habitual para un Cubit que pertenece a una pantalla.
+- `BlocProvider.value()` expone uno que **ya existe** y nunca lo cierra. Aquí lo creó `get_it` (teoría 05) y dura toda
+  la sesión, igual que un provider con `keepAlive: true` en Riverpod.
+
+> ⚠️ `context.read()` y `BlocBuilder` buscan el Cubit **hacia arriba**. El provider tiene que estar por encima del widget
+> que lo usa; si lo creas en el `build()` de ese mismo widget, obtienes `ProviderNotFoundException`.
 
 ## ✅ Checklist de Verificación
 

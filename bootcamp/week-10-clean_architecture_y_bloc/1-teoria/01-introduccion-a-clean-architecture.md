@@ -35,14 +35,12 @@ de quién.
 > Las dependencias de código fuente solo pueden apuntar hacia adentro.
 
 `domain` es el centro — no importa `package:dio`, no importa `package:hive_ce_flutter`, no
-importa `package:flutter/material.dart`. Es Dart puro. `data` implementa lo que `domain` exige
+importa `package:material_ui/material_ui.dart`. Es Dart puro. `data` implementa lo que `domain` exige
 (`ItemsRepository`), pero `domain` nunca importa nada de `data`. `presentation` solo conoce
 `domain` (entidades y use cases) — nunca instancia un `Dio` ni abre un `Box` directamente.
 
-```
-presentation  →  domain  ←  data
-   (Cubits)      (centro)   (Dio, Hive, SharedPreferences...)
-```
+Las flechas de `presentation` y de `data` apuntan las dos hacia `domain`, y ninguna sale de él. Verás el diagrama
+completo en la [teoría 02](02-estructura-de-capas-domain-data-presentation.md).
 
 Esto es lo que ya practicaste sin nombrarlo así: `ItemsRepository` (contrato) vive separado de
 `DioItemsRepository`/`CachedItemsRepository` (implementación) desde semana 6 — Clean Architecture

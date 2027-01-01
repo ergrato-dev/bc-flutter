@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -42,7 +43,7 @@ class CounterDecremented extends CounterEvent {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: el `import` de Equatable y los eventos.
 
 > 💡 Un evento describe **qué pasó** ("el usuario pidió incrementar"), no **qué hacer** — esa
 > lógica vive en el handler del Bloc, no en el evento.
@@ -60,7 +61,7 @@ class CounterBloc extends Bloc<CounterEvent, int> {
 }
 ```
 
-**Descomenta la sección `PASO 2`**.
+**Descomenta los dos bloques `PASO 2`**: el `import` de flutter_bloc y la clase.
 
 `on<CounterIncremented>(...)` registra el handler **una sola vez**, en el constructor — cada vez
 que llegue un evento de ese tipo, Bloc ejecuta ese handler automáticamente.
@@ -70,33 +71,40 @@ que llegue un evento de ese tipo, Bloc ejecuta ese handler automáticamente.
 ## Paso 3: BlocProvider + disparar eventos con .add()
 
 ```dart
-BlocProvider(
+// En MyApp:
+home: BlocProvider(
   create: (context) => CounterBloc(),
-  child: Scaffold(
-    body: Center(
-      child: BlocBuilder<CounterBloc, int>(
-        builder: (context, count) => Text('$count'),
+  child: const HomeScreen(),
+),
+```
+
+```dart
+// En HomeScreen.build():
+Scaffold(
+  body: Center(
+    child: BlocBuilder<CounterBloc, int>(
+      builder: (context, count) => Text('$count'),
+    ),
+  ),
+  floatingActionButton: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      FloatingActionButton(
+        onPressed: () => context.read<CounterBloc>().add(const CounterDecremented()),
+        child: const Icon(Icons.remove),
       ),
-    ),
-    floatingActionButton: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FloatingActionButton(
-          onPressed: () => context.read<CounterBloc>().add(const CounterDecremented()),
-          child: const Icon(Icons.remove),
-        ),
-        const SizedBox(width: 12),
-        FloatingActionButton(
-          onPressed: () => context.read<CounterBloc>().add(const CounterIncremented()),
-          child: const Icon(Icons.add),
-        ),
-      ],
-    ),
+      const SizedBox(width: 12),
+      FloatingActionButton(
+        onPressed: () => context.read<CounterBloc>().add(const CounterIncremented()),
+        child: const Icon(Icons.add),
+      ),
+    ],
   ),
 )
 ```
 
-**Descomenta la sección `PASO 3`** y reemplaza el `body` de `HomeScreen` por este árbol.
+**Resuelve los dos bloques `PASO 3`**, en `MyApp` y en `HomeScreen.build()`: borra la línea marcada con
+`Quita esta línea` y descomenta el código. El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: mismo comportamiento visual que el ejercicio 01 — pero ahora cada toque de botón
 dispara un evento (`context.read<CounterBloc>().add(...)`) en vez de llamar un método directo

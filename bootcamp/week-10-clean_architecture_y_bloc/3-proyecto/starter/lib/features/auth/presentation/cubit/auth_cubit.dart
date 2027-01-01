@@ -22,7 +22,11 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   final GetAuthToken _getAuthToken;
+  // Borra la siguiente línea cuando completes los TODOs.
+  // ignore: unused_field
   final Login _login;
+  // Borra la siguiente línea cuando completes los TODOs.
+  // ignore: unused_field
   final Logout _logout;
 
   Future<void> checkAuthStatus() async {

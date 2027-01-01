@@ -5,15 +5,23 @@
 /// (items/auth), condensado en un solo archivo.
 library;
 
-import 'package:dio/dio.dart';
-import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 2: importa Dio
+// Descomenta la siguiente línea:
+// import 'package:dio/dio.dart';
+// PASO 3: importa Equatable y flutter_bloc
+// Descomenta las siguientes líneas:
+// import 'package:equatable/equatable.dart';
+// import 'package:flutter_bloc/flutter_bloc.dart';
+// PASO 4: importa get_it
+// Descomenta la siguiente línea:
+// import 'package:get_it/get_it.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: Clean Architecture Mini ---');
-  // TODO temporal: en el PASO 3.2 llama `setup();` aquí, antes de runApp().
+  // PASO 4: registra las dependencias antes de runApp()
+  // Descomenta la siguiente línea:
+  // setup();
   runApp(const MyApp());
 }
 
@@ -24,8 +32,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const HomeScreen(),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+      // PASO 5: provee la pantalla desde arriba; HomeScreen queda por debajo y puede usarlo
+      home: const HomeScreen(), // Quita esta línea en el PASO 5
+      // Descomenta las siguientes líneas:
+      // home: BlocProvider.value(
+      //   value: getIt<QuoteCubit>(),
+      //   child: const HomeScreen(),
+      // ),
     );
   }
 }
@@ -35,20 +49,35 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO temporal: en el PASO 3.3 reemplaza este Scaffold por el árbol
-    // BlocProvider.value(...) — ver instrucciones abajo.
-    return Scaffold(
-      appBar: AppBar(title: const Text('Ejercicio 03')),
-      body: const Center(child: Placeholder()),
-    );
+    // PASO 5: dibuja cada estado
+    return const Placeholder(); // Quita esta línea en el PASO 5
+    // Descomenta las siguientes líneas:
+    // return Scaffold(
+    //   appBar: AppBar(title: const Text('Ejercicio 03')),
+    //   body: Center(
+    //     child: BlocBuilder<QuoteCubit, QuoteState>(
+    //       builder: (context, state) => switch (state) {
+    //         QuoteLoading() => const CircularProgressIndicator(),
+    //         QuoteError(:final message) => Text(message),
+    //         QuoteLoaded(:final quote) => Padding(
+    //           padding: const EdgeInsets.all(24),
+    //           child: Text('"${quote.content}"\n— ${quote.author}', textAlign: TextAlign.center),
+    //         ),
+    //       },
+    //     ),
+    //   ),
+    //   floatingActionButton: FloatingActionButton(
+    //     onPressed: () => context.read<QuoteCubit>().loadQuote(),
+    //     child: const Icon(Icons.refresh),
+    //   ),
+    // );
   }
 }
 
 // ============================================
 // PASO 1: domain — entidad, contrato y use case
 // ============================================
-// Agrega estas clases a nivel de archivo:
-//
+// Descomenta las siguientes líneas:
 // class Quote {
 //   const Quote({required this.content, required this.author});
 //   final String content;
@@ -68,17 +97,16 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 2: data — datasource y repository impl
 // ============================================
-// Agrega estas clases a nivel de archivo:
-//
+// Descomenta las siguientes líneas:
 // class QuoteRemoteDataSource {
 //   QuoteRemoteDataSource(this._dio);
 //   final Dio _dio;
 //
 //   Future<Quote> fetchRandomQuote() async {
-//     final response = await _dio.get('https://dummyjson.com/quotes/random');
+//     final response = await _dio.get<Map<String, dynamic>>('https://dummyjson.com/quotes/random');
 //     return Quote(
-//       content: response.data['quote'] as String,
-//       author: response.data['author'] as String,
+//       content: response.data!['quote'] as String,
+//       author: response.data!['author'] as String,
 //     );
 //   }
 // }
@@ -92,10 +120,9 @@ class HomeScreen extends StatelessWidget {
 // }
 
 // ============================================
-// PASO 3.1: presentation — estado y Cubit
+// PASO 3: presentation — estado y Cubit
 // ============================================
-// Agrega estas clases a nivel de archivo:
-//
+// Descomenta las siguientes líneas:
 // sealed class QuoteState extends Equatable {
 //   const QuoteState();
 //   @override
@@ -128,18 +155,16 @@ class HomeScreen extends StatelessWidget {
 //     emit(const QuoteLoading());
 //     try {
 //       emit(QuoteLoaded(await _getRandomQuote()));
-//     } catch (e) {
-//       emit(QuoteError('$e'));
+//     } catch (_) {
+//       emit(const QuoteError('No se pudo cargar la frase'));
 //     }
 //   }
 // }
 
 // ============================================
-// PASO 3.2: get_it — registrar la cadena de dependencias
+// PASO 4: get_it — registrar la cadena de dependencias
 // ============================================
-// Agrega esto a nivel de archivo, y llama `setup();` en main() antes de
-// runApp() (ver el TODO temporal arriba):
-//
+// Descomenta las siguientes líneas:
 // final getIt = GetIt.instance;
 //
 // void setup() {
@@ -149,31 +174,3 @@ class HomeScreen extends StatelessWidget {
 //   getIt.registerLazySingleton(() => GetRandomQuote(getIt()));
 //   getIt.registerLazySingleton(() => QuoteCubit(getIt())..loadQuote());
 // }
-
-// ============================================
-// PASO 3.3: UI — BlocProvider.value + BlocBuilder
-// ============================================
-// Reemplaza el `Scaffold` de HomeScreen.build() por:
-//
-// return BlocProvider.value(
-//   value: getIt<QuoteCubit>(),
-//   child: Scaffold(
-//     appBar: AppBar(title: const Text('Ejercicio 03')),
-//     body: Center(
-//       child: BlocBuilder<QuoteCubit, QuoteState>(
-//         builder: (context, state) => switch (state) {
-//           QuoteLoading() => const CircularProgressIndicator(),
-//           QuoteError(:final message) => Text(message),
-//           QuoteLoaded(:final quote) => Padding(
-//               padding: const EdgeInsets.all(24),
-//               child: Text('"${quote.content}"\n— ${quote.author}', textAlign: TextAlign.center),
-//             ),
-//         },
-//       ),
-//     ),
-//     floatingActionButton: FloatingActionButton(
-//       onPressed: () => context.read<QuoteCubit>().loadQuote(),
-//       child: const Icon(Icons.refresh),
-//     ),
-//   ),
-// );

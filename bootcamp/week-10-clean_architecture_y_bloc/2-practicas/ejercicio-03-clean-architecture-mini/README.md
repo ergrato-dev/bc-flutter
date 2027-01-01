@@ -21,6 +21,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -49,6 +50,12 @@ class GetRandomQuote {
 
 **Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
 
+El ejercicio trae un test que comprueba el resultado. Falla hasta que termines todos los pasos:
+
+```bash
+flutter test
+```
+
 `Quote` no tiene `fromJson` — la entidad no sabe que existe una API (ver teoría 02).
 
 ---
@@ -61,8 +68,11 @@ class QuoteRemoteDataSource {
   final Dio _dio;
 
   Future<Quote> fetchRandomQuote() async {
-    final response = await _dio.get('https://dummyjson.com/quotes/random');
-    return Quote(content: response.data['quote'] as String, author: response.data['author'] as String);
+    final response = await _dio.get<Map<String, dynamic>>('https://dummyjson.com/quotes/random');
+    return Quote(
+      content: response.data!['quote'] as String,
+      author: response.data!['author'] as String,
+    );
   }
 }
 
@@ -75,7 +85,7 @@ class QuoteRepositoryImpl implements QuoteRepository {
 }
 ```
 
-**Descomenta la sección `PASO 2`**.
+**Descomenta los dos bloques `PASO 2`**: el `import` de Dio y las clases.
 
 `QuoteRemoteDataSource` es la única clase que sabe que existe Dio. `QuoteRepositoryImpl`
 implementa el contrato de domain delegando en ella — mismo patrón que `ItemsRepositoryImpl` del
@@ -83,7 +93,7 @@ proyecto, sin la parte de cache (esta feature no la necesita).
 
 ---
 
-## Paso 3: presentation + get_it — Cubit, registro y UI
+## Paso 3: presentation — estado y Cubit
 
 ```dart
 sealed class QuoteState extends Equatable {
@@ -113,14 +123,19 @@ class QuoteCubit extends Cubit<QuoteState> {
     emit(const QuoteLoading());
     try {
       emit(QuoteLoaded(await _getRandomQuote()));
-    } catch (e) {
-      emit(QuoteError('$e'));
+    } catch (_) {
+      emit(const QuoteError('No se pudo cargar la frase'));
     }
   }
 }
 ```
 
-**Descomenta la sección `PASO 3.1`** (estas tres clases).
+**Descomenta los dos bloques `PASO 3`**: los `import` y las clases. El Cubit recibe el use case `GetRandomQuote`; no
+sabe que existe Dio.
+
+---
+
+## Paso 4: get_it — registrar las dependencias
 
 ```dart
 final getIt = GetIt.instance;
@@ -134,33 +149,43 @@ void setup() {
 }
 ```
 
-**Descomenta la sección `PASO 3.2`** y llama `setup()` al inicio de `main()`, antes de `runApp()`.
+**Descomenta los tres bloques `PASO 4`**: el `import`, la llamada a `setup()` en `main()` y la función.
+
+---
+
+## Paso 5: UI — BlocProvider.value + BlocBuilder
 
 ```dart
-BlocProvider.value(
+// En MyApp:
+home: BlocProvider.value(
   value: getIt<QuoteCubit>(),
-  child: Scaffold(
-    body: Center(
-      child: BlocBuilder<QuoteCubit, QuoteState>(
-        builder: (context, state) => switch (state) {
-          QuoteLoading() => const CircularProgressIndicator(),
-          QuoteError(:final message) => Text(message),
-          QuoteLoaded(:final quote) => Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text('"${quote.content}"\n— ${quote.author}', textAlign: TextAlign.center),
-            ),
-        },
-      ),
+  child: const HomeScreen(),
+),
+```
+
+```dart
+// En HomeScreen.build():
+Scaffold(
+  body: Center(
+    child: BlocBuilder<QuoteCubit, QuoteState>(
+      builder: (context, state) => switch (state) {
+        QuoteLoading() => const CircularProgressIndicator(),
+        QuoteError(:final message) => Text(message),
+        QuoteLoaded(:final quote) => Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text('"${quote.content}"\n— ${quote.author}', textAlign: TextAlign.center),
+        ),
+      },
     ),
-    floatingActionButton: FloatingActionButton(
-      onPressed: () => context.read<QuoteCubit>().loadQuote(),
-      child: const Icon(Icons.refresh),
-    ),
+  ),
+  floatingActionButton: FloatingActionButton(
+    onPressed: () => context.read<QuoteCubit>().loadQuote(),
+    child: const Icon(Icons.refresh),
   ),
 )
 ```
 
-**Descomenta la sección `PASO 3.3`** y reemplaza el `body` de `HomeScreen` por este árbol.
+**Resuelve los dos bloques `PASO 5`**, en `MyApp` y en `HomeScreen.build()`: borra la línea marcada con `Quita esta línea` y descomenta el árbol.
 
 ✅ **Verifica**: al abrir la app, debe mostrarse una frase. Al presionar el botón de refrescar,
 debe cambiar a otra frase.

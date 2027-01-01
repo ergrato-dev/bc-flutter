@@ -34,7 +34,7 @@
 |---|---|---|
 | Ejercicio 01 (Cubit básico) | 25 | Los 3 pasos descomentados, contador funcional con `BlocBuilder` y `BlocListener` |
 | Ejercicio 02 (Bloc con eventos) | 30 | Los 3 pasos descomentados, mismo contador reescrito con eventos y `on<Event>()` |
-| Ejercicio 03 (Clean Architecture mini) | 45 | Los 3 pasos descomentados, las tres capas conectadas con `get_it`, la frase se carga y refresca |
+| Ejercicio 03 (Clean Architecture mini) | 45 | Los 5 pasos descomentados, las tres capas conectadas con `get_it`, la frase se carga y refresca |
 
 ## 📦 Producto (30%)
 
@@ -44,7 +44,7 @@ Proyecto **Clean Architecture y Bloc**, adaptado al dominio asignado:
 |---|---|
 | Estructura `features/<feature>/{domain,data,presentation}` respetada en items y auth | 20 |
 | `ItemsCubit.fetchItems()` y `CreateItemCubit.submit()` implementados con `emit()` | 25 |
-| `AuthCubit.login()`/`logout()` implementados con `emit()` | 20 |
+| `AuthCubit.login()`/`logout()` implementados con `emit()`; tras el logout no quedan datos del usuario anterior | 20 |
 | Ningún widget importa un repository/datasource directo (solo Cubits) | 15 |
 | `flutter analyze` sin errores y `flutter test` pasando | 20 |
 

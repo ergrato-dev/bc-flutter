@@ -14,6 +14,8 @@ import 'items_state.dart';
 class ItemsCubit extends Cubit<ItemsState> {
   ItemsCubit(this._getItems) : super(const ItemsInitial());
 
+  // Borra la siguiente línea cuando completes los TODOs.
+  // ignore: unused_field
   final GetItems _getItems;
 
   Future<void> fetchItems() async {
