@@ -89,7 +89,7 @@ loguear.
 
 ## 📚 Recursos Adicionales
 
-- [FCM — Guía de arquitectura de servidor](https://firebase.google.com/docs/cloud-messaging/server)
+- [FCM — Guía de arquitectura de servidor](https://firebase.google.com/docs/cloud-messaging/server-environment)
 - [OWASP — Mobile Top 10, M10: seguridad de credenciales](https://owasp.org/www-project-mobile-top-10/)
 
 ## ✅ Checklist de Verificación

@@ -106,7 +106,7 @@ usado aquí.
 
 ## 📚 Recursos Adicionales
 
-- [FCM — Mensajes con datos](https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages)
+- [FCM — Mensajes con datos](https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type)
 - [go_router — Redirection](https://pub.dev/documentation/go_router/latest/topics/Redirection-topic.html)
 
 ## ✅ Checklist de Verificación

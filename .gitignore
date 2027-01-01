@@ -151,3 +151,6 @@ _exports/
 coverage/
 .test_coverage.dart
 integration_test/.driver_temp/
+
+# Diferencias que deja un golden test al fallar
+**/test/failures/

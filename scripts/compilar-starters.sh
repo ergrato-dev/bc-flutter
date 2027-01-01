@@ -40,9 +40,28 @@ codegen() { ! grep -q 'build_runner:' pubspec.yaml || quiet dart run build_runne
 
 # Resuelve una práctica según la convención de arriba. La cabecera (hasta la primera línea vacía) no se toca.
 solve() {
-  find . -name '*.dart' -not -name '*.g.dart' -not -path './.dart_tool/*' -not -path './test/*' -exec \
-    sed -i -E -e '/\/\/ Quita esta línea/d' \
-      -e '1,/^$/!{/^ *\/\/ (=====|PASO|Descomenta)/!s#^( *)// ?([^/]|$)#\1\2#}' {} +
+  local files
+  # En la semana 15 la práctica son los propios tests: también se resuelven los que traen pasos.
+  files=$(find . -name '*.dart' -not -name '*.g.dart' -not -path './.dart_tool/*' -not -path './test/*'
+    grep -rl '// PASO ' test 2>/dev/null || true)
+  xargs sed -i -E -e '/\/\/ Quita esta línea/d' \
+    -e '1,/^$/!{/^ *\/\/ (=====|PASO|Descomenta)/!s#^( *)// ?([^/]|$)#\1\2#}' <<<"$files"
+  # El golden lo genera el aprendiz, y el recorrido completo pide un dispositivo: aquí corre como un test más.
+  if [[ -d integration_test ]]; then cp integration_test/*.dart test/; fi
+  if grep -rqs 'matchesGoldenFile' test; then quiet flutter test --no-pub --update-goldens; fi
+}
+
+# firebase_options.dart lo genera cada aprendiz con `flutterfire configure`: aquí va uno falso para poder compilar.
+fake_firebase() {
+  grep -q "^import 'firebase_options.dart'" lib/main.dart 2>/dev/null || return 0
+  cat > lib/firebase_options.dart <<'EOF'
+import 'package:firebase_core/firebase_core.dart';
+
+class DefaultFirebaseOptions {
+  static const currentPlatform =
+      FirebaseOptions(apiKey: 'x', appId: 'x', messagingSenderId: 'x', projectId: 'x');
+}
+EOF
 }
 
 # Sin tests propios, al menos se comprueba que la app arranca y pinta sin excepciones.
@@ -73,7 +92,7 @@ for practice in "$dir"/2-practicas/*/starter; do
   [[ -f pubspec.yaml ]] || cp "$dir"/3-proyecto/starter/pubspec.{yaml,lock} .
   if ! get || ! analyze; then echo "❌ $name: no analiza limpia tal cual"; fail=1; continue; fi
   solve
-  if is_flutter; then smoke; fi
+  if is_flutter; then fake_firebase; smoke; fi
   if codegen && analyze && { [[ ! -d test ]] || run_tests; } &&
     { [[ ! -f main.dart ]] || quiet dart run --enable-asserts main.dart; }; then
     echo "✅ $name"
@@ -97,6 +116,7 @@ if [[ ! -d "$solution" ]]; then
   echo "⚠️  proyecto: starter revisado; sin solución del instructor en $solution"
 else
   cp -r "$solution"/. .
+  fake_firebase
   if get && codegen && analyze && run_tests; then
     echo "✅ proyecto"
   else
