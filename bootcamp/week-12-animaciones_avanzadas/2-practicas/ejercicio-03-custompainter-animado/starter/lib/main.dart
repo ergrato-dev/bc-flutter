@@ -7,7 +7,7 @@ library;
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: CustomPainter Animado ---');
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -34,29 +34,40 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-// TODO temporal: en el PASO 1, agrega `with SingleTickerProviderStateMixin`
-// a esta clase.
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> { // Quita esta línea en el PASO 1
+// Descomenta la siguiente línea:
+// class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
+  // PASO 1: el controller en modo repeat
+  // Descomenta las siguientes líneas:
+  // late final AnimationController _controller = AnimationController(
+  //   duration: const Duration(seconds: 2),
+  //   vsync: this,
+  // )..repeat();
+  //
+  // @override
+  // void dispose() {
+  //   _controller.dispose();
+  //   super.dispose();
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
       body: Center(
-        // TODO temporal: en el PASO 3, reemplaza este CustomPaint por el
-        // que usa ProgressRingPainter con el controller — ver
-        // instrucciones abajo.
         child: CustomPaint(
           size: const Size(80, 80),
-          painter: StaticRingPainter(progress: 0.3),
+          // PASO 3: conecta el painter al controller
+          painter: StaticRingPainter(progress: 0.3), // Quita esta línea en el PASO 3
+          // Descomenta la siguiente línea:
+          // painter: ProgressRingPainter(animation: _controller),
         ),
       ),
     );
   }
 }
 
-// Painter de referencia (progreso fijo, sin animar) — lo reemplazarás en
-// el PASO 2 por ProgressRingPainter, que recibe la animación en vez de un
-// valor fijo.
+/// Painter de referencia, con un progreso fijo. El del PASO 2 recibe la animación.
 class StaticRingPainter extends CustomPainter {
   StaticRingPainter({required this.progress});
 
@@ -92,27 +103,9 @@ class StaticRingPainter extends CustomPainter {
 }
 
 // ============================================
-// PASO 1: el controller en modo repeat
-// ============================================
-// Agrega `with SingleTickerProviderStateMixin` a `_HomeScreenState`, y
-// dentro de la clase:
-//
-// late final AnimationController _controller = AnimationController(
-//   duration: const Duration(seconds: 2),
-//   vsync: this,
-// )..repeat();
-//
-// @override
-// void dispose() {
-//   _controller.dispose();
-//   super.dispose();
-// }
-
-// ============================================
 // PASO 2: el painter recibe la animación, no un valor fijo
 // ============================================
-// Agrega esta clase (puedes dejar StaticRingPainter arriba, sin usarla):
-//
+// Descomenta las siguientes líneas:
 // class ProgressRingPainter extends CustomPainter {
 //   ProgressRingPainter({required this.animation}) : super(repaint: animation);
 //
@@ -146,13 +139,3 @@ class StaticRingPainter extends CustomPainter {
 //   @override
 //   bool shouldRepaint(covariant ProgressRingPainter oldDelegate) => true;
 // }
-
-// ============================================
-// PASO 3: conectar el CustomPaint al controller
-// ============================================
-// Reemplaza el `CustomPaint` de arriba (con StaticRingPainter) por:
-//
-// CustomPaint(
-//   size: const Size(80, 80),
-//   painter: ProgressRingPainter(animation: _controller),
-// )

@@ -15,13 +15,14 @@ import '../../domain/usecases/toggle_favorite.dart';
 // Este archivo ya está completo — no necesitas modificarlo.
 class FavoritesCubit extends Cubit<Set<String>> {
   FavoritesCubit(this._getFavoriteIds, this._toggleFavorite) : super({}) {
-    _load();
+    load();
   }
 
   final GetFavoriteIds _getFavoriteIds;
   final ToggleFavorite _toggleFavorite;
 
-  Future<void> _load() async {
+  /// Lee los favoritos guardados: al arrancar y cuando cambia la sesión (ver main.dart).
+  Future<void> load() async {
     emit(await _getFavoriteIds());
   }
 

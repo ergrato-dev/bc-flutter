@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -42,8 +43,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — agrega el mixin, el campo
-`_controller` y el método `dispose()`.
+**Abre `starter/lib/main.dart`** y resuelve los dos bloques `PASO 1`: cambia la línea de la clase por la que
+lleva el mixin y descomenta el campo `_controller` y el método `dispose()`.
 
 ---
 
@@ -55,7 +56,7 @@ late final Animation<double> _scale = Tween<double>(begin: 1.0, end: 1.4).animat
 );
 ```
 
-**Descomenta la sección `PASO 2`** — agrega este campo debajo de `_controller`.
+**Descomenta la sección `PASO 2`**.
 
 ---
 
@@ -74,7 +75,8 @@ GestureDetector(
 )
 ```
 
-**Descomenta la sección `PASO 3`** — reemplaza el `GestureDetector` con el `FlutterLogo` estático.
+**Resuelve la sección `PASO 3`**: borra las líneas marcadas con `Quita esta línea` y descomenta las que las
+reemplazan. El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: cada toque alterna entre crecer (`forward`) y volver al tamaño original
 (`reverse`) — sin necesitar dos animaciones ni `setState` manual para el tamaño, el

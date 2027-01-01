@@ -28,6 +28,7 @@ Igual que semanas 6-11: `jsonplaceholder.typicode.com` para tus datos de dominio
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -45,21 +46,25 @@ docker compose run --rm flutter flutter test
 
 ## 🛠️ Qué debes completar
 
-1. `lib/shared/widgets/loading_ring.dart` — `AnimationController` en modo `repeat()` (PASO 1),
-   `CustomPainter` conectado vía `repaint` (PASO 2), y el `CustomPaint` final (PASO 3).
+1. `lib/shared/widgets/loading_ring.dart` — `AnimationController` en modo `repeat()` (TODO 1),
+   `CustomPainter` conectado vía `repaint` (TODO 2), y el `CustomPaint` final (TODO 3).
 2. `lib/features/items/presentation/widgets/item_card.dart` (`_FavoriteButton`) — controller y
-   `dispose()` (PASO 1), `TweenSequence` de "pop" (PASO 2), y `ScaleTransition` disparado al
-   tocar (PASO 3).
+   `dispose()` (TODO 1), `TweenSequence` de "pop" (TODO 2), y `ScaleTransition` disparado al
+   tocar (TODO 3).
 
 Los dos siguen el patrón de las teorías 01, 02, 04 y 05: `vsync: this`, `dispose()` sin
 excepción, `Tween`/`TweenSequence` derivado del mismo controller.
+
+> ⚠️ Adapta a tu dominio `Item`, `ItemModel`, `CreateItemScreen` y `AboutScreen`: puedes traer los tuyos de semana 11.
 
 ## 🛠️ Entregables
 
 1. App funcional en emulador/simulador iOS y/o Android
 2. `LoadingRing` girando en el estado de carga, `_FavoriteButton` con "pop" al tocar
-3. README actualizado con descripción de tu implementación
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

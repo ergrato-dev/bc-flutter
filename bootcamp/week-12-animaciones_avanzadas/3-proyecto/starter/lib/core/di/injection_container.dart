@@ -89,7 +89,15 @@ Future<void> initDependencies({
     () => AuthRemoteDataSourceImpl(getIt(instanceName: _authDioInstance)),
   );
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(getIt(), getIt()),
+    () => AuthRepositoryImpl(
+      getIt(),
+      getIt(),
+      // Un segundo usuario en el mismo dispositivo no debe ver los datos del anterior.
+      clearUserData: () async {
+        await prefs.clear();
+        await itemsBox.clear();
+      },
+    ),
   );
   getIt.registerLazySingleton(() => GetAuthToken(getIt()));
   getIt.registerLazySingleton(() => Login(getIt()));

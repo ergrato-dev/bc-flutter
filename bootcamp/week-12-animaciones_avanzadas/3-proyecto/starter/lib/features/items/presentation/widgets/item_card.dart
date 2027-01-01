@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/app_motion.dart';
 import '../../domain/entities/item.dart';
 import '../cubit/favorites_cubit.dart';
 
@@ -57,22 +58,23 @@ class _FavoriteButton extends StatefulWidget {
   State<_FavoriteButton> createState() => _FavoriteButtonState();
 }
 
-// TODO temporal: en el PASO 1, agrega `with SingleTickerProviderStateMixin`
-// a esta clase.
+// TODO 1: agrega el mixin que provee el Ticker, un AnimationController corto
+// y su dispose() (teorías 01 y 06).
+//
+// TODO 2: deriva del controller una animación de escala que crezca y vuelva a
+// su tamaño en una sola pasada: TweenSequence (teoría 04).
 class _FavoriteButtonState extends State<_FavoriteButton> {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeOut,
+      duration: AppMotion.medium,
+      curve: AppMotion.enter,
       decoration: BoxDecoration(
         color: widget.isFavorite ? Colors.red.withValues(alpha: 0.12) : Colors.transparent,
         shape: BoxShape.circle,
       ),
-      // TODO temporal: en el PASO 3, envuelve este IconButton en un
-      // ScaleTransition que use el bounce del PASO 2, y dispara
-      // `_controller.forward(from: 0)` en el onPressed — ver instrucciones
-      // abajo.
+      // TODO 3: envuelve este IconButton en un ScaleTransition con esa escala, y
+      // arranca la animación desde el principio en cada toque (teoría 03).
       child: IconButton(
         icon: Icon(widget.isFavorite ? Icons.favorite : Icons.favorite_border),
         color: widget.isFavorite ? Colors.red : null,
@@ -82,50 +84,3 @@ class _FavoriteButtonState extends State<_FavoriteButton> {
   }
 }
 
-// ============================================
-// PASO 1: el controller y su dispose
-// ============================================
-// Agrega `with SingleTickerProviderStateMixin` a `_FavoriteButtonState`, y
-// dentro de la clase:
-//
-// late final AnimationController _controller = AnimationController(
-//   duration: const Duration(milliseconds: 300),
-//   vsync: this,
-// );
-//
-// @override
-// void dispose() {
-//   _controller.dispose();
-//   super.dispose();
-// }
-
-// ============================================
-// PASO 2: TweenSequence de "pop" (crece y vuelve)
-// ============================================
-// Agrega este campo debajo de `_controller` (ver teoría 04 — TweenSequence):
-//
-// late final Animation<double> _bounce = TweenSequence<double>([
-//   TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.3), weight: 50),
-//   TweenSequenceItem(tween: Tween(begin: 1.3, end: 1.0), weight: 50),
-// ]).animate(_controller);
-
-// ============================================
-// PASO 3: ScaleTransition + disparar el bounce al tocar
-// ============================================
-// Reemplaza el `IconButton` de arriba por:
-//
-// ScaleTransition(
-//   scale: _bounce,
-//   child: IconButton(
-//     icon: Icon(widget.isFavorite ? Icons.favorite : Icons.favorite_border),
-//     color: widget.isFavorite ? Colors.red : null,
-//     onPressed: () {
-//       _controller.forward(from: 0);
-//       context.read<FavoritesCubit>().toggle(widget.itemId);
-//     },
-//   ),
-// ),
-//
-// El bounce corre en CADA toque (agregar o quitar de favoritos) — un solo
-// `forward(from: 0)` sin necesitar `reverse()` manual, porque el
-// TweenSequence ya vuelve a 1.0 en su segunda mitad.

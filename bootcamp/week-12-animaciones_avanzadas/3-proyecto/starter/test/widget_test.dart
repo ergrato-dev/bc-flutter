@@ -1,117 +1,107 @@
-// ponytail: dos smoke tests — confirman que la app arranca autenticada
-// mostrando el badge de favoritos en 0 (construyendo el árbol de cubits y
-// el router a mano, sin get_it: un test nunca debe golpear Dio, Hive ni
-// flutter_secure_storage reales), y que FavoritesCubit.toggle() funciona en
-// aislamiento sobre un FavoritesRepository falso en memoria. No verifican
-// las animaciones explícitas de esta semana (LoadingRing / bounce de
-// _FavoriteButton) — eso se comprueba visualmente en el emulador/simulador.
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+// Estos tests fallan hasta que completes los TODOs. No los modifiques: sirven para cualquier dominio.
+//
+// Usan el árbol real de initDependencies(): solo se reemplazan las dos fuentes de datos remotas, y
+// Hive, SharedPreferences y flutter_secure_storage trabajan en memoria.
+import 'dart:typed_data';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:domain_advanced_animations_app/app/app_router.dart';
-import 'package:domain_advanced_animations_app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:domain_advanced_animations_app/features/auth/domain/usecases/get_auth_token.dart';
-import 'package:domain_advanced_animations_app/features/auth/domain/usecases/login.dart';
-import 'package:domain_advanced_animations_app/features/auth/domain/usecases/logout.dart';
+import 'package:domain_advanced_animations_app/core/di/injection_container.dart';
+import 'package:domain_advanced_animations_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:domain_advanced_animations_app/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/entities/item.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/repositories/favorites_repository.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/repositories/items_repository.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/usecases/create_item.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/usecases/get_favorite_ids.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/usecases/get_items.dart';
-import 'package:domain_advanced_animations_app/features/items/domain/usecases/toggle_favorite.dart';
-import 'package:domain_advanced_animations_app/features/items/presentation/cubit/create_item_cubit.dart';
-import 'package:domain_advanced_animations_app/features/items/presentation/cubit/favorites_cubit.dart';
-import 'package:domain_advanced_animations_app/features/items/presentation/cubit/items_cubit.dart';
+import 'package:domain_advanced_animations_app/features/items/data/datasources/items_remote_data_source.dart';
+import 'package:domain_advanced_animations_app/features/items/data/models/item_model.dart';
+import 'package:domain_advanced_animations_app/features/items/presentation/widgets/item_card.dart';
+import 'package:domain_advanced_animations_app/main.dart';
+import 'package:domain_advanced_animations_app/shared/widgets/loading_ring.dart';
 
-class FakeItemsRepository implements ItemsRepository {
-  @override
-  Future<List<Item>> getItems() async => const [
-        Item(id: '1', name: 'Elemento de prueba', description: 'Descripción de prueba'),
-      ];
+class FakeItemsRemote implements ItemsRemoteDataSource {
+  bool fails = false;
 
   @override
-  Future<void> createItem(Item item) async {}
+  Future<List<ItemModel>> fetchItems() async {
+    if (fails) throw Exception('Sin conexión a internet');
+    return [
+      ItemModel.fromJson(const {'userId': 1, 'id': 1, 'title': 'Primero', 'body': 'Descripción 1'}),
+      ItemModel.fromJson(const {'userId': 1, 'id': 2, 'title': 'Segundo', 'body': 'Descripción 2'}),
+    ];
+  }
+
+  @override
+  Future<void> createItem(ItemModel item) async {
+    if (fails) throw Exception('Sin conexión a internet');
+  }
 }
 
-class FakeFavoritesRepository implements FavoritesRepository {
-  Set<String> _ids = {};
-
+/// Acepta cualquier usuario con la contraseña 'correcta'.
+class FakeAuthRemote implements AuthRemoteDataSource {
   @override
-  Future<Set<String>> getFavoriteIds() async => _ids;
-
-  @override
-  Future<void> saveFavoriteIds(Set<String> ids) async => _ids = ids;
-}
-
-class FakeAuthRepository implements AuthRepository {
-  @override
-  Future<String?> getToken() async => 'fake-token';
-
-  @override
-  Future<String> login(String username, String password) async => 'fake-token';
-
-  @override
-  Future<void> logout() async {}
+  Future<String> login(String username, String password) async {
+    if (password != 'correcta') throw Exception('Usuario o contraseña incorrectos');
+    return 'token-falso';
+  }
 }
 
 void main() {
-  testWidgets('La app arranca autenticada con el badge de favoritos en 0', (tester) async {
-    final authRepository = FakeAuthRepository();
-    final authCubit = AuthCubit(
-      GetAuthToken(authRepository),
-      Login(authRepository),
-      Logout(authRepository),
-    );
-    final itemsCubit = ItemsCubit(GetItems(FakeItemsRepository()));
-    final createItemCubit = CreateItemCubit(CreateItem(FakeItemsRepository()));
-    final favoritesRepository = FakeFavoritesRepository();
-    final favoritesCubit = FavoritesCubit(
-      GetFavoriteIds(favoritesRepository),
-      ToggleFavorite(favoritesRepository),
-    );
-    addTearDown(() {
-      authCubit.close();
-      itemsCubit.close();
-      createItemCubit.close();
-      favoritesCubit.close();
-    });
+  late FakeItemsRemote remote;
+  late Box<dynamic> box;
 
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: authCubit),
-          BlocProvider.value(value: itemsCubit),
-          BlocProvider.value(value: createItemCubit),
-          BlocProvider.value(value: favoritesCubit),
-        ],
-        child: MaterialApp.router(routerConfig: buildAppRouter(authCubit)),
-      ),
-    );
-    // No pumpAndSettle: mientras el estado es ItemsLoading, el
-    // CircularProgressIndicator indeterminado anima indefinidamente —
-    // pumpAndSettle nunca terminaría de esperar. Dos pumps alcanzan para
-    // que fetchItems() (ya implementado) resuelva y HomeScreen reconstruya
-    // con ItemsLoaded.
-    await tester.pump();
-    await tester.pump();
+  setUp(() async {
+    FlutterSecureStorage.setMockInitialValues({'auth_token': 'token-falso'});
+    SharedPreferences.setMockInitialValues({});
+    box = await Hive.openBox<dynamic>('items_cache', bytes: Uint8List(0));
+    await box.clear();
+    await getIt.reset();
+    await initDependencies(itemsBox: box, prefs: await SharedPreferences.getInstance());
 
-    expect(find.text('0'), findsOneWidget);
+    remote = FakeItemsRemote();
+    getIt.allowReassignment = true;
+    getIt.registerSingleton<ItemsRemoteDataSource>(remote);
+    getIt.registerSingleton<AuthRemoteDataSource>(FakeAuthRemote());
   });
 
-  test('FavoritesCubit.toggle agrega, persiste y quita un id', () async {
-    final repository = FakeFavoritesRepository();
-    final cubit = FavoritesCubit(GetFavoriteIds(repository), ToggleFavorite(repository));
-    addTearDown(cubit.close);
+  testWidgets('LoadingRing gira solo y libera su controller', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Center(child: LoadingRing())));
+    final ring = tester.widget<CustomPaint>(
+      find.descendant(of: find.byType(LoadingRing), matching: find.byType(CustomPaint)),
+    );
+    var repaints = 0;
+    ring.painter!.addListener(() => repaints++);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(repaints, greaterThan(0), reason: 'el painter no escucha la animación (super.repaint)');
 
-    expect(cubit.state, isEmpty);
+    // Si falta el dispose(), Flutter lanza un error al quitar el widget.
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.hasRunningAnimations, isFalse);
+  });
 
-    await cubit.toggle('1');
-    expect(cubit.state, {'1'});
+  testWidgets('el favorito crece al tocarlo y vuelve a su tamaño', (tester) async {
+    await tester.pumpWidget(MyApp(router: buildAppRouter(getIt<AuthCubit>())));
+    await tester.pumpAndSettle();
+    final button = find.descendant(of: find.byType(ItemCard), matching: find.byType(IconButton)).first;
+    double scale() => tester
+        .widget<ScaleTransition>(
+          find.descendant(
+            of: find.byType(ItemCard),
+            matching: find.ancestor(of: button, matching: find.byType(ScaleTransition)),
+          ),
+        )
+        .scale
+        .value;
+    expect(scale(), 1);
 
-    await cubit.toggle('1');
-    expect(cubit.state, isEmpty);
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(scale(), greaterThan(1));
+
+    await tester.pumpAndSettle();
+    expect(scale(), closeTo(1, 0.001));
   });
 }

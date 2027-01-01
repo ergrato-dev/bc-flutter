@@ -12,13 +12,11 @@ Al finalizar este archivo, comprenderás:
 
 ### 1. dispose() no es opcional
 
-Un `AnimationController` mantiene un `Ticker` activo — un callback que Flutter invoca en cada
-frame **mientras el controller exista**, sin importar si el widget que lo creó sigue montado. Si
-el `State` se destruye (el usuario navegó a otra pantalla) sin llamar `_controller.dispose()`, el
-`Ticker` sigue corriendo huérfano, consumiendo CPU y memoria indefinidamente — y en modo debug,
-Flutter lanza una excepción explícita (`A ... was used after being disposed`) apenas detecta el
-error. En producción (modo release), esa excepción no aparece — el leak simplemente ocurre en
-silencio, degradando el rendimiento con el tiempo.
+Mientras corre, un `AnimationController` mantiene un `Ticker` activo: un callback que Flutter invoca en cada frame. Si
+el `State` se destruye (el usuario navegó a otra pantalla) y nadie llamó `_controller.dispose()`, ese `Ticker` sigue
+corriendo huérfano, con CPU, batería y memoria gastadas en un widget que ya no existe. En modo debug, Flutter lo detecta
+al desmontar y lanza un error explícito (`_SpinnerState was disposed with an active Ticker`). En modo release esa
+comprobación no existe: la fuga ocurre en silencio.
 
 ```dart
 @override
@@ -27,6 +25,10 @@ void dispose() {
   super.dispose();
 }
 ```
+
+> ⚠️ Un campo `late final` se crea la primera vez que se usa. Si declaras el controller y ningún widget lo usa, la
+> primera lectura es la de `dispose()`: lo crea cuando el `State` ya se está desmontando, y falla. Si no lo usas,
+> bórralo.
 
 Esto es la razón concreta por la que un `AnimationController` exige más disciplina que un
 `Animated*` implícito de semana 11 — esos widgets gestionan su propio ciclo de vida internamente;

@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -41,7 +42,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y resuelve los dos bloques `PASO 1`: cambia la línea de la clase por la que
+lleva el mixin y descomenta el controller con su `dispose()`.
 
 ---
 
@@ -89,8 +91,8 @@ AnimatedBuilder(
 )
 ```
 
-**Descomenta la sección `PASO 3`** — reemplaza el `Container` estático por este `AnimatedBuilder`,
-y conecta el botón a `_controller.forward(from: 0)`.
+**Resuelve los dos bloques `PASO 3`**, en el `body` y en el botón: borra las líneas marcadas con `Quita esta línea`
+y descomenta las que las reemplazan. El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: al presionar el botón, el cuadro primero crece (mitad indigo claro) y luego,
 mientras sigue del mismo tamaño, cambia a rojo — dos animaciones secuenciales con **un solo**

@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -41,7 +42,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — nota el `..repeat()`
+**Abre `starter/lib/main.dart`** y resuelve los dos bloques `PASO 1`: la línea de la clase, con el mixin, y el
+controller con su `dispose()`. Nota el `..repeat()`
 encadenado justo después de crear el controller: arranca el loop apenas se construye, sin
 necesitar un botón.
 
@@ -85,8 +87,8 @@ class ProgressRingPainter extends CustomPainter {
 }
 ```
 
-**Descomenta la sección `PASO 2`** — reemplaza el `StaticRingPainter` (que dibuja un progreso fijo
-de 0.3) por este `ProgressRingPainter`. `super(repaint: animation)` es lo que dispara `paint()`
+**Descomenta la sección `PASO 2`**, al final del archivo: es el mismo dibujo de `StaticRingPainter` (progreso fijo
+de 0.3), pero recibe la animación. `super(repaint: animation)` es lo que dispara `paint()`
 en cada tick — no necesitas `AnimatedBuilder` ni `setState`.
 
 ---
@@ -100,9 +102,10 @@ CustomPaint(
 )
 ```
 
-**Descomenta la sección `PASO 3`** — reemplaza el `CustomPaint` con `StaticRingPainter` por este.
+**Resuelve la sección `PASO 3`**: cambia el `painter` fijo por el animado. El ejercicio trae un test: córrelo con
+`flutter test`.
 
-✅ **Verifica**: el anillo gira indefinidamente sin que hayas llamado `setState` ni una sola vez —
+✅ **Verifica**: el anillo se llena una y otra vez sin que hayas llamado `setState` ni una sola vez —
 `repaint: animation` es todo lo que conecta el reloj del controller al repintado del `Canvas`.
 
 ---
