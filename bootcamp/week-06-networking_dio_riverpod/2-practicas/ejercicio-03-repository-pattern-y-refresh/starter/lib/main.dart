@@ -5,18 +5,20 @@
 /// AsyncNotifier nunca conoce Dio directamente.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:dio/dio.dart';
+// PASO 1: importa Dio
+// Descomenta la siguiente línea:
+// import 'package:dio/dio.dart';
+// PASO 2: activa la generación de código (main.g.dart)
+// Descomenta las siguientes líneas:
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// TODO temporal: descomenta esta línea como parte del PASO 1 — build_runner
-// no genera main.g.dart mientras no exista ningún @riverpod en este archivo.
 // part 'main.g.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: Repository Pattern y Pull-to-Refresh ---');
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -24,10 +26,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const HomeScreen(),
+    return ProviderScope(
+      /// Riverpod 3 reintenta solo los providers que fallan, hasta 10 veces, y mientras tanto muestra el
+      /// estado de carga. Aquí se desactiva para ver el error de inmediato (teoría 05).
+      retry: (retryCount, error) => null,
+      child: MaterialApp(
+        title: 'Ejercicio 03',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        home: const HomeScreen(),
+      ),
     );
   }
 }
@@ -39,9 +46,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por
-      // const _PostsList()
-      body: const Center(child: Placeholder()),
+      // PASO 3: muestra la lista
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta la siguiente línea:
+      // body: const PostsList(),
     );
   }
 }
@@ -49,8 +57,7 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 1: PostsRepository
 // ============================================
-// Descomenta `part 'main.g.dart';` arriba (junto a los imports) Y las
-// siguientes líneas, luego corre build_runner:
+// Descomenta las siguientes líneas:
 // abstract class PostsRepository {
 //   Future<List<String>> fetchTitles();
 // }
@@ -79,7 +86,7 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 2: postsRepositoryProvider + PostsNotifier
 // ============================================
-// Descomenta las siguientes líneas (y corre build_runner):
+// Descomenta las siguientes líneas y corre build_runner:
 // @Riverpod(keepAlive: true)
 // Dio dio(Ref ref) {
 //   return Dio(BaseOptions(baseUrl: 'https://jsonplaceholder.typicode.com'));
@@ -102,9 +109,9 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 3: Pull-to-refresh
 // ============================================
-// Descomenta las siguientes líneas (y corre build_runner):
-// class _PostsList extends ConsumerWidget {
-//   const _PostsList();
+// Descomenta las siguientes líneas y el `body:` de HomeScreen:
+// class PostsList extends ConsumerWidget {
+//   const PostsList({super.key});
 //
 //   @override
 //   Widget build(BuildContext context, WidgetRef ref) {

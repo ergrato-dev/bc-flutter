@@ -5,11 +5,16 @@
 /// de combinarlos en el ejercicio 02.
 library;
 
-import 'package:flutter/material.dart';
-import 'package:dio/dio.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: importa Dio
+// Descomenta la siguiente línea:
+// import 'package:dio/dio.dart';
 
 void main() {
   debugPrint('--- Ejercicio 01: Dio Básico e Interceptors ---');
+  // PASO 2: muestra cada request y cada response en la consola
+  // Descomenta la siguiente línea:
+  // dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   runApp(const MyApp());
 }
 
@@ -20,7 +25,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -33,9 +38,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 01')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por
-      // const _PostTitle()
-      body: const Center(child: Placeholder()),
+      // PASO 3: muestra el título del post
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta la siguiente línea:
+      // body: const PostTitle(),
     );
   }
 }
@@ -53,23 +59,19 @@ class HomeScreen extends StatelessWidget {
 // );
 
 // ============================================
-// PASO 2: LogInterceptor
-// ============================================
-// Agrega esta línea justo después de crear `dio` en el PASO 1:
-// dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
-
-// ============================================
 // PASO 3: GET real con FutureBuilder
 // ============================================
-// Descomenta las siguientes líneas (y corre `flutter pub get` si no lo
-// hiciste aún):
-// class _PostTitle extends StatelessWidget {
-//   const _PostTitle();
+/// El Future se guarda fuera de build(): si se creara dentro, cada redibujado repetiría la petición.
+// Descomenta las siguientes líneas:
+// final postRequest = dio.get<Map<String, dynamic>>('/posts/1');
+//
+// class PostTitle extends StatelessWidget {
+//   const PostTitle({super.key});
 //
 //   @override
 //   Widget build(BuildContext context) {
-//     return FutureBuilder<Response>(
-//       future: dio.get('/posts/1'),
+//     return FutureBuilder(
+//       future: postRequest,
 //       builder: (context, snapshot) {
 //         if (snapshot.connectionState == ConnectionState.waiting) {
 //           return const Center(child: CircularProgressIndicator());
@@ -77,10 +79,9 @@ class HomeScreen extends StatelessWidget {
 //         if (snapshot.hasError) {
 //           return Center(child: Text('Error: ${snapshot.error}'));
 //         }
-//         final data = snapshot.data!.data as Map<String, dynamic>;
 //         return Padding(
 //           padding: const EdgeInsets.all(16),
-//           child: Text(data['title'] as String),
+//           child: Text(snapshot.data!.data!['title'] as String),
 //         );
 //       },
 //     );

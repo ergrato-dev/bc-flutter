@@ -75,7 +75,25 @@ itemsAsync.when(
 Riverpod reconstruye el provider (vuelve a mostrar `loading`, luego `data` o `error` según el
 resultado).
 
-### 3. ref.refresh() — invalidar y esperar el resultado
+### 3. Reintento automático de Riverpod 3
+
+Desde la versión 3, Riverpod **reintenta solo** un provider que lanza una `Exception`: hasta 10 veces, con
+esperas de 200 ms que se duplican hasta 6,4 s. Mientras reintenta, `.when()` muestra `loading`: sin red, el
+usuario vería el spinner unos 38 segundos antes del mensaje de error.
+
+Como esta app ofrece su propio botón "Reintentar", lo desactivamos en la raíz:
+
+```dart
+ProviderScope(
+  retry: (retryCount, error) => null, // null = no reintentar
+  child: MaterialApp.router(routerConfig: appRouter),
+)
+```
+
+También puedes dejar uno o dos reintentos devolviendo una `Duration`:
+`retry: (retryCount, error) => retryCount < 2 ? const Duration(seconds: 1) : null`.
+
+### 4. ref.refresh() — invalidar y esperar el resultado
 
 `ref.refresh(itemsProvider)` hace lo mismo que `invalidate()`, pero además **retorna** el nuevo
 valor (útil si necesitas esperar a que termine, por ejemplo dentro de un `Future`):
@@ -91,7 +109,7 @@ Future<void> _onRefresh(WidgetRef ref) async {
 | `ref.invalidate(provider)` | `void` | Botón "Reintentar" — no necesitas esperar el resultado |
 | `ref.refresh(provider.future)` | `Future<T>` | Pull-to-refresh — `RefreshIndicator` necesita un `Future` que resolver |
 
-### 4. Pull-to-refresh con RefreshIndicator
+### 5. Pull-to-refresh con RefreshIndicator
 
 ```dart
 RefreshIndicator(
@@ -110,6 +128,7 @@ RefreshIndicator(
 
 - [ ] Entiendo que `AsyncNotifier` no cambia entre datos simulados y datos reales
 - [ ] Sé usar `ref.invalidate()` para reintentar una carga fallida
+- [ ] Sé por qué esta app desactiva el reintento automático de Riverpod 3
 - [ ] Sé la diferencia entre `ref.invalidate()` y `ref.refresh()`
 - [ ] Sé implementar pull-to-refresh con `RefreshIndicator`
 

@@ -19,6 +19,8 @@ abstract class ItemsRepository {
 class DioItemsRepository implements ItemsRepository {
   DioItemsRepository(this._dio);
 
+  // Borra la siguiente línea cuando uses _dio en fetchItems().
+  // ignore: unused_field
   final Dio _dio;
 
   @override

@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -53,8 +54,8 @@ class DioPostsRepository implements PostsRepository {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar
-`part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y resuelve las dos partes del `PASO 1`: el `import` de Dio y las clases
+del repository.
 
 ---
 
@@ -81,7 +82,8 @@ class PostsNotifier extends _$PostsNotifier {
 }
 ```
 
-**Descomenta la sección `PASO 2`.** Regenera con build_runner.
+**Resuelve las dos partes del `PASO 2`**: el `import` con `part 'main.g.dart';`, arriba del archivo, y los
+providers. Regenera con build_runner.
 
 ✅ **Verifica**: `PostsNotifier` ya no importa nada de Dio en su propio cuerpo — solo conoce
 `PostsRepository`.
@@ -91,8 +93,8 @@ class PostsNotifier extends _$PostsNotifier {
 ## Paso 3: Pull-to-refresh
 
 ```dart
-class _PostsList extends ConsumerWidget {
-  const _PostsList();
+class PostsList extends ConsumerWidget {
+  const PostsList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -123,8 +125,8 @@ class _PostsList extends ConsumerWidget {
 }
 ```
 
-**Descomenta la sección `PASO 3`** y reemplaza el `body:` de `HomeScreen` por
-`body: const _PostsList()`. Regenera con build_runner.
+**Resuelve las dos partes del `PASO 3`**: la clase `PostsList` y el `body` de `HomeScreen`, donde además borras
+la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: desliza la lista hacia abajo — debe verse el spinner de `RefreshIndicator` y
 recargar los datos. Fuerza un error (modo avión) y confirma que el botón "Reintentar" recupera

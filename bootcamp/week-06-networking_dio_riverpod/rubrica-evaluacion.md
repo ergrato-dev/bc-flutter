@@ -33,7 +33,7 @@
 |---|---|---|
 | Ejercicio 01 (Dio básico e interceptors) | 30 | Los 3 pasos descomentados, `LogInterceptor` visible en consola, GET real renderizado |
 | Ejercicio 02 (AsyncNotifier con Dio real) | 35 | Los 3 pasos descomentados, `.when()` maneja loading/error/data con datos reales de la API |
-| Ejercicio 03 (Repository pattern y pull-to-refresh) | 35 | Los 3 pasos descomentados, `RefreshIndicator` recarga la lista vía `ref.invalidate()` |
+| Ejercicio 03 (Repository pattern y pull-to-refresh) | 35 | Los 3 pasos descomentados, `RefreshIndicator` recarga la lista vía `ref.refresh()` |
 
 ## 📦 Producto (30%)
 
@@ -44,7 +44,7 @@ Proyecto **Consumo de API REST con Dio + Riverpod**, adaptado al dominio asignad
 | `ItemsRepository` (interfaz + implementación con Dio) reemplaza la lista simulada de semana 5 | 25 |
 | `ItemsNotifier` consume el repository y maneja loading/error/data en `HomeScreen` | 20 |
 | Errores de red muestran mensaje claro (no el `DioException` crudo) con botón de reintentar | 20 |
-| Pull-to-refresh funcional con `ref.invalidate()` sobre `itemsProvider` | 15 |
+| Pull-to-refresh funcional con `ref.refresh()` sobre `itemsProvider` | 15 |
 | `flutter analyze` sin errores y `flutter test` pasando (código regenerado con build_runner) | 20 |
 
 ### Criterios transversales

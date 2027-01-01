@@ -38,7 +38,7 @@ básico, parte del ecosistema oficial de Dart) requiere resolver a mano.
 ```yaml
 # pubspec.yaml
 dependencies:
-  dio: 5.10.0
+  dio: 5.11.1
 ```
 
 ```bash

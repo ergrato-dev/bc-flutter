@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -38,8 +39,8 @@ Dio dio(Ref ref) {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar
-`part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y resuelve las dos partes del `PASO 1`: los `import` con
+`part 'main.g.dart';`, arriba del archivo, y `dioProvider`. Regenera con build_runner.
 
 > 💡 `@Riverpod(keepAlive: true)` — a diferencia de `@riverpod` a secas — evita que Riverpod
 > destruya la instancia de Dio cuando ninguna pantalla la está observando.
@@ -49,20 +50,24 @@ Dio dio(Ref ref) {
 ## Paso 2: PostsNotifier con GET real
 
 ```dart
+Future<List<String>> fetchTitles(Dio dio) async {
+  final response = await dio.get<List<dynamic>>('/posts');
+  return [for (final json in response.data!) json['title'] as String];
+}
+
 @riverpod
 class PostsNotifier extends _$PostsNotifier {
   @override
   Future<List<String>> build() async {
     final dio = ref.watch(dioProvider);
-    final response = await dio.get('/posts');
-    return (response.data as List)
-        .map((json) => json['title'] as String)
-        .toList();
+    return fetchTitles(dio);
   }
 }
 ```
 
-**Descomenta la sección `PASO 2`.** Regenera con build_runner.
+**Resuelve las dos partes del `PASO 2`**: las declaraciones del final del archivo (deja comentado el bloque
+del `PASO 3`) y el `body` de `HomeScreen`, donde además borras la línea marcada con `Quita esta línea`.
+Regenera con build_runner.
 
 ✅ **Verifica**: la app muestra un spinner y luego una lista de ~100 títulos reales de
 `jsonplaceholder.typicode.com/posts`.
@@ -75,10 +80,7 @@ class PostsNotifier extends _$PostsNotifier {
 Future<List<String>> build() async {
   final dio = ref.watch(dioProvider);
   try {
-    final response = await dio.get('/posts');
-    return (response.data as List)
-        .map((json) => json['title'] as String)
-        .toList();
+    return await fetchTitles(dio);
   } on DioException catch (e) {
     if (e.type == DioExceptionType.connectionError) {
       throw Exception('Sin conexión a internet');
@@ -88,8 +90,11 @@ Future<List<String>> build() async {
 }
 ```
 
-**Reemplaza el `build()` del PASO 2 por esta versión** (sección `PASO 3`, comentada más abajo en
-el archivo). Regenera con build_runner.
+El `await` dentro del `try` es necesario: sin él, el error saldría después de dejar el bloque y el `catch`
+no lo vería.
+
+**Borra la línea marcada con `Quita esta línea en el PASO 3`** y descomenta el bloque `try`/`catch`.
+Regenera con build_runner.
 
 ✅ **Verifica**: activa el modo avión y reinicia la app (hot restart) — el mensaje de error debe
 ser "Sin conexión a internet", no el texto crudo de `DioException`.

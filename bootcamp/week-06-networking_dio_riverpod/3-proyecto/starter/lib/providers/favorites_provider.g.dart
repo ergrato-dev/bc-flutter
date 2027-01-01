@@ -15,15 +15,15 @@ final favoritesProvider = FavoritesNotifierProvider._();
 final class FavoritesNotifierProvider
     extends $NotifierProvider<FavoritesNotifier, Set<String>> {
   FavoritesNotifierProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'favoritesProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'favoritesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$favoritesNotifierHash();
@@ -49,8 +49,14 @@ abstract class _$FavoritesNotifier extends $Notifier<Set<String>> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<Set<String>, Set<String>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<Set<String>, Set<String>>, Set<String>, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<Set<String>, Set<String>>,
+              Set<String>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

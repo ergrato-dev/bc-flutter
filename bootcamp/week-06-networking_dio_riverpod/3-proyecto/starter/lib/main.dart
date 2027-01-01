@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'router/app_router.dart';
@@ -13,7 +13,7 @@ import 'router/app_router.dart';
 // lib/screens/home_screen.dart, y adaptar lib/models/item.dart al JSON de
 // tu dominio.
 void main() {
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -21,10 +21,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Domain Networking App',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      routerConfig: appRouter,
+    return ProviderScope(
+      // Riverpod 3 reintenta solo los providers que fallan (hasta 10 veces) y mientras tanto muestra el
+      // estado de carga. Se desactiva porque esta app reintenta con un botón (teoría 05).
+      retry: (retryCount, error) => null,
+      child: MaterialApp.router(
+        title: 'Domain Networking App',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        routerConfig: appRouter,
+      ),
     );
   }
 }

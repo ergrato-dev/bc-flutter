@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -36,7 +37,8 @@ final dio = Dio(
 );
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta las dos partes del `PASO 1`: el `import` de Dio y la
+instancia `dio`.
 
 ---
 
@@ -46,7 +48,7 @@ final dio = Dio(
 dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
 ```
 
-**Descomenta la sección `PASO 2`.**
+**Descomenta el `PASO 2`**, dentro de `main()`.
 
 ✅ **Verifica**: al correr la app, en la consola de debug (`flutter run` o DevTools) debe verse
 el request GET y el JSON completo de la respuesta.
@@ -56,8 +58,10 @@ el request GET y el JSON completo de la respuesta.
 ## Paso 3: GET real con FutureBuilder
 
 ```dart
-FutureBuilder<Response>(
-  future: dio.get('/posts/1'),
+final postRequest = dio.get<Map<String, dynamic>>('/posts/1');
+
+FutureBuilder(
+  future: postRequest,
   builder: (context, snapshot) {
     if (snapshot.connectionState == ConnectionState.waiting) {
       return const Center(child: CircularProgressIndicator());
@@ -65,17 +69,18 @@ FutureBuilder<Response>(
     if (snapshot.hasError) {
       return Center(child: Text('Error: ${snapshot.error}'));
     }
-    final data = snapshot.data!.data as Map<String, dynamic>;
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text(data['title'] as String),
+      child: Text(snapshot.data!.data!['title'] as String),
     );
   },
 )
 ```
 
-**Descomenta la sección `PASO 3`** y reemplaza el `body:` de `HomeScreen` por
-`body: const _PostTitle()`.
+El `Future` se crea fuera de `build()`: si se creara dentro, cada redibujado repetiría la petición.
+
+**Resuelve las dos partes del `PASO 3`**: la clase `PostTitle` y el `body` de `HomeScreen`, donde además
+borras la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: la pantalla muestra un spinner brevemente y luego el título de un post real
 obtenido de `jsonplaceholder.typicode.com/posts/1`.

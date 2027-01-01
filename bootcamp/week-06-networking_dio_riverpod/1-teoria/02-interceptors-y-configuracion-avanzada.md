@@ -17,11 +17,9 @@ Un interceptor es código que se ejecuta automáticamente **antes de enviar** un
 **al recibir** una respuesta, o **cuando ocurre un error** — sin que cada llamada a `dio.get()`
 tenga que repetir esa lógica.
 
-```
-request  ──▶ onRequest  ──▶ servidor ──▶ onResponse ──▶ código que llamó a dio.get()
-                                              │
-                                          onError (si falló)
-```
+1. `onRequest`: antes de enviar el request al servidor.
+2. `onResponse`: al llegar la respuesta, antes de entregarla al código que llamó a `dio.get()`.
+3. `onError`: en lugar de `onResponse`, si el request falló.
 
 Casos de uso típicos: logging, agregar un header de autenticación a **todos** los requests,
 reintentar automáticamente ante ciertos errores, medir tiempos de respuesta.
