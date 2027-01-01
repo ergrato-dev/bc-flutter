@@ -1,12 +1,7 @@
 # Videografía — Semana 02: Widgets y Layout
 
-- **Flutter Layout Cheat Sheet** — búsqueda recomendada en el canal oficial
-  [Flutter en YouTube](https://www.youtube.com/@FlutterDev): resumen visual de Row/Column/
-  Expanded/Flexible con animaciones.
-- **"Boxes" o "Flutter layout explained"** — series cortas del mismo canal que explican con
-  diagramas cómo Flutter calcula tamaños (constraints) — refuerza la teoría de
-  `RenderFlex overflowed`.
-- **Widget of the Week: ListView** — video corto oficial mostrando `ListView.builder` en acción.
+Esta semana no recomienda videos: no hay uno de menos de un año comprobado que mejore la documentación
+oficial. Para ver los conceptos en acción:
 
-> 📌 Nota para el instructor: reemplazar por enlaces directos a videos específicos una vez
-> confirmados/vigentes al iniciar la cohorte.
+- [Flutter — Layouts](https://docs.flutter.dev/ui/layout) — guía oficial con ejemplos visuales de Row, Column y Expanded
+- [Flutter — Understanding constraints](https://docs.flutter.dev/ui/layout/constraints) — ejemplos interactivos de cómo se calculan los tamaños

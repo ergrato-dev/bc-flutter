@@ -17,7 +17,7 @@ que organiza a otros widgets— es un **widget**. Un widget es una descripción 
 debería verse una parte de la interfaz en un momento dado.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
 
 > 💡 **Diferencia con React Native**: en RN, `<View>`/`<Text>` son componentes que renderizan
 > elementos nativos por debajo. En Flutter, los widgets **no** son elementos nativos — Flutter
-> dibuja cada píxel con su propio motor de renderizado (Skia/Impeller), lo que da consistencia
+> dibuja cada píxel con su propio motor de renderizado (Impeller), lo que da consistencia
 > visual perfecta entre iOS y Android.
 
 ### 2. `build()` y el widget tree
@@ -101,10 +101,10 @@ class _CounterState extends State<Counter> {
 
 ## ⚠️ Errores Comunes
 
-- Olvidar `const` en widgets que no cambian — no es solo estilo, afecta performance (semana 16).
+- Olvidar `const` en widgets que no cambian — no es solo estilo, afecta performance (semana 17).
 - Poner lógica de negocio dentro de `build()` — este método puede llamarse muchas veces, no debe
   tener efectos secundarios costosos.
-- Usar `StatefulWidget` quando `StatelessWidget` bastaría, complicando el código sin necesidad.
+- Usar `StatefulWidget` cuando `StatelessWidget` bastaría, complicando el código sin necesidad.
 
 ## 📚 Recursos Adicionales
 

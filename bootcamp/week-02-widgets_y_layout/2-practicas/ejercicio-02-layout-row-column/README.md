@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -34,11 +35,12 @@ Container(
     borderRadius: BorderRadius.circular(12),
     boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 6)],
   ),
-  child: const Text('Tarjeta base'),
+  child: child,
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y busca el `PASO 1`: borra la línea que dice `Quita esta línea` y
+descomenta las siguientes.
 
 ✅ **Verifica**: debe verse una tarjeta blanca con sombra y bordes redondeados.
 
@@ -49,14 +51,15 @@ Container(
 ```dart
 Row(
   children: [
-    const Icon(Icons.inventory_2, size: 40),
-    const SizedBox(width: 12),
+    Icon(Icons.inventory_2, size: 40),
+    SizedBox(width: 12),
     Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Nombre del elemento', style: TextStyle(fontWeight: FontWeight.bold)),
-          const Text('Descripción breve', overflow: TextOverflow.ellipsis),
+          Text('Nombre del elemento', style: TextStyle(fontWeight: FontWeight.bold)),
+          Text('Descripción larga...', overflow: TextOverflow.ellipsis),
+          PriceRow(), // vacío hasta el paso 3
         ],
       ),
     ),
@@ -64,8 +67,7 @@ Row(
 )
 ```
 
-**Descomenta la sección `PASO 2`** y reemplaza el contenido de la tarjeta del Paso 1 por este
-`Row`.
+**Resuelve el `PASO 2`** en `CardContent`: borra la línea marcada y descomenta el `Row`.
 
 ✅ **Verifica**: el texto largo NO debe desbordar la pantalla — debe cortarse con `...` si no cabe.
 
@@ -76,17 +78,17 @@ Row(
 ```dart
 Row(
   children: [
-    const Text('Nombre'),
-    const Spacer(),
-    const Text('\$45.000', style: TextStyle(fontWeight: FontWeight.bold)),
+    Text('Precio'),
+    Spacer(),
+    Text(r'$45.000', style: TextStyle(fontWeight: FontWeight.bold)),
   ],
 )
 ```
 
-**Descomenta la sección `PASO 3`** y agrégalo dentro de la `Column` del Paso 2.
+**Resuelve el `PASO 3`** en `PriceRow`. La `r` antes de la comilla evita que `$` se lea como una variable.
 
 ✅ **Verifica**: el precio debe quedar pegado al borde derecho de la tarjeta, sin importar el
-ancho del nombre.
+ancho del texto.
 
 ---
 

@@ -4,7 +4,7 @@
 /// aquí a datos de ejemplo antes de aplicarla a tu dominio.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: ListView, TextField y Filtrado ---');
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -33,7 +33,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _searchController = TextEditingController();
-  String _query = '';
+
+  // PASO 2: el texto que escribe el usuario
+  // Descomenta la siguiente línea:
+  // String _query = '';
 
   final _allItems = const [
     'Elemento Alfa',
@@ -43,6 +46,17 @@ class _HomeScreenState extends State<HomeScreen> {
     'Elemento Épsilon',
     'Elemento Zeta',
   ];
+
+  List<String> get visibleItems {
+    // ============================================
+    // PASO 3: filtrar la lista según _query
+    // ============================================
+    return _allItems; // Quita esta línea en el PASO 3
+    // Descomenta las siguientes líneas:
+    // return _allItems
+    //     .where((item) => item.toLowerCase().contains(_query.toLowerCase()))
+    //     .toList();
+  }
 
   @override
   void dispose() {
@@ -54,46 +68,30 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
-      body: const Center(child: Placeholder()), // se reemplaza en el PASO 1
+      body: Column(
+        children: [
+          // ============================================
+          // PASO 2: TextField para capturar la búsqueda
+          // ============================================
+          // Descomenta las siguientes líneas:
+          // TextField(
+          //   controller: _searchController,
+          //   decoration: const InputDecoration(labelText: 'Buscar', prefixIcon: Icon(Icons.search)),
+          //   onChanged: (value) => setState(() => _query = value),
+          // ),
+
+          // ============================================
+          // PASO 1: ListView.builder con datos estáticos
+          // ============================================
+          // Descomenta las siguientes líneas:
+          // Expanded(
+          //   child: ListView.builder(
+          //     itemCount: visibleItems.length,
+          //     itemBuilder: (context, index) => ListTile(title: Text(visibleItems[index])),
+          //   ),
+          // ),
+        ],
+      ),
     );
   }
 }
-
-// ============================================
-// PASO 1: ListView.builder con datos estáticos
-// ============================================
-// Descomenta las siguientes líneas y reemplaza el `body:` de arriba
-// (dentro de _HomeScreenState.build) por este ListView.builder usando
-// `_allItems`:
-//
-// ListView.builder(
-//   itemCount: _allItems.length,
-//   itemBuilder: (context, index) {
-//     final item = _allItems[index];
-//     return ListTile(title: Text(item));
-//   },
-// )
-
-// ============================================
-// PASO 2: TextField para capturar la búsqueda
-// ============================================
-// Descomenta las siguientes líneas y envuelve el body en una Column con
-// este TextField arriba y el ListView.builder del PASO 1 envuelto en
-// Expanded debajo:
-//
-// TextField(
-//   controller: _searchController,
-//   decoration: const InputDecoration(labelText: 'Buscar', prefixIcon: Icon(Icons.search)),
-//   onChanged: (value) => setState(() => _query = value),
-// ),
-
-// ============================================
-// PASO 3: Filtrar la lista según _query
-// ============================================
-// Descomenta las siguientes líneas dentro de build(), antes del `return`, y
-// usa `filtered` en vez de `_allItems` como itemCount/fuente del
-// ListView.builder:
-//
-// final filtered = _allItems
-//     .where((item) => item.toLowerCase().contains(_query.toLowerCase()))
-//     .toList();

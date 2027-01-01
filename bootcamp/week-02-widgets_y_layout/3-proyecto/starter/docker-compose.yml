@@ -1,11 +1,32 @@
 services:
+  # analyze y test
   flutter:
-    build: .
+    build:
+      context: .
+      target: sdk
+    image: bc-flutter:3.50.4
+    platform: linux/amd64
     volumes:
       - .:/app
       - flutter-pub-cache:/root/.pub-cache
     working_dir: /app
     command: flutter test
 
+  # build apk y appbundle: docker compose run --rm android flutter build apk
+  android:
+    build:
+      context: .
+      target: android
+    image: bc-flutter-android:3.50.4
+    platform: linux/amd64
+    profiles: [build]
+    volumes:
+      - .:/app
+      - flutter-pub-cache:/root/.pub-cache
+      - gradle-cache:/root/.gradle
+    working_dir: /app
+    command: flutter build apk
+
 volumes:
   flutter-pub-cache:
+  gradle-cache:

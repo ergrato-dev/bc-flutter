@@ -1,6 +1,6 @@
 # Semana 02 — Widgets y Layout
 
-> **Fase 1 — Fundamentos Flutter** | Semana 2 de 19 | ⏱️ 16 horas
+> **Fase 1 — Fundamentos Flutter** | Semana 2 de 21 | ⏱️ 16 horas
 
 Primera semana con Flutter real (semana 1 fue solo Dart). Construirás tu primera pantalla
 completa: widgets, layout con Row/Column, listas y una interacción básica de usuario.

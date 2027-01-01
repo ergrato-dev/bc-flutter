@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -34,7 +35,7 @@ MaterialApp(
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta las dos líneas del `PASO 1`, ambas dentro de `HomeScreen`.
 
 ✅ **Verifica**: la app debe mostrar una barra superior con el título y el texto centrado.
 
@@ -52,9 +53,10 @@ class Greeting extends StatelessWidget {
 }
 ```
 
-**Descomenta la sección `PASO 2`** (incluye usar `Greeting` dentro del `body`).
+**Descomenta el `PASO 2`**: primero la clase `Greeting` y después su uso dentro del `body`. Cambia
+`'Ada'` por tu nombre.
 
-✅ **Verifica**: el texto cambia a "Bienvenido, [tu nombre]".
+✅ **Verifica**: debajo del primer texto aparece "Bienvenido, [tu nombre]".
 
 ---
 
@@ -68,7 +70,7 @@ class TapCounter extends StatefulWidget {
 }
 ```
 
-**Descomenta la sección `PASO 3`** (la clase completa + su uso en el `body`).
+**Descomenta el `PASO 3`**: primero las dos clases y después su uso en el `body`.
 
 ✅ **Verifica**: al tocar el botón, el número en pantalla aumenta — sin recargar la app.
 

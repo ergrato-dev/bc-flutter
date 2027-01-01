@@ -45,7 +45,7 @@ Image.asset('assets/images/logo.png')
 ```
 
 > 💡 **Casos de uso móvil**: `Image.network` sin caché redescarga la imagen en cada rebuild —
-> en apps reales se usa el paquete `cached_network_image` (lo verás mencionado en semana 16,
+> en apps reales se usa el paquete `cached_network_image` (lo verás mencionado en semana 17,
 > performance).
 
 ### 3. Padding, SizedBox y espaciado

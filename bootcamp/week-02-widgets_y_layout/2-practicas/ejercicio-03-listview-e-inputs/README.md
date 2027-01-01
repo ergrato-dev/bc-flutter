@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -27,16 +28,16 @@ flutter run
 ## Paso 1: ListView.builder con datos estáticos
 
 ```dart
-ListView.builder(
-  itemCount: _allItems.length,
-  itemBuilder: (context, index) {
-    final item = _allItems[index];
-    return ListTile(title: Text(item));
-  },
+Expanded(
+  child: ListView.builder(
+    itemCount: visibleItems.length,
+    itemBuilder: (context, index) => ListTile(title: Text(visibleItems[index])),
+  ),
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`. `visibleItems` devuelve por ahora
+la lista completa. `Expanded` le da a la lista el alto que sobra en la `Column`.
 
 ✅ **Verifica**: debe verse una lista de 6 elementos de ejemplo, con scroll si no caben.
 
@@ -52,24 +53,22 @@ TextField(
 )
 ```
 
-**Descomenta la sección `PASO 2`** (agrega el `TextField` arriba del `ListView.builder`, dentro
-de una `Column`).
+**Descomenta las dos partes del `PASO 2`**: la variable `_query` y el `TextField`.
 
-✅ **Verifica**: al escribir, el texto en `_query` debe actualizarse (agrega un `print` temporal
-si quieres confirmarlo, aunque el paso 3 ya lo hace visible).
+✅ **Verifica**: el buscador aparece sobre la lista. Todavía no filtra: eso llega en el paso 3. El
+analizador avisa que `_query` no se usa; el aviso desaparece con el paso siguiente.
 
 ---
 
 ## Paso 3: Filtrar la lista según `_query`
 
 ```dart
-final filtered = _allItems
+return _allItems
     .where((item) => item.toLowerCase().contains(_query.toLowerCase()))
     .toList();
 ```
 
-**Descomenta la sección `PASO 3`** y usa `filtered` (en vez de `_allItems`) como fuente del
-`ListView.builder`.
+**Resuelve el `PASO 3`** en `visibleItems`: borra la línea marcada y descomenta las siguientes.
 
 ✅ **Verifica**: al escribir texto que coincide con algún elemento, la lista se reduce en tiempo
 real. Si no hay coincidencias, la lista debe quedar vacía (sin errores).

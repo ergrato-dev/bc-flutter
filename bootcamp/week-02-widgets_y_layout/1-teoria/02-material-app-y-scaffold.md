@@ -15,7 +15,7 @@ Al finalizar este archivo, comprenderás:
 ```dart
 MaterialApp(
   title: 'Mi App',
-  theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
+  theme: ThemeData(colorSchemeSeed: Colors.blue),
   home: const HomeScreen(),
 )
 ```
@@ -63,8 +63,12 @@ repetidos por toda la app.
 
 Flutter incluye dos sistemas de widgets con apariencia distinta:
 
+Cada uno viene en su propio paquete, que se agrega al `pubspec.yaml`. En código anterior a Flutter 3.50
+los verás importados desde `package:flutter/`: son los mismos widgets, cuando todavía venían dentro del SDK.
+
 | | Material | Cupertino |
 |---|---|---|
+| Paquete | `material_ui` | `cupertino_ui` |
 | Inspirado en | Android / Material Design (Google) | iOS (Apple) |
 | Widget raíz | `MaterialApp` | `CupertinoApp` |
 | Botón típico | `ElevatedButton` | `CupertinoButton` |

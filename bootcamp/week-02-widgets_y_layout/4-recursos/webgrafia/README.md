@@ -3,7 +3,7 @@
 ## Documentación oficial
 
 - [Flutter — Introduction to widgets](https://docs.flutter.dev/ui/widgets-intro)
-- [Flutter — Layout: Row and Column](https://docs.flutter.dev/ui/layout/widgets#row)
+- [Flutter — Layout: Row and Column](https://docs.flutter.dev/ui/widgets/layout)
 - [Flutter — Understanding constraints](https://docs.flutter.dev/ui/layout/constraints) —
   imprescindible para entender por qué ocurre `RenderFlex overflowed`
 - [Flutter — Material Components](https://docs.flutter.dev/ui/widgets/material)
@@ -16,4 +16,4 @@
 
 - [Flutter DevTools — Widget Inspector](https://docs.flutter.dev/tools/devtools/inspector) —
   permite inspeccionar visualmente el widget tree en ejecución (lo usarás más a fondo en
-  semana 16, pero vale la pena abrirlo desde ya)
+  semana 17, pero vale la pena abrirlo desde ya)

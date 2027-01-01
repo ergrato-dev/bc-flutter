@@ -112,7 +112,7 @@ constantemente al construir tarjetas y secciones.
 
 ## 📚 Recursos Adicionales
 
-- [Flutter — Layout: Row and Column](https://docs.flutter.dev/ui/layout/widgets#row)
+- [Flutter — Layout: Row and Column](https://docs.flutter.dev/ui/widgets/layout)
 - [Flutter — Understanding constraints](https://docs.flutter.dev/ui/layout/constraints)
 
 ## ✅ Checklist de Verificación

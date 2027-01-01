@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../data/sample_items.dart';
-import '../widgets/item_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================
 // SCREEN: HomeScreen
@@ -21,7 +18,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _searchController = TextEditingController();
-  String _query = '';
+  // TODO: declara aquí `String _query = '';`, el texto que escribe el usuario.
 
   @override
   void dispose() {
@@ -31,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // TODO: importa '../data/sample_items.dart' y '../widgets/item_card.dart'.
     // TODO: filtra `sampleItems` según `_query` (case-insensitive, por
     // `item.name`), igual que en el ejercicio 03. Guarda el resultado en
     // una variable `filteredItems`.
