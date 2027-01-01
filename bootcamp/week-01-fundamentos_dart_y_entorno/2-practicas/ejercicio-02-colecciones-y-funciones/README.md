@@ -39,8 +39,11 @@ final total = prices.fold<int>(0, (sum, p) => sum + p);
 ## Paso 2: Set — sin duplicados
 
 ```dart
-final tags = <String>{'dart', 'flutter', 'dart'};
+final tags = ['dart', 'flutter', 'dart'].toSet();
 ```
+
+Si escribes el `Set` directamente con el elemento repetido (`{'dart', 'flutter', 'dart'}`), el
+analizador te avisa con `equal_elements_in_set`.
 
 **Descomenta la sección `PASO 2`.**
 
@@ -77,5 +80,5 @@ String greet({required String name, String greeting = 'Hola'}) {
 
 ## ✅ Resultado final
 
-`dart run main.dart` debe imprimir 6 líneas: resultado de `where`+`fold`, el `Set` sin
-duplicados, el `Map` extendido y los dos saludos generados por la función.
+`dart run main.dart` debe imprimir el título y 7 líneas más: los resultados de `where` y `fold`, el
+`Set` sin duplicados y su tamaño, el `Map` extendido y los dos saludos generados por la función.

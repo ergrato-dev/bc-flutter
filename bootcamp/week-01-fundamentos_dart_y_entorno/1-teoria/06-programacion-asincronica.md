@@ -50,6 +50,7 @@ Future<String> fetchUser(String id) async {
 Future<void> loadUser() async {
   try {
     final user = await fetchUser('');
+    print(user);
   } catch (error) {
     print('Error al cargar usuario: $error');
   }

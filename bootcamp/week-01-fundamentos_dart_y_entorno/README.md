@@ -1,6 +1,6 @@
 # Semana 01 — Fundamentos de Dart y Entorno
 
-> **Fase 0 — Lenguaje (Dart)** | Semana 1 de 19 | ⏱️ 16 horas
+> **Fase 0 — Lenguaje (Dart)** | Semana 1 de 21 | ⏱️ 16 horas
 
 Esta semana no toca Flutter todavía: dominarás Dart, el lenguaje sobre el que se construye todo
 el resto del bootcamp, siguiendo el mismo patrón "lenguaje puente → framework" que otros

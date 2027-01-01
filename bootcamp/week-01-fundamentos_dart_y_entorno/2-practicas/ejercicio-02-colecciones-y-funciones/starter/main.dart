@@ -21,7 +21,7 @@ void main() {
   // PASO 2: Set — sin duplicados
   // ============================================
   // Descomenta las siguientes líneas:
-  // final tags = <String>{'dart', 'flutter', 'dart'};
+  // final tags = ['dart', 'flutter', 'dart'].toSet();
   // print(tags);
   // print(tags.length);
 

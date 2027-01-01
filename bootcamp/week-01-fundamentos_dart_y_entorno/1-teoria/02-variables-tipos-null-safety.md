@@ -26,7 +26,7 @@ const appName = 'BC Flutter';
 > 💡 **`final` vs `const`**: usa `const` cuando el valor se conoce al compilar (literales,
 > constructores `const`). Usa `final` cuando el valor se calcula en runtime pero no debe
 > reasignarse. En Flutter, `const` en constructores de widgets es clave para performance
-> (lo verás en semana 16).
+> (lo verás en semana 17).
 
 ### 2. Tipos básicos
 
@@ -50,7 +50,7 @@ explícitamente con `?`:
 
 ```dart
 String name = 'Ada';       // NO puede ser null
-String? nickname;          // SÍ puede ser null (y arranca en null)
+String? nickname = findNickname('grace'); // SÍ puede ser null: la función devuelve String?
 
 // nickname.length; // ❌ Error de compilación: podría ser null
 
@@ -64,8 +64,7 @@ final displayName = nickname ?? 'Sin apodo';
 nickname ??= 'Anónimo';
 
 // Operador ! — "confío en que no es null" (úsalo solo si estás seguro)
-String? maybeNull = 'seguro';
-String definitelyNotNull = maybeNull!;
+String definitelyNotNull = findNickname('ada')!;
 ```
 
 > ⚠️ **`!` es una promesa, no una garantía**: si te equivocas, Dart lanza una excepción en

@@ -42,11 +42,7 @@ Future<void> main() async {
   // }
 }
 
-// ============================================
-// Declaraciones de apoyo para los pasos de arriba
-// (no necesitas modificar nada aquí, solo úsalas)
-// ============================================
-
+/// Declaraciones de apoyo para los pasos de arriba: no necesitas modificar nada de aquí en adelante.
 class Product {
   final String name;
   final double price;

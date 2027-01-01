@@ -50,7 +50,7 @@ mixin Identifiable {
 }
 ```
 
-**Descomenta la sección `PASO 2`** (incluye la clase `Order with Identifiable`).
+**Descomenta la sección `PASO 2`.** La clase `Order with Identifiable` ya está al final del archivo.
 
 ✅ **Verifica**: debe imprimir un `shortId` de 6 caracteres.
 

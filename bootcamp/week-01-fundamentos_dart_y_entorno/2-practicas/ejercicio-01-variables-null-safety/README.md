@@ -49,14 +49,16 @@ const pi = 3.1416; // conocido en compilación
 
 ## Paso 2: Tipos nulables y el operador `?.`
 
+`findNickname` ya viene en el archivo. Su tipo de retorno es `String?`: puede devolver un texto o `null`.
+
 ```dart
-String? nickname;
+String? nickname = findNickname('grace'); // Grace no tiene apodo
 print(nickname?.length); // null, sin lanzar excepción
 ```
 
 **Descomenta la sección `PASO 2`.**
 
-✅ **Verifica**: debe imprimir `null` (no un error) en la primera línea.
+✅ **Verifica**: debe imprimir `null`, no un error.
 
 ---
 
@@ -76,19 +78,19 @@ nickname ??= 'Anónimo';
 ## Paso 4: El operador `!` (y su riesgo)
 
 ```dart
-String? maybeNull = 'seguro';
-String definitelyNotNull = maybeNull!;
+final maybeNull = findNickname('ada'); // String?
+final String definitelyNotNull = maybeNull!;
 ```
 
 **Descomenta la sección `PASO 4`.**
 
-✅ **Verifica**: debe imprimir `seguro` sin lanzar excepción — porque en este caso sabemos que
-no es null. Si lo intentaras sobre una variable realmente `null`, Dart lanzaría una excepción
-en tiempo de ejecución.
+✅ **Verifica**: debe imprimir `Ada L.` sin lanzar excepción, porque sabemos que Ada sí tiene apodo.
+Cambia `'ada'` por `'grace'` y ejecútalo de nuevo: Dart lanza una excepción en tiempo de ejecución.
+Deshaz el cambio antes de seguir.
 
 ---
 
 ## ✅ Resultado final
 
-Al descomentar los 4 pasos, `dart run main.dart` debe imprimir 6 líneas sin ningún error de
+Al descomentar los 4 pasos, `dart run main.dart` debe imprimir el título y 6 líneas más, sin ningún error de
 compilación ni excepción en runtime.

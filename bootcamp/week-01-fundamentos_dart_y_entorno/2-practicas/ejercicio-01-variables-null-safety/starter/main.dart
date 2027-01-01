@@ -19,7 +19,7 @@ void main() {
   // PASO 2: Tipos nulables y el operador ?.
   // ============================================
   // Descomenta las siguientes líneas:
-  // String? nickname;
+  // String? nickname = findNickname('grace');
   // print(nickname?.length);
 
   // ============================================
@@ -35,7 +35,11 @@ void main() {
   // PASO 4: El operador ! (úsalo solo si estás seguro)
   // ============================================
   // Descomenta las siguientes líneas:
-  // String? maybeNull = 'seguro';
-  // String definitelyNotNull = maybeNull!;
+  // final maybeNull = findNickname('ada');
+  // final String definitelyNotNull = maybeNull!;
   // print(definitelyNotNull);
 }
+
+/// Función de apoyo, no necesitas modificarla. Devuelve `null` si el usuario no tiene apodo:
+/// por eso su tipo de retorno es `String?`.
+String? findNickname(String user) => user == 'ada' ? 'Ada L.' : null;

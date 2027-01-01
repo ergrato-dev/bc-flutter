@@ -1,5 +1,3 @@
-import 'services/item_repository.dart';
-
 // ============================================
 // Modelador de Dominio en Consola — Proyecto Semana 1
 // ============================================
@@ -11,9 +9,10 @@ import 'services/item_repository.dart';
 // a tu dominio antes de completar los TODOs de aquí.
 
 Future<void> main() async {
-  final repository = ItemRepository();
-
   print('Cargando elementos de tu dominio...');
+
+  // TODO: importa `services/item_repository.dart` y crea un `ItemRepository`
+  // en una variable `repository`.
 
   // TODO: usa `await` para obtener la lista de items desde `repository.fetchItems()`
   // y guárdala en una variable `items`.

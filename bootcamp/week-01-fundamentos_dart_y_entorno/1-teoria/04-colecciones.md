@@ -29,7 +29,7 @@ const readonlyTags = ['dart', 'flutter'];
 ### 2. Set — colección sin duplicados
 
 ```dart
-final uniqueTags = <String>{'dart', 'flutter', 'dart'}; // {'dart', 'flutter'}
+final uniqueTags = ['dart', 'flutter', 'dart'].toSet(); // {'dart', 'flutter'}
 
 uniqueTags.add('mobile');
 print(uniqueTags.contains('flutter')); // true

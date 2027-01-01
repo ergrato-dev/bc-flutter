@@ -62,7 +62,7 @@ docker compose run --rm flutter dart test
 
 1. Código adaptado a tu dominio (modelo, repositorio, main)
 2. `dart analyze` sin errores
-3. `dart test` pasando (el test incluido en `test/` no requiere cambios)
+3. `dart test` pasando (los tests de `test/` fallan hasta que completes los TODOs; no los modifiques)
 4. README actualizado con una descripción breve de tu dominio elegido
 
 ## 📊 Criterios de Evaluación

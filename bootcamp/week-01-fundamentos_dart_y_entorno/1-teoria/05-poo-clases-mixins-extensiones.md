@@ -21,7 +21,7 @@ class Product {
   const Product({required this.name, required this.price});
 
   // Constructor con nombre (named constructor)
-  const Product.free(String name) : this.name = name, price = 0;
+  const Product.free(this.name) : price = 0;
 
   double get priceWithTax => price * 1.19; // getter
 }
@@ -32,7 +32,7 @@ final sample = Product.free('Muestra gratis');
 
 > 💡 **Por qué `const` en el constructor**: si todos los campos son `final` y sus valores son
 > conocidos en compilación, un constructor `const` permite que Flutter reutilice la misma
-> instancia entre rebuilds — la optimización de performance más simple que existe (semana 16).
+> instancia entre rebuilds — la optimización de performance más simple que existe (semana 17).
 
 ### 2. Herencia
 
