@@ -9,4 +9,4 @@
 - [Flutter — Build a form with validation (guía oficial)](https://docs.flutter.dev/cookbook/forms/validation)
 - [Flutter — TextField keyboardType (referencia de tipos de teclado)](https://api.flutter.dev/flutter/services/TextInputType-class.html)
 - [Material Design — Text fields (guía de UX de formularios)](https://m3.material.io/components/text-fields/guidelines)
-- [riverpod.dev — AsyncValue.guard() (referencia)](https://riverpod.dev/docs/essentials/side_effects)
+- [riverpod.dev — Notifiers y efectos secundarios](https://riverpod.dev/docs/concepts2/providers)
