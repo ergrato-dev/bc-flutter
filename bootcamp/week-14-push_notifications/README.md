@@ -8,7 +8,7 @@ Al finalizar esta semana, el estudiante será capaz de:
 
 - [ ] Configurar Firebase Cloud Messaging en un proyecto Flutter con FlutterFire CLI
 - [ ] Solicitar permiso de notificaciones en iOS y Android 13+ (`POST_NOTIFICATIONS`)
-- [ ] Obtener y renovar el FCM token del dispositivo (`getToken`, `onTokenRefresh`)
+- [ ] Registrar el dispositivo en FCM y leer su FID (`register`, `onRegistered`)
 - [ ] Manejar mensajes en los tres estados de la app: foreground, background y terminated
 - [ ] Mostrar una notificación local visible cuando el mensaje llega con la app en foreground
 - [ ] Navegar a una pantalla específica al tocar una notificación (deep link con el payload)
@@ -34,7 +34,7 @@ Al finalizar esta semana, el estudiante será capaz de:
 ### Teoría
 
 1. [Configuración de Firebase Cloud Messaging](1-teoria/01-configuracion-firebase-cloud-messaging.md)
-2. [Fundamentos de FCM: Tokens y Topics](1-teoria/02-fcm-fundamentos-tokens-y-topics.md)
+2. [Fundamentos de FCM: Registro y Topics](1-teoria/02-fcm-fundamentos-tokens-y-topics.md)
 3. [Manejo de Mensajes: Foreground, Background y Terminated](1-teoria/03-manejo-mensajes-foreground-background-terminated.md)
 4. [Permisos de Notificaciones](1-teoria/04-permisos-de-notificaciones.md)
 5. [Deep Linking desde Notificaciones](1-teoria/05-deep-linking-desde-notificaciones.md)
@@ -42,7 +42,7 @@ Al finalizar esta semana, el estudiante será capaz de:
 
 ### Prácticas
 
-1. [Ejercicio 01 — Configurar Firebase y Obtener el Token](2-practicas/ejercicio-01-configurar-firebase-y-token/README.md)
+1. [Ejercicio 01 — Configurar Firebase y Registrar el Dispositivo](2-practicas/ejercicio-01-configurar-firebase-y-token/README.md)
 2. [Ejercicio 02 — Notificación Local en Foreground](2-practicas/ejercicio-02-notificacion-local-foreground/README.md)
 3. [Ejercicio 03 — Deep Link al Tocar la Notificación](2-practicas/ejercicio-03-deep-link-notificacion/README.md)
 

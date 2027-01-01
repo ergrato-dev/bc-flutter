@@ -7,7 +7,7 @@
 
 - Leer `message.data` para decidir a dónde navegar
 - Conectar `onMessageOpenedApp` (background → foreground) con `go_router`
-- Resolver `getInitialMessage()` (terminated → foreground) antes de montar el router
+- Resolver `getInitialMessage()` (terminated → foreground) cuando el inicio ya está montado
 
 ## 📋 Requisitos
 
@@ -19,6 +19,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutterfire configure
 flutter run
@@ -28,42 +29,42 @@ flutter run
 
 ## Paso 1: inicializar Firebase
 
-Igual que en los ejercicios anteriores: corre `flutterfire configure`, luego **abre
-`starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+Igual que en los ejercicios anteriores, incluido el registro por FID en el proyecto nativo: **abre
+`starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`.
 
-## Paso 2: resolver el mensaje inicial (terminated)
+## Paso 2: leer el `data` del mensaje
 
-Antes de construir el router, hay que preguntar si la app se abrió desde una notificación con
-la app completamente cerrada:
-
-```dart
-// Ejemplo explicativo (no el código del ejercicio):
-final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
-final initialLocation = _routeFromMessage(initialMessage) ?? '/';
-```
-
-**Descomenta la sección `PASO 2`** en `starter/lib/main.dart`.
-
-## Paso 3: conectar `onMessageOpenedApp` (background)
+La ruta sale de `data`, nunca del texto visible:
 
 ```dart
-// Ejemplo explicativo (no el código del ejercicio):
-FirebaseMessaging.onMessageOpenedApp.listen((message) {
-  final route = _routeFromMessage(message);
-  if (route != null) router.push(route);
-});
+String? routeFromMessage(RemoteMessage? message) {
+  final itemId = message?.data['itemId'];
+  return message?.data['type'] == 'item_detail' && itemId != null ? '/items/$itemId' : null;
+}
 ```
 
-**Descomenta la sección `PASO 3`** en `starter/lib/main.dart`.
+**Resuelve los dos bloques `PASO 2`**: las funciones `routeFromMessage()` y `openMessage()`, y el botón (borra la línea
+marcada con `Quita esta línea`).
 
-✅ **Verifica** (necesitas un backend o la consola no permite adjuntar `data` fácilmente — usa
-`curl` con la API HTTP v1 de FCM, o simula tocando el botón "Simular notificación" del
-`HomeScreen`, que llama a la misma función `_routeFromMessage` con un `RemoteMessage` de
-prueba): tocar la notificación —o el botón de simulación— navega a
-`DetailScreen` mostrando el `itemId` leído del `data` payload, tanto si la app estaba en
-background como si estaba cerrada (reinicia la app después de simular terminated).
+✅ **Verifica**: "Simular notificación" abre `DetailScreen` con "Elemento #42", y la flecha vuelve al inicio.
+
+---
+
+## Paso 3: conectar los toques reales
+
+```dart
+FirebaseMessaging.onMessageOpenedApp.listen(openMessage);               // estaba en background
+openMessage(await FirebaseMessaging.instance.getInitialMessage());      // estaba cerrada
+```
+
+**Descomenta el `PASO 3`**, dentro de `listenToTaps()`. `HomeScreen` la llama en `initState()`: ahí el router ya muestra
+el inicio, así que se puede navegar y volver. El ejercicio trae un test que simula los dos casos: córrelo con
+`flutter test`.
+
+✅ **Verifica** con un mensaje real: crea un mensaje de prueba en Firebase Console y, en las opciones adicionales, agrega
+los datos personalizados `type` = `item_detail` e `itemId` = `7`. Tócalo con la app en segundo plano y luego con la app
+cerrada: las dos veces abre "Elemento #7". Para conseguir el FID, usa el código del ejercicio 01.
 
 ## ✅ Resultado final
 
-La app navega a la pantalla de detalle correcta según el `itemId` del payload, sin importar si
-el mensaje llegó con la app en background o completamente cerrada.
+La app abre la pantalla de detalle que indica el mensaje, tanto si estaba en background como si estaba cerrada.

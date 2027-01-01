@@ -6,7 +6,7 @@ Al finalizar este archivo, comprenderás:
 
 - Los tres estados posibles de la app cuando llega un mensaje FCM
 - Qué callback de `firebase_messaging` corresponde a cada estado
-- Por qué Android no muestra el mensaje automáticamente en foreground
+- Por qué el sistema no muestra el mensaje en foreground y cómo resolverlo en cada plataforma
 - Cómo mostrar una notificación local con `flutter_local_notifications`
 
 ## 📋 Conceptos Clave
@@ -29,47 +29,56 @@ un callback diferente:
 > sistema operativo (no tu código) decide si despierta la app o solo muestra la notificación en
 > la bandeja del sistema.
 
-### 2. Foreground — tú controlas si se muestra
+### 2. Foreground — tú decides si se muestra
 
-Con la app abierta, FCM **no** muestra ninguna notificación visual por sí solo — solo entrega el
-mensaje a tu código vía `onMessage`. Depende de ti decidir si lo muestras:
+Con la app abierta, ni Android ni iOS muestran el mensaje por su cuenta. FCM solo lo entrega a tu código. Cada
+plataforma se resuelve distinto:
+
+- **iOS** lo muestra si se lo pides una vez, al arrancar:
+
+  ```dart
+  await FirebaseMessaging.instance
+      .setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+  ```
+
+- **Android** no tiene esa opción: escuchas `onMessage` y creas tú una notificación local.
+
+### 3. `flutter_local_notifications` — la notificación local en Android
+
+Android 8+ exige que cada notificación pertenezca a un **canal**, que debe existir antes de mostrarla:
 
 ```dart
-FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-  final notification = message.notification;
-  if (notification == null) return;
+// En iOS devuelve null: allí no hace falta.
+final android = FlutterLocalNotificationsPlugin()
+    .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
-  // Sin esto, el usuario con la app abierta nunca se entera del mensaje —
-  // a diferencia de background/terminated, donde el sistema operativo sí
-  // lo muestra automáticamente en la bandeja.
-  _showLocalNotification(notification.title, notification.body);
-});
-```
+const channel = AndroidNotificationChannel(
+  'high_importance_channel',
+  'Notificaciones importantes',
+  importance: Importance.max,
+);
 
-### 3. `flutter_local_notifications` — mostrar la notificación local
-
-```dart
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
-final _localNotifications = FlutterLocalNotificationsPlugin();
-
-Future<void> _showLocalNotification(String? title, String? body) async {
-  const androidDetails = AndroidNotificationDetails(
-    'high_importance_channel', // debe coincidir con el canal creado al iniciar
-    'Notificaciones importantes',
-    importance: Importance.max,
+Future<void> setUpForeground() async {
+  await android?.initialize(
+    settings: const AndroidInitializationSettings('@mipmap/ic_launcher'), // ícono por defecto
   );
+  await android?.createNotificationChannel(channel);
 
-  // flutter_local_notifications 22+: show() usa parámetros nombrados —
-  // solo `id` es posicional-requerido, el resto es opcional.
-  await _localNotifications.show(
-    id: 0,
-    title: title,
-    body: body,
-    notificationDetails: const NotificationDetails(android: androidDetails),
-  );
+  FirebaseMessaging.onMessage.listen((message) {
+    final notification = message.notification;
+    if (notification == null) return; // mensaje solo de datos: nada que mostrar
+    android?.show(
+      id: notification.hashCode, // un id repetido reemplaza la notificación anterior
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: AndroidNotificationDetails(channel.id, channel.name),
+    );
+  });
 }
 ```
+
+El paquete exige dos ajustes en `android/app/build.gradle.kts`: `compileSdk = 37` y *desugaring*, que permite usar
+clases nuevas de Java en versiones viejas de Android. El ejercicio 02 los muestra.
 
 ### 4. Background handler — función top-level obligatoria
 
@@ -111,16 +120,15 @@ Future<void> checkInitialMessage() async {
 
 ## ⚠️ Errores Comunes
 
-- **Esperar que Android muestre el mensaje solo en foreground**: es exactamente lo contrario a
-  background/terminated, donde el sistema operativo sí lo hace automáticamente.
+- **Esperar que el mensaje aparezca solo en foreground**: eso ocurre en background y terminated, donde lo muestra el
+  sistema operativo.
 - **Poner el background handler dentro de una clase o como closure**: falla en tiempo de
   ejecución — debe ser una función top-level con `@pragma('vm:entry-point')`.
-- **No consultar `getInitialMessage()` antes de montar el router**: la navegación al abrir desde
-  terminated se pierde si se consulta tarde (ver teoría 05).
+- **Navegar con `getInitialMessage()` antes de que el inicio esté montado**: la ruta se pierde (ver teoría 05).
 
 ## 📚 Recursos Adicionales
 
-- [FCM — Recibir mensajes en Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/receive)
+- [FCM — Recibir mensajes en Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/receive-messages)
 - [flutter_local_notifications — pub.dev](https://pub.dev/packages/flutter_local_notifications)
 
 ## ✅ Checklist de Verificación

@@ -4,29 +4,26 @@
 
 Al finalizar este archivo, comprenderás:
 
-- Por qué iOS requiere permiso explícito para mostrar notificaciones y Android tradicionalmente no
+- Cuándo exige permiso cada plataforma
 - Qué cambió en Android 13 con `POST_NOTIFICATIONS`
 - Cómo solicitar el permiso con `firebase_messaging` de forma que cubra ambas plataformas
 - Los valores de `AuthorizationStatus` y qué significa cada uno
 
 ## 📋 Conceptos Clave
 
-### 1. iOS — permiso obligatorio desde siempre
-
-En iOS, ninguna app puede mostrar notificaciones sin que el usuario lo autorice explícitamente
-mediante un diálogo del sistema. `firebase_messaging` expone este permiso con
-`requestPermission()`:
+### 1. Un solo método para las dos plataformas
 
 ```dart
-Future<AuthorizationStatus> requestNotificationPermission() async {
-  final settings = await FirebaseMessaging.instance.requestPermission(
-    alert: true,
-    badge: true,
-    sound: true,
-  );
-  return settings.authorizationStatus;
+Future<bool> ensurePermission() async {
+  final settings = await FirebaseMessaging.instance.requestPermission();
+  return settings.authorizationStatus == AuthorizationStatus.authorized ||
+      settings.authorizationStatus == AuthorizationStatus.provisional;
 }
 ```
+
+- **iOS** siempre ha exigido el permiso: muestra un diálogo del sistema.
+- **Android 13 o superior** exige `POST_NOTIFICATIONS`, un permiso runtime como el de cámara.
+- **Android 12 o anterior** no muestra diálogo: responde según los ajustes de la app.
 
 ### 2. `AuthorizationStatus` — los cuatro estados
 
@@ -41,50 +38,17 @@ Future<AuthorizationStatus> requestNotificationPermission() async {
 > de `permission_handler` para cámara, ubicación, etc. `AuthorizationStatus` es específico de
 > `firebase_messaging` — nombres distintos para el mismo concepto de "estado de un permiso".
 
-### 3. Android — el cambio en Android 13
+### 3. ¿Y `permission_handler`?
 
-Hasta Android 12, las apps podían mostrar notificaciones sin pedir permiso. Desde **Android 13**
-(API 33), `POST_NOTIFICATIONS` es un permiso runtime como cámara o ubicación — hay que
-declararlo y solicitarlo:
+La semana 13 usó `permission_handler` para la cámara. También cubre las notificaciones
+(`Permission.notification`), pero aquí sobra: `requestPermission()` ya pide `POST_NOTIFICATIONS`, y el manifest de
+`firebase_messaging` ya lo declara. Pedirlo por los dos caminos repite trabajo. Una app con notificaciones locales y sin
+Firebase sí lo necesitaría, y tendría que declarar el permiso ella misma.
 
-```xml
-<!-- android/app/src/main/AndroidManifest.xml -->
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-```
+### 4. Registrar después de autorizar
 
-```dart
-import 'package:permission_handler/permission_handler.dart';
-
-Future<bool> ensureNotificationPermission() async {
-  // permission_handler ya cubre POST_NOTIFICATIONS — mismo patrón check →
-  // request de la semana 13, sin necesitar código específico de Android 13.
-  var status = await Permission.notification.status;
-  if (status.isDenied) {
-    status = await Permission.notification.request();
-  }
-  return status.isGranted;
-}
-```
-
-En Android 12 o anterior, `Permission.notification.status` devuelve `granted` automáticamente
-(no hay diálogo que mostrar), así que este código es seguro en todas las versiones.
-
-### 4. Un flujo que cubre ambas plataformas
-
-```dart
-Future<bool> ensurePushPermission() async {
-  final settings = await FirebaseMessaging.instance.requestPermission();
-  final iosOk = settings.authorizationStatus == AuthorizationStatus.authorized ||
-      settings.authorizationStatus == AuthorizationStatus.provisional;
-
-  // En Android, requestPermission() de firebase_messaging ya delega a
-  // POST_NOTIFICATIONS internamente desde firebase_messaging 14+ — pero
-  // usar permission_handler explícito es más claro para auditar el estado.
-  final androidOk = await ensureNotificationPermission();
-
-  return Platform.isIOS ? iosOk : androidOk;
-}
-```
+Con el permiso concedido se llama `register()` (teoría 02). En Android el registro funciona aun sin permiso, pero los
+mensajes con `notification` no se muestran: para el usuario es como si no llegaran.
 
 ### 5. Casos de Uso Móvil
 
@@ -96,10 +60,8 @@ tasa de aceptación frente a pedirlo en frío al arrancar.
 
 - **Pedir el permiso apenas abre la app**: sin contexto, los usuarios tienden a rechazarlo — y
   en iOS, si lo rechazan, solo pueden revertirlo manualmente desde Ajustes.
-- **Olvidar declarar `POST_NOTIFICATIONS` en el manifest de Android**: sin la declaración, la
-  solicitud de permiso falla silenciosamente en Android 13+.
-- **Asumir que `getToken()` funciona sin permiso en iOS**: devuelve `null` hasta que el usuario
-  autoriza — verifica siempre antes de enviarlo al backend.
+- **Probar solo en un emulador con Android 12**: allí todo funciona sin pedir nada. Usa uno con Android 13 o superior.
+- **Tratar `provisional` como denegado**: en iOS significa que los mensajes sí llegan, en silencio.
 
 ## 📚 Recursos Adicionales
 

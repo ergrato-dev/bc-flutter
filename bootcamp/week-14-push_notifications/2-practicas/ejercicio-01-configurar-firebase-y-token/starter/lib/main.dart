@@ -1,21 +1,31 @@
-/// Ejercicio 01 — Configurar Firebase y Obtener el Token
-/// Qué: inicializar Firebase Cloud Messaging en un proyecto propio y obtener
-/// el FCM token del dispositivo.
-/// Para qué: es el primer paso de cualquier feature de push notifications —
-/// sin este token, un backend no tiene a quién enviarle un mensaje.
+/// Ejercicio 01 — Configurar Firebase y Registrar el Dispositivo
+/// Qué: conectar la app con tu proyecto de Firebase y obtener el FID, el
+/// identificador de esta instalación.
+/// Para qué: sin ese identificador, un backend no tiene a quién enviarle un
+/// mensaje.
 library;
 
-import 'package:flutter/material.dart';
-// Descomenta estos imports en el PASO 1, después de correr `flutterfire
-// configure` (ver README) — firebase_options.dart no existe hasta entonces.
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+// ============================================
+// PASO 1: importar Firebase (antes corre `flutterfire configure`)
+// ============================================
+// Descomenta las siguientes líneas:
 // import 'package:firebase_core/firebase_core.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 // import 'firebase_options.dart';
 
 Future<void> main() async {
-  // TODO temporal: en el PASO 1, agrega WidgetsFlutterBinding.ensureInitialized()
-  // y Firebase.initializeApp(...) — ver instrucciones al final del archivo.
-  debugPrint('--- Ejercicio 01: Configurar Firebase y Obtener el Token ---');
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // ============================================
+  // PASO 1: inicializar Firebase antes de runApp()
+  // ============================================
+  // Descomenta la siguiente línea:
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -26,7 +36,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -40,11 +50,44 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // ignore: prefer_final_fields — se reasigna con setState al completar el PASO 2.
-  String _token = 'sin consultar';
+  StreamSubscription<String>? _subscription;
+  String _status = 'Sin registrar';
 
-  // TODO temporal: en el PASO 2, agrega el método `_getToken` — ver
-  // instrucciones al final del archivo.
+  void _show(String text) => setState(() => _status = text);
+
+  @override
+  void initState() {
+    super.initState();
+    // ============================================
+    // PASO 2: escuchar el FID
+    // ============================================
+    // Descomenta las siguientes líneas:
+    // _subscription = FirebaseMessaging.instance.onRegistered.listen((fid) {
+      /// Con el FID se le puede escribir a este dispositivo: nunca va al log de release.
+    //   if (kDebugMode) debugPrint('FID: $fid');
+    //   _show(fid);
+    // });
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  // ============================================
+  // PASO 3: pedir el permiso y registrar el dispositivo
+  // ============================================
+  // Descomenta las siguientes líneas:
+  // Future<void> _register() async {
+  //   final settings = await FirebaseMessaging.instance.requestPermission();
+  //   if (!mounted) return;
+  //   if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+  //     _show('Permiso de notificaciones denegado');
+  //     return;
+  //   }
+  //   await FirebaseMessaging.instance.register();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -56,13 +99,14 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SelectableText(_token, textAlign: TextAlign.center),
+              SelectableText(_status, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              // TODO temporal: en el PASO 2, reemplaza este onPressed por
-              // `_getToken` — ver instrucciones abajo.
               ElevatedButton(
-                onPressed: () => debugPrint('obtener token'),
-                child: const Text('Obtener token'),
+                // PASO 3: conecta el botón con _register
+                onPressed: () => _show(kDebugMode ? 'Completa el PASO 3' : ''), // Quita esta línea al completar el PASO 3
+                // Descomenta la siguiente línea:
+                // onPressed: _register,
+                child: const Text('Registrar dispositivo'),
               ),
             ],
           ),
@@ -71,31 +115,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: inicializar Firebase
-// ============================================
-// Después de correr `flutterfire configure` (ver README), reemplaza main()
-// por esto (y descomenta los imports de arriba):
-//
-// Future<void> main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-//   runApp(const MyApp());
-// }
-
-// ============================================
-// PASO 2: obtener el FCM token
-// ============================================
-// Agrega este método a `_HomeScreenState` y conéctalo al botón:
-//
-// Future<void> _getToken() async {
-//   final token = await FirebaseMessaging.instance.getToken();
-//   setState(() => _token = token ?? 'sin token (¿permiso concedido en iOS?)');
-// }
-//
-// onPressed: _getToken,
-//
-// ✅ Verifica en un dispositivo/emulador real: el token (una cadena larga)
-// debe aparecer en pantalla. Cópialo para el Paso 3 del README (mensaje de
-// prueba desde Firebase Console).

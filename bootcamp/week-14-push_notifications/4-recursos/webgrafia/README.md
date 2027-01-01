@@ -3,9 +3,9 @@
 ## Documentación oficial
 
 - [FlutterFire — Overview](https://firebase.google.com/docs/flutter/setup)
-- [FCM — Recibir mensajes en Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/receive)
-- [FCM — Tokens de registro](https://firebase.google.com/docs/cloud-messaging/manage-tokens)
-- [FCM — Topics](https://firebase.google.com/docs/cloud-messaging/flutter/topic-messaging)
+- [FCM — Recibir mensajes en Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/receive-messages)
+- [FCM — Gestión de registros](https://firebase.google.com/docs/cloud-messaging/manage-tokens)
+- [FCM — Topics](https://firebase.google.com/docs/cloud-messaging/topic-messaging)
 - [FCM — Guía de arquitectura de servidor](https://firebase.google.com/docs/cloud-messaging/server)
 - [Android — permiso POST_NOTIFICATIONS](https://developer.android.com/develop/ui/views/notifications/notification-permission)
 

@@ -31,9 +31,12 @@ Configurar Firebase a mano (copiar `google-services.json`, editar `build.gradle`
 propenso a errores. El equipo de Firebase mantiene una CLI que lo automatiza:
 
 ```bash
-dart pub global activate flutterfire_cli
+firebase login                                       # requiere la Firebase CLI instalada
+dart pub global activate flutterfire_cli 1.5.0
 flutterfire configure
 ```
+
+`flutterfire` usa por debajo la [Firebase CLI](https://firebase.google.com/docs/cli): instálala primero.
 
 `flutterfire configure` pregunta a qué proyecto de Firebase conectar, qué plataformas
 (Android/iOS) registrar, y genera automáticamente:
@@ -42,11 +45,24 @@ flutterfire configure
 - `android/app/google-services.json` — configuración nativa Android
 - `ios/Runner/GoogleService-Info.plist` — configuración nativa iOS
 
-### 3. Inicializar Firebase en `main()`
+### 3. Activar el registro por FID
+
+Cada dispositivo se registra en FCM con su **FID** (teoría 02). En Android e iOS viene desactivado y
+`flutterfire configure` no lo activa:
+
+- **Android**, en `android/app/src/main/AndroidManifest.xml`, dentro de `<application>`:
+  `<meta-data android:name="firebase_messaging_installation_id_enabled" android:value="true"/>`
+- **iOS**, en `ios/Runner/Info.plist`: la clave `FirebaseMessagingInstallationIdEnabled` con valor `<true/>`
+
+> ⚠️ **iOS necesita más**: una cuenta de pago de Apple Developer, una clave APNs subida a Firebase y las capacidades
+> *Push Notifications* y *Background Modes* en Xcode. Sin eso no llega ningún mensaje. Si no tienes la cuenta, trabaja
+> en Android: basta un emulador con Google Play.
+
+### 4. Inicializar Firebase en `main()`
 
 ```dart
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'firebase_options.dart';
 
@@ -65,7 +81,7 @@ Future<void> main() async {
 `DefaultFirebaseOptions.currentPlatform` viene del archivo generado por `flutterfire configure`
 — selecciona automáticamente la configuración de Android o iOS según dónde corra la app.
 
-### 4. Casos de Uso Móvil
+### 5. Casos de Uso Móvil
 
 Apps como Instagram o Uber usan FCM para notificar mensajes nuevos, cambios de estado de un
 pedido o promociones — siempre con el mismo patrón: backend propio → Firebase Admin SDK → FCM →
@@ -78,7 +94,7 @@ dispositivo. La app cliente nunca envía notificaciones directamente a otro disp
   necesita el binding activo para hablar con el código nativo antes de que `runApp()` lo haga
   implícitamente.
 - **Commitear `google-services.json`/`GoogleService-Info.plist` reales**: estos archivos
-  identifican tu proyecto de Firebase. Este bootcamp los mantiene en `.gitignore` — cada
+  identifican tu proyecto de Firebase. Este bootcamp los mantiene en `.gitignore`, junto a `firebase_options.dart` — cada
   estudiante corre `flutterfire configure` con su propio proyecto gratuito.
 - **No esperar (`await`) `Firebase.initializeApp()`**: si se llama sin `await`, `runApp()` puede
   ejecutarse antes de que Firebase esté listo, y cualquier llamada a `FirebaseMessaging` falla.

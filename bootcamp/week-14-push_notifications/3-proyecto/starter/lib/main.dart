@@ -1,16 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// Descomenta estos imports en el PASO 1, después de correr `flutterfire
-// configure` (ver README) — firebase_options.dart no existe hasta entonces.
-// import 'package:firebase_core/firebase_core.dart';
-// import 'firebase_options.dart';
 
 import 'app/app_router.dart';
 import 'core/di/injection_container.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
+import 'features/auth/presentation/cubit/auth_state.dart';
 import 'features/items/presentation/cubit/create_item_cubit.dart';
 import 'features/items/presentation/cubit/favorites_cubit.dart';
 import 'features/items/presentation/cubit/items_cubit.dart';
@@ -21,20 +18,17 @@ import 'features/notifications/domain/repositories/notification_repository.dart'
 // ============================================
 //
 // NOTA PARA EL APRENDIZ:
-// Este archivo ya está completo salvo el PASO 1 (inicializar Firebase, que
-// depende de TU propio proyecto de Firebase — ver README). Tu trabajo
-// principal esta semana está en
+// Completa el TODO 1 después de correr `flutterfire configure` con tu proyecto
+// de Firebase (ver README). Los TODOs 2 a 4 están en
 // features/notifications/data/repositories/notification_repository_impl.dart.
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // TODO temporal: en el PASO 1, agrega await Firebase.initializeApp(...)
-  // aquí — ver instrucciones al final del archivo. Sin esto, el resto de la
-  // app corre, pero NotificationRepository.initialize() falla al llegar a
-  // cualquier llamada de FirebaseMessaging.
+  // TODO 1: inicializa Firebase con las opciones de `firebase_options.dart`, que
+  // genera `flutterfire configure`. Sin esto la app no arranca (teoría 01).
 
   await Hive.initFlutter();
-  final itemsBox = await Hive.openBox('items_cache');
+  final itemsBox = await Hive.openBox<dynamic>('items_cache');
   final prefs = await SharedPreferences.getInstance();
 
   await initDependencies(itemsBox: itemsBox, prefs: prefs);
@@ -42,10 +36,7 @@ void main() async {
 
   final router = buildAppRouter(getIt<AuthCubit>());
 
-  // Deep link: cada ruta emitida por un toque de notificación (background o
-  // terminated) se navega aquí — router.push() funciona igual sin importar
-  // en qué pantalla esté el usuario en ese momento.
-  getIt<NotificationRepository>().onNotificationRoute.listen(router.push);
+  openNotificationRoutes(router, getIt<NotificationRepository>().onNotificationRoute);
 
   runApp(MyApp(router: router));
 }
@@ -64,20 +55,17 @@ class MyApp extends StatelessWidget {
         BlocProvider.value(value: getIt<CreateItemCubit>()),
         BlocProvider.value(value: getIt<FavoritesCubit>()),
       ],
-      child: MaterialApp.router(
-        title: 'Domain Push Notifications App',
-        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-        routerConfig: router,
+      // FavoritesCubit vive toda la app: sin esto, tras un logout conservaría en memoria los favoritos
+      // del usuario anterior.
+      child: BlocListener<AuthCubit, AuthState>(
+        listenWhen: (previous, current) => current is AuthUnauthenticated,
+        listener: (context, state) => context.read<FavoritesCubit>().load(),
+        child: MaterialApp.router(
+          title: 'Domain Push Notifications App',
+          theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+          routerConfig: router,
+        ),
       ),
     );
   }
 }
-
-// ============================================
-// PASO 1: inicializar Firebase
-// ============================================
-// Después de correr `flutterfire configure` (ver README), descomenta los
-// imports de arriba y agrega esta línea al inicio de `main()`, justo
-// después de `WidgetsFlutterBinding.ensureInitialized()`:
-//
-// await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

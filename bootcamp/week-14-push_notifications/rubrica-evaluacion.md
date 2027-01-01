@@ -21,20 +21,20 @@
 
 | Criterio | Puntos |
 |---|---|
-| FCM token vs topic — cuándo usar cada uno, `getToken`/`onTokenRefresh`/`subscribeToTopic` | 20 |
+| FID vs topic — cuándo usar cada uno, `register`/`onRegistered`/`subscribeToTopic` | 20 |
 | Los tres estados de la app ante un mensaje: foreground (`onMessage`), background (`onMessageOpenedApp`), terminated (`getInitialMessage`) | 25 |
-| Por qué Android no muestra el mensaje en foreground sin `flutter_local_notifications` (iOS sí) | 15 |
-| `requestPermission()` (iOS) vs `POST_NOTIFICATIONS` runtime (Android 13+) | 15 |
-| Por qué el server key de FCM nunca debe viajar al cliente | 10 |
+| Por qué un mensaje no se ve en foreground y cómo se resuelve en iOS y en Android | 15 |
+| Cuándo exige permiso cada plataforma (`POST_NOTIFICATIONS` en Android 13+) y en qué momento pedirlo | 15 |
+| Por qué la cuenta de servicio nunca debe viajar al cliente | 10 |
 | Por qué envolver `FirebaseMessaging` en un repository lo hace testeable | 15 |
 
 ## 💪 Desempeño (40%)
 
 | Ejercicio | Puntos | Criterio |
 |---|---|---|
-| Ejercicio 01 (configurar Firebase y token) | 25 | Los pasos descomentados, `Firebase.initializeApp()` exitoso, token visible en pantalla |
-| Ejercicio 02 (notificación local en foreground) | 35 | Los pasos descomentados, `onMessage` dispara una notificación visible vía `flutter_local_notifications` |
-| Ejercicio 03 (deep link al tocar) | 40 | Los pasos descomentados, `onMessageOpenedApp` y `getInitialMessage` navegan a la pantalla correcta según el payload |
+| Ejercicio 01 (configurar Firebase y registrar) | 25 | Pasos completos y `flutter test` pasando; `Firebase.initializeApp()` exitoso, FID visible en pantalla y en el log solo en debug |
+| Ejercicio 02 (notificación local en foreground) | 35 | Pasos completos y `flutter test` pasando; `onMessage` dispara una notificación visible vía `flutter_local_notifications` |
+| Ejercicio 03 (deep link al tocar) | 40 | Pasos completos y `flutter test` pasando; `onMessageOpenedApp` y `getInitialMessage` navegan a la pantalla correcta según el payload |
 
 ## 📦 Producto (30%)
 
@@ -44,7 +44,7 @@ Proyecto **Push Notifications**, adaptado al dominio asignado:
 |---|---|
 | `NotificationRepository` envuelve `FirebaseMessaging` — permiso solicitado al iniciar sesión | 25 |
 | Notificación en foreground visible vía `flutter_local_notifications`, con el `channelId` correcto en Android | 20 |
-| Tocar la notificación navega a `DetailScreen` del elemento correspondiente (`itemId` en el `data` payload) | 25 |
+| Tocar la notificación abre `DetailScreen` del elemento correcto en los tres estados de la app | 25 |
 | Arquitectura, animaciones y foto de semanas 10-13 sin romper | 15 |
 | `flutter analyze` sin errores y `flutter test` pasando (con un `NotificationRepository` falso, sin Firebase real) | 15 |
 

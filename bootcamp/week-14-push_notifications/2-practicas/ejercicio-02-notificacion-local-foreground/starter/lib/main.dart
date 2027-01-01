@@ -1,26 +1,61 @@
 /// Ejercicio 02 — Notificación Local en Foreground
-/// Qué: mostrar una notificación local cuando llega un mensaje FCM con la
-/// app abierta.
-/// Para qué: FCM no muestra nada por sí solo en foreground — a diferencia
-/// de background/terminated, donde el sistema operativo sí lo hace.
+/// Qué: mostrar una notificación cuando llega un mensaje FCM con la app
+/// abierta.
+/// Para qué: con la app en primer plano, el sistema no muestra nada por su
+/// cuenta: tu código decide.
 library;
 
-import 'package:flutter/material.dart';
-// Descomenta estos imports en el PASO 1, después de correr `flutterfire
-// configure` (ver README) — firebase_options.dart no existe hasta entonces.
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+// ============================================
+// PASO 1: importar los paquetes (antes corre `flutterfire configure`)
+// ============================================
+// Descomenta las siguientes líneas:
 // import 'package:firebase_core/firebase_core.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:flutter/foundation.dart';
 // import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 // import 'firebase_options.dart';
 
-// TODO temporal: en el PASO 2, declara aquí (fuera de cualquier clase) la
-// instancia `FlutterLocalNotificationsPlugin` — ver instrucciones al final
-// del archivo.
+// ============================================
+// PASO 2: preparar las notificaciones en cada plataforma
+// ============================================
+// Descomenta las siguientes líneas:
+// final _localNotifications = FlutterLocalNotificationsPlugin()
+//     .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+//
+// const _channel = AndroidNotificationChannel(
+//   'high_importance_channel',
+//   'Notificaciones importantes',
+//   importance: Importance.max,
+// );
+
+Future<void> setUpNotifications() async {
+  // PASO 2: presentación en iOS, plugin y canal en Android
+  // Descomenta las siguientes líneas:
+  /// iOS muestra el mensaje por sí mismo si se le pide.
+  // await FirebaseMessaging.instance
+  //     .setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+  //
+  /// Android necesita el plugin local y un canal. En iOS _localNotifications es null.
+  // await _localNotifications?.initialize(
+  //   settings: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+  // );
+  // await _localNotifications?.createNotificationChannel(_channel);
+}
 
 Future<void> main() async {
-  // TODO temporal: en el PASO 1, agrega WidgetsFlutterBinding.ensureInitialized()
-  // y Firebase.initializeApp(...) — ver instrucciones al final del archivo.
-  debugPrint('--- Ejercicio 02: Notificación Local en Foreground ---');
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // ============================================
+  // PASO 1: inicializar Firebase antes de runApp()
+  // ============================================
+  // Descomenta la siguiente línea:
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  await setUpNotifications();
+
   runApp(const MyApp());
 }
 
@@ -31,7 +66,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -45,11 +80,49 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final _subscriptions = <StreamSubscription<Object?>>[];
+
   @override
   void initState() {
     super.initState();
-    // TODO temporal: en el PASO 3, agrega aquí la suscripción a
-    // `FirebaseMessaging.onMessage` — ver instrucciones al final del archivo.
+    // ============================================
+    // PASO 3: escuchar onMessage y mostrar la notificación
+    // ============================================
+    // Descomenta las siguientes líneas:
+    // final messaging = FirebaseMessaging.instance;
+    // _subscriptions.addAll([
+    //   messaging.onRegistered.listen((fid) {
+    //     if (kDebugMode) debugPrint('FID: $fid');
+    //   }),
+    //   FirebaseMessaging.onMessage.listen(_showLocalNotification),
+    // ]);
+    // messaging.requestPermission().then((_) => messaging.register());
+  }
+
+  // PASO 3: mostrar la notificación local
+  // Descomenta las siguientes líneas:
+  // Future<void> _showLocalNotification(RemoteMessage message) async {
+  //   final notification = message.notification;
+  //   if (notification == null) return;
+  //   await _localNotifications?.show(
+  //     id: notification.hashCode,
+  //     title: notification.title,
+  //     body: notification.body,
+  //     notificationDetails: AndroidNotificationDetails(
+  //       _channel.id,
+  //       _channel.name,
+  //       importance: Importance.max,
+  //       priority: Priority.high,
+  //     ),
+  //   );
+  // }
+
+  @override
+  void dispose() {
+    for (final subscription in _subscriptions) {
+      subscription.cancel();
+    }
+    super.dispose();
   }
 
   @override
@@ -60,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'App en foreground.\nEnvía un mensaje de prueba desde\nFirebase Console para verla aquí.',
+            'App en primer plano.\nEnvía un mensaje de prueba desde\nFirebase Console para verlo aquí.',
             textAlign: TextAlign.center,
           ),
         ),
@@ -68,63 +141,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: inicializar Firebase
-// ============================================
-// Después de correr `flutterfire configure` (ver README), reemplaza main()
-// por esto (y descomenta los imports de arriba):
-//
-// Future<void> main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-//   runApp(const MyApp());
-// }
-
-// ============================================
-// PASO 2: crear el canal de notificaciones (Android)
-// ============================================
-// Agrega esto arriba de `main()` (fuera de cualquier clase):
-//
-// final _localNotifications = FlutterLocalNotificationsPlugin();
-//
-// const _channel = AndroidNotificationChannel(
-//   'high_importance_channel',
-//   'Notificaciones importantes',
-//   importance: Importance.max,
-// );
-//
-// Future<void> _createNotificationChannel() async {
-//   await _localNotifications
-//       .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-//       ?.createNotificationChannel(_channel);
-// }
-//
-// Y agrega `await _createNotificationChannel();` dentro de `main()`, después
-// de `Firebase.initializeApp(...)`.
-
-// ============================================
-// PASO 3: escuchar onMessage y mostrar la notificación
-// ============================================
-// Agrega esto dentro de `initState()` de `_HomeScreenState`:
-//
-// FirebaseMessaging.onMessage.listen((message) {
-//   final notification = message.notification;
-//   if (notification == null) return;
-//
-//   _localNotifications.show(
-//     id: notification.hashCode,
-//     title: notification.title,
-//     body: notification.body,
-//     notificationDetails: const NotificationDetails(
-//       android: AndroidNotificationDetails(
-//         'high_importance_channel',
-//         'Notificaciones importantes',
-//       ),
-//     ),
-//   );
-// });
-//
-// ✅ Verifica en un dispositivo/emulador real: con la app abierta, envía un
-// mensaje de prueba desde Firebase Console — debe aparecer en la barra de
-// estado, aunque la app siga en foreground.

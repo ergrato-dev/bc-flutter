@@ -30,13 +30,31 @@ esa API — vienen de tu propio proyecto de Firebase.
 Necesitas tu propio proyecto gratuito antes de correr esta semana:
 
 ```bash
-dart pub global activate flutterfire_cli
+firebase login   # requiere la Firebase CLI: https://firebase.google.com/docs/cli
+dart pub global activate flutterfire_cli 1.5.0
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutterfire configure
 ```
 
-Esto genera `lib/firebase_options.dart` (y la configuración nativa de Android/iOS si ya tienes
-`android/`/`ios/` en tu copia de trabajo desde semanas anteriores). Ver teoría 01.
+Esto genera `lib/firebase_options.dart` y los archivos nativos. El `.gitignore` del curso ya los excluye: no los subas
+a tu repositorio. Ver teoría 01.
+
+Después ajusta el proyecto nativo:
+
+- **Android**, en `android/app/src/main/AndroidManifest.xml`, dentro de `<application>`:
+  `<meta-data android:name="firebase_messaging_installation_id_enabled" android:value="true"/>`
+- **iOS**, en `ios/Runner/Info.plist`: la clave `FirebaseMessagingInstallationIdEnabled` con valor `<true/>`
+- Los permisos de cámara y fotos de la semana 13, en los mismos archivos
+- `android/app/build.gradle.kts`, que `flutter_local_notifications` exige: dentro de `android { }` cambia
+  `compileSdk = flutter.compileSdkVersion` por `compileSdk = 37` y agrega `isCoreLibraryDesugaringEnabled = true` en
+  `compileOptions`; al final del archivo agrega:
+
+  ```kotlin
+  dependencies {
+      coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+  }
+  ```
 
 ## 🚀 Cómo ejecutar
 
@@ -58,28 +76,27 @@ docker compose run --rm flutter flutter test
 
 ## 🛠️ Qué debes completar
 
-`lib/features/notifications/data/repositories/notification_repository_impl.dart` — el único
-archivo con TODOs esta semana:
+1. **TODO 1** — `lib/main.dart`: inicializa Firebase con tus opciones (teoría 01).
 
-1. **PASO 1** — `ensurePermission()`: `requestPermission()` de FCM en iOS,
-   `Permission.notification` de `permission_handler` en Android 13+ (mismo patrón check →
-   request de la semana 13 — ver teoría 04).
-2. **PASO 2** — `initialize()`: crea el `AndroidNotificationChannel` y escucha
-   `FirebaseMessaging.onMessage` para mostrar la notificación en foreground con
-   `flutter_local_notifications` — ver teoría 03.
-3. **PASO 3** — amplía `initialize()`: conecta `onMessageOpenedApp` y `getInitialMessage()` para
-   emitir la ruta del elemento tocado por `onNotificationRoute` — ver teoría 05.
+Los demás están en `lib/features/notifications/data/repositories/notification_repository_impl.dart`:
 
-`main.dart` (PASO 1 de inicialización de Firebase), `AuthCubit` (pide el permiso tras el login)
-e `injection_container.dart` (registra `NotificationRepository`) ya están completos — no
-necesitas modificarlos.
+2. **TODO 2** — `ensurePermission()`: pide el permiso y, si lo conceden, registra el dispositivo (teorías 02 y 04).
+3. **TODO 3** — `initialize()`, mensajes con la app abierta: imprime el FID solo en modo debug, muestra el mensaje en
+   iOS y crea el canal y la notificación local en Android (teorías 02 y 03).
+4. **TODO 4** — `initialize()`, toques: emite por `_routes` la ruta al tocar la notificación local, una en background o
+   la que arrancó la app (teoría 05).
+
+`AuthCubit` (pide el permiso tras el login), `openNotificationRoutes()` en `app_router.dart` (navega cuando ya hay
+sesión) y la inyección de dependencias ya están completos. Los tests de `test/` fallan al empezar y pasan cuando
+terminas. No necesitan tu proyecto de Firebase: simulan el lado nativo. El TODO 1 lo compruebas ejecutando la app.
 
 ## 🛠️ Entregables
 
 1. App funcional en emulador/simulador iOS y/o Android, con tu propio proyecto de Firebase
-2. Notificación visible en foreground; tocar una notificación navega al elemento correcto
-3. README actualizado con descripción de tu implementación
+2. Notificación visible en foreground; tocarla abre el elemento correcto con la app abierta, en background o cerrada
+3. `flutter analyze` y `flutter test` sin fallos
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

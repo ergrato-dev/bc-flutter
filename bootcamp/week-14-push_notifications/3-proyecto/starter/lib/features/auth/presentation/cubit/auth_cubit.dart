@@ -36,16 +36,18 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> login(String username, String password) async {
     emit(const AuthLoading());
+    final String token;
     try {
-      final token = await _login(username, password);
-      emit(AuthAuthenticated(token));
-      // Pedir el permiso justo después del login, no al abrir la app en
-      // frío — el contexto ("vas a recibir notificaciones de tus pedidos")
-      // aumenta la tasa de aceptación (ver teoría 04).
-      await _notificationRepository.ensurePermission();
+      token = await _login(username, password);
     } catch (e) {
       emit(AuthError('$e'));
+      return;
     }
+    emit(AuthAuthenticated(token));
+    // Pedir el permiso justo después del login, no al abrir la app en frío: el
+    // usuario entiende para qué es (ver semana 14, teoría 04). Va fuera del try
+    // porque un fallo aquí no es un error de login.
+    await _notificationRepository.ensurePermission();
   }
 
   Future<void> logout() async {

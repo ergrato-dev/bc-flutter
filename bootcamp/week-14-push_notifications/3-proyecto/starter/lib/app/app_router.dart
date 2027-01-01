@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/di/injection_container.dart';
 import '../features/auth/presentation/cubit/auth_cubit.dart';
 import '../features/auth/presentation/cubit/auth_state.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
@@ -33,8 +32,7 @@ import 'about_screen.dart';
 // Este archivo ya está completo — no necesitas modificarlo.
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {
-    notifyListeners();
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
+    _subscription = stream.listen((_) => notifyListeners());
   }
 
   late final StreamSubscription<dynamic> _subscription;
@@ -47,6 +45,33 @@ class GoRouterRefreshStream extends ChangeNotifier {
 }
 
 int _indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
+
+/// Navega a cada ruta que emiten las notificaciones. Espera a que el router haya
+/// salido del login: antes de eso la ruta quedaría sin pantalla a la que volver.
+StreamSubscription<String> openNotificationRoutes(GoRouter router, Stream<String> routes) {
+  return routes.asyncMap((route) async {
+    await _leftLogin(router);
+    return route;
+  }).listen(router.push);
+}
+
+Future<void> _leftLogin(GoRouter router) async {
+  final delegate = router.routerDelegate;
+  bool ready() {
+    final current = delegate.currentConfiguration;
+    return current.isNotEmpty && current.uri.path != '/login';
+  }
+
+  if (ready()) return;
+  final completer = Completer<void>();
+  void check() {
+    if (ready() && !completer.isCompleted) completer.complete();
+  }
+
+  delegate.addListener(check);
+  await completer.future;
+  delegate.removeListener(check);
+}
 
 GoRouter buildAppRouter(AuthCubit authCubit) {
   return GoRouter(
@@ -100,7 +125,7 @@ GoRouter buildAppRouter(AuthCubit authCubit) {
                   ),
                   IconButton(
                     icon: const Icon(Icons.logout),
-                    onPressed: () => getIt<AuthCubit>().logout(),
+                    onPressed: () => context.read<AuthCubit>().logout(),
                   ),
                 ],
               ),

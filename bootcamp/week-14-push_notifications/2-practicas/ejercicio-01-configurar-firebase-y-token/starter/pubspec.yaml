@@ -2,18 +2,20 @@ name: ejercicio_01_configurar_firebase_y_token
 publish_to: 'none'
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
-  firebase_core: 4.12.1
-  firebase_messaging: 16.4.3
+  material_ui: 1.14.0
+  firebase_core: 5.3.0
+  firebase_messaging: 17.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: 5.0.0
+  flutter_lints: 6.0.0
+  firebase_core_platform_interface: 8.2.0 # solo para simular Firebase en los tests
 
 flutter:
   uses-material-design: true

@@ -20,69 +20,75 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
-flutterfire configure   # si aún no generaste firebase_options.dart para este starter
+flutterfire configure   # genera firebase_options.dart para este starter
 flutter run
 ```
+
+Antes de `flutter run`, prepara el proyecto nativo:
+
+- **Android**, en `android/app/src/main/AndroidManifest.xml`, dentro de `<application>`:
+  `<meta-data android:name="firebase_messaging_installation_id_enabled" android:value="true"/>`
+- **iOS**, en `ios/Runner/Info.plist`: la clave `FirebaseMessagingInstallationIdEnabled` con valor `<true/>`
+- `android/app/build.gradle.kts`, que `flutter_local_notifications` exige: dentro de `android { }` cambia
+  `compileSdk = flutter.compileSdkVersion` por `compileSdk = 37` y agrega `isCoreLibraryDesugaringEnabled = true` en
+  `compileOptions`; al final del archivo agrega:
+
+  ```kotlin
+  dependencies {
+      coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+  }
+  ```
 
 ---
 
 ## Paso 1: inicializar Firebase
 
-Igual que en el ejercicio 01: corre `flutterfire configure`, luego **abre
-`starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+Igual que en el ejercicio 01: **abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`.
 
-## Paso 2: crear el canal de notificaciones (Android)
+## Paso 2: preparar las notificaciones
 
-Android 8+ requiere que toda notificación pertenezca a un `NotificationChannel` — se crea una
-sola vez, antes de mostrar la primera notificación:
+Con la app abierta, iOS muestra el mensaje si se lo pides una vez. Android necesita el plugin inicializado y un canal:
 
 ```dart
-// Ejemplo explicativo (no el código del ejercicio):
-const channel = AndroidNotificationChannel(
-  'high_importance_channel',
-  'Notificaciones importantes',
-  importance: Importance.max,
-);
+await FirebaseMessaging.instance
+    .setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
 
-final localNotifications = FlutterLocalNotificationsPlugin();
-await localNotifications
-    .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-    ?.createNotificationChannel(channel);
+await _localNotifications?.initialize(
+  settings: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+);
+await _localNotifications?.createNotificationChannel(_channel);
 ```
 
-**Descomenta la sección `PASO 2`** en `starter/lib/main.dart`.
+**Descomenta los dos bloques `PASO 2`**: el canal y el cuerpo de `setUpNotifications()`.
 
-✅ **Verifica**: no debe haber errores al arrancar — el canal se crea silenciosamente, no hay
-feedback visual todavía.
+✅ **Verifica**: la app arranca sin errores. En Android, el canal "Notificaciones importantes" aparece en los ajustes de
+la app.
 
 ---
 
 ## Paso 3: escuchar `onMessage` y mostrar la notificación
 
 ```dart
-// Ejemplo explicativo (no el código del ejercicio):
 FirebaseMessaging.onMessage.listen((message) {
   final notification = message.notification;
   if (notification == null) return;
-  localNotifications.show(
+  _localNotifications?.show(
     id: notification.hashCode,
     title: notification.title,
     body: notification.body,
-    notificationDetails: const NotificationDetails(
-      android: AndroidNotificationDetails('high_importance_channel', 'Notificaciones importantes'),
-    ),
+    notificationDetails: AndroidNotificationDetails(_channel.id, _channel.name),
   );
 });
 ```
 
-**Descomenta la sección `PASO 3`** en `starter/lib/main.dart`.
+**Descomenta los dos bloques `PASO 3`**: la suscripción en `initState()` y el método `_showLocalNotification()`. El
+ejercicio trae un test que no necesita Firebase: córrelo con `flutter test`.
 
-✅ **Verifica**: con la app **abierta** en primer plano, envía un mensaje de prueba desde
-Firebase Console (Paso 3 del ejercicio 01) — debe aparecer una notificación en la barra de
-estado, algo que Android **no** hace por sí solo en foreground.
+✅ **Verifica**: con la app **abierta**, envía un mensaje de prueba al FID que aparece en el log (paso 4 del ejercicio
+01). La notificación aparece aunque estés usando la app.
 
 ## ✅ Resultado final
 
-Con la app en foreground, cada mensaje FCM recibido dispara una notificación local visible en
-la barra de estado del dispositivo.
+Con la app en primer plano, cada mensaje FCM recibido muestra una notificación.

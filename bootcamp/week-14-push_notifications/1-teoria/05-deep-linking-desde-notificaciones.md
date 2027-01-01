@@ -6,7 +6,7 @@ Al finalizar este archivo, comprenderás:
 
 - Cómo codificar a dónde debe navegar la app en el `data` payload de un mensaje
 - Cómo conectar los tres callbacks de mensajes con `go_router`
-- Por qué el caso terminated necesita resolverse antes de montar el router
+- Por qué el caso terminated debe esperar a que el inicio esté montado
 - Cómo evitar navegar dos veces por el mismo mensaje
 
 ## 📋 Conceptos Clave
@@ -43,42 +43,53 @@ funciona de inmediato.
 
 ### 3. Conectar `getInitialMessage()` (terminated → foreground)
 
-Cuando la app arranca desde cero por un toque, el router aún no existe en el primer frame. Hay
-que resolver el mensaje inicial **antes** de construir `MaterialApp.router`:
+Cuando el toque arranca la app, todavía no hay pantalla ni, quizá, sesión cargada. Navegar demasiado pronto falla de
+dos maneras: el guard manda al login y la ruta se pierde, o el detalle queda sin pantalla a la que volver. Por eso se
+guarda la ruta y se navega cuando el inicio ya está montado:
 
 ```dart
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
-
-  runApp(MyApp(initialMessage: initialMessage));
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.initialMessage});
-
-  final RemoteMessage? initialMessage;
-
+class _HomeScreenState extends State<HomeScreen> {
   @override
-  Widget build(BuildContext context) {
-    // El router lee la ruta inicial de initialMessage.data en vez de '/'
-    // cuando existe — así el deep link también funciona en cold start.
-    final initialLocation = _resolveInitialLocation(initialMessage);
-    return MaterialApp.router(routerConfig: buildRouter(initialLocation));
+  void initState() {
+    super.initState();
+    _listenToTaps(); // el router ya muestra el inicio: se puede navegar y volver
+  }
+
+  Future<void> _listenToTaps() async {
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleNotificationTap);
+    final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+    if (initialMessage != null) _handleNotificationTap(initialMessage);
   }
 }
 ```
 
-### 4. Evitar navegar dos veces
+En el proyecto, el repositorio emite la ruta en un `StreamController` **sin** `.broadcast()`: así la guarda hasta que
+alguien escucha. `openNotificationRoutes()` (`app_router.dart`) espera a que el router salga del login y entonces navega.
+
+### 4. El toque en una notificación local
+
+La notificación que mostraste tú en foreground (teoría 03) no pasa por FCM: ninguno de los dos callbacks anteriores se
+entera de su toque. Se guarda la ruta en `payload` y se recibe en `initialize()`:
+
+```dart
+await android?.initialize(
+  settings: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+  onDidReceiveNotificationResponse: (response) => openRoute(response.payload),
+);
+// ...y al mostrarla: android?.show(..., payload: '/items/42')
+```
+
+> 💡 Queda un caso: la notificación local se mostró, el usuario cerró la app y después la tocó. Lo cubre
+> `getNotificationAppLaunchDetails()`. El proyecto no lo exige.
+
+### 5. Evitar navegar dos veces
 
 `onMessageOpenedApp` y `getInitialMessage()` son mutuamente excluyentes por diseño — un mismo
 toque solo dispara uno de los dos, según si la app ya vivía en memoria o no. No hace falta
 deduplicar manualmente, pero sí evitar suscribirse a `onMessageOpenedApp` más de una vez (por
 ejemplo, si el widget que lo hace se reconstruye).
 
-### 5. Casos de Uso Móvil
+### 6. Casos de Uso Móvil
 
 Instagram navega directamente al post o al chat mencionado en la notificación, no a la pantalla
 de inicio — el `data` payload lleva el ID exacto del recurso, igual que el patrón de `itemId`
@@ -88,8 +99,8 @@ usado aquí.
 
 - **Parsear el texto de `notification.body`** para decidir la ruta: es texto para humanos, puede
   cambiar de redacción — usa siempre el `data` payload, pensado para máquinas.
-- **Llamar `getInitialMessage()` después de que el router ya montó `/`**: la navegación al deep
-  link se pierde porque el usuario ya está viendo la pantalla de inicio.
+- **Navegar antes de que el router muestre el inicio**: la ruta se pierde en el login o queda sin botón de volver.
+- **Olvidar la notificación local**: se muestra en foreground, pero al tocarla no pasa nada.
 - **Suscribirse a `onMessageOpenedApp` dentro de `build()`**: crea una nueva suscripción en cada
   rebuild — hazlo una sola vez en `initState()` o en un servicio de inicialización.
 
@@ -104,4 +115,4 @@ Antes de continuar, verifica que entiendes:
 
 - [ ] Por qué el deep link usa `data`, no `notification`
 - [ ] Qué diferencia a `onMessageOpenedApp` de `getInitialMessage()`
-- [ ] Por qué el mensaje inicial debe resolverse antes de montar el router
+- [ ] Por qué el mensaje inicial espera a que el inicio esté montado

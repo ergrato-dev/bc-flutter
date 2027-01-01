@@ -12,8 +12,11 @@ import '../models/item_model.dart';
 // ============================================
 //
 // NOTA PARA EL APRENDIZ:
-// Este archivo ya está completo — mismo patrón de CachedItemsRepository de
-// semana 8, migrado a esta capa. Sin cambios esta semana.
+// Este archivo ya está completo. Si agregaste propiedades a Item, pásalas
+// también en createItem().
+//
+// jsonplaceholder acepta el POST pero no guarda nada: por eso los elementos
+// creados se guardan en el dispositivo, y así se ven en la lista con su foto.
 class ItemsRepositoryImpl implements ItemsRepository {
   ItemsRepositoryImpl(this._remote, this._local);
 
@@ -22,25 +25,28 @@ class ItemsRepositoryImpl implements ItemsRepository {
 
   @override
   Future<List<Item>> getItems() async {
+    final created = await _local.getCreatedItems();
     try {
       final items = await _remote.fetchItems();
       await _local.cacheItems(items);
-      return items;
+      return [...created, ...items];
     } catch (_) {
       final cached = await _local.getCachedItems();
-      if (cached != null) return cached;
+      if (cached != null) return [...created, ...cached];
       rethrow;
     }
   }
 
   @override
-  Future<void> createItem(Item item) {
+  Future<void> createItem(Item item) async {
     final model = ItemModel(
-      id: item.id,
+      // La API de prueba responde siempre el mismo id: se genera uno local.
+      id: 'local-${DateTime.now().microsecondsSinceEpoch}',
       name: item.name,
       description: item.description,
       photoPath: item.photoPath,
     );
-    return _remote.createItem(model);
+    await _remote.createItem(model);
+    await _local.saveCreatedItem(model);
   }
 }

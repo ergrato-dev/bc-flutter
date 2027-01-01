@@ -5,7 +5,7 @@
 Al finalizar este archivo, comprenderás:
 
 - Por qué envolver `FirebaseMessaging` en un repository lo hace testeable
-- Cómo simular mensajes entrantes en un test con `mocktail`
+- Cómo probar el resto de la app con una implementación falsa
 - Por qué el envío de notificaciones nunca debe iniciarse desde el cliente
 - Otras buenas prácticas de UX y batería
 
@@ -21,54 +21,44 @@ envuelve el SDK.
 ```dart
 // domain/repositories/notification_repository.dart
 abstract class NotificationRepository {
-  Future<String?> getToken();
-  Stream<RemoteMessage> get onForegroundMessage;
-  Future<RemoteMessage?> getInitialMessage();
+  Future<bool> ensurePermission();
+  Future<void> initialize();
+  Stream<String> get onNotificationRoute;
 }
 ```
+
+La interfaz habla el idioma de la app —permiso, ruta—, no el de Firebase. Si devolviera `RemoteMessage`, todo el que la
+use tendría que importar `firebase_messaging`, y la separación no serviría de nada.
+
+### 2. Testear con una clase falsa
+
+El resto de la app depende de `NotificationRepository`, no de Firebase. En un test basta una clase que la implemente:
 
 ```dart
-// data/repositories/notification_repository_impl.dart
-class NotificationRepositoryImpl implements NotificationRepository {
-  @override
-  Future<String?> getToken() => FirebaseMessaging.instance.getToken();
+class FakeNotificationRepository implements NotificationRepository {
+  var asked = false;
 
   @override
-  Stream<RemoteMessage> get onForegroundMessage => FirebaseMessaging.onMessage;
+  Future<bool> ensurePermission() async => asked = true;
 
   @override
-  Future<RemoteMessage?> getInitialMessage() =>
-      FirebaseMessaging.instance.getInitialMessage();
+  Future<void> initialize() async {}
+
+  @override
+  Stream<String> get onNotificationRoute => const Stream.empty();
 }
+
+// ...iniciar sesión con AuthCubit y verificar que `asked` quedó en true.
 ```
 
-### 2. Testear con `mocktail`
+La semana 15 muestra `mocktail`, que genera estas clases por ti. Los tests del proyecto van un paso más abajo: simulan el
+lado nativo para probar la implementación real.
 
-Con la interfaz, el resto de la app (cubits, widgets) depende de `NotificationRepository`, no
-de Firebase — se puede simular sin tocar ningún plugin nativo:
+### 3. La credencial del servidor nunca viaja al cliente
 
-```dart
-class MockNotificationRepository extends Mock implements NotificationRepository {}
-
-void main() {
-  test('emite un evento cuando llega un mensaje en foreground', () {
-    final repository = MockNotificationRepository();
-    final controller = StreamController<RemoteMessage>();
-    when(() => repository.onForegroundMessage).thenAnswer((_) => controller.stream);
-
-    // ...suscribir el cubit bajo prueba y verificar su reacción...
-
-    controller.close();
-  });
-}
-```
-
-### 3. El server key nunca viaja al cliente
-
-FCM permite enviar mensajes vía HTTP con una **credencial de servidor** (Server Key / cuenta de
-servicio). Esa credencial da control total para enviar notificaciones a cualquier dispositivo
-del proyecto — si se incluye en el código de la app (o en un repositorio público), cualquiera
-puede extraerla y enviar spam a todos tus usuarios.
+Un backend envía mensajes con la API HTTP v1 de FCM y una **cuenta de servicio** del proyecto. Esa credencial permite
+escribir a cualquier dispositivo de tu app. Si se incluye en el código, se puede extraer del APK y usar para enviar spam
+a todos tus usuarios. La antigua *server key*, que aún aparece en tutoriales, ya no funciona.
 
 > ⚠️ El envío de notificaciones **siempre** ocurre desde un backend propio o desde Cloud
 > Functions — nunca desde la app Flutter. La app solo **recibe** mensajes, nunca los envía.
@@ -92,7 +82,7 @@ loguear.
 
 - **Escribir tests que inicializan Firebase de verdad**: fallan en CI porque no hay
   `google-services.json` real — siempre mockear detrás de la interfaz del repository.
-- **Incluir una API key de servidor en el repositorio**, aunque sea "solo para pruebas" — los
+- **Incluir la cuenta de servicio en el repositorio**, aunque sea "solo para pruebas" — los
   repositorios públicos son rastreados por bots que buscan credenciales filtradas.
 - **Suscribir a demasiados topics por defecto**: aumenta el ruido y la tasa de desinstalación —
   el usuario debe optar explícitamente por cada categoría.
@@ -100,7 +90,6 @@ loguear.
 ## 📚 Recursos Adicionales
 
 - [FCM — Guía de arquitectura de servidor](https://firebase.google.com/docs/cloud-messaging/server)
-- [mocktail — pub.dev](https://pub.dev/packages/mocktail)
 - [OWASP — Mobile Top 10, M10: seguridad de credenciales](https://owasp.org/www-project-mobile-top-10/)
 
 ## ✅ Checklist de Verificación
@@ -108,5 +97,5 @@ loguear.
 Antes de pasar a las prácticas, verifica que entiendes:
 
 - [ ] Por qué `NotificationRepository` hace testeable el código que usa FCM
-- [ ] Por qué el server key nunca debe estar en el cliente
+- [ ] Por qué la cuenta de servicio nunca debe estar en el cliente
 - [ ] Qué limitaciones tiene el background handler en cuanto a batería y tiempo

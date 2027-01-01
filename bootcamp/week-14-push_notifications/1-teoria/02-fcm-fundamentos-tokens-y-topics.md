@@ -1,107 +1,100 @@
-# Fundamentos de FCM: Tokens y Topics
+# Fundamentos de FCM: Registro y Topics
 
 ## 🎯 Objetivos
 
 Al finalizar este archivo, comprenderás:
 
-- Qué es el FCM token y cómo obtenerlo
-- Cuándo se renueva y cómo reaccionar con `onTokenRefresh`
-- Qué es un topic y cuándo conviene usarlo en vez de un token individual
+- Qué es el FID y cómo obtenerlo con `register()` y `onRegistered`
+- Cuándo cambia y por qué el backend debe actualizarlo
+- Qué es un topic y cuándo conviene usarlo en vez de un FID
 - Cómo enviar un mensaje de prueba desde la consola de Firebase
 
 ## 📋 Conceptos Clave
 
-### 1. El FCM token — identidad de esta instalación
+### 1. El FID — identidad de esta instalación
 
-Cada instalación de la app en un dispositivo recibe un **token** único que la identifica ante
-FCM. Un backend que quiera notificar a un usuario específico necesita guardar su token.
+Cada instalación de la app se registra en FCM con su **FID** (*Firebase Installation ID*). Un backend que quiera
+notificar a un usuario necesita guardar el FID de su dispositivo.
 
 ```dart
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 
-Future<String?> getDeviceToken() async {
-  // En iOS, getToken() devuelve null hasta que el usuario concede el permiso
-  // de notificaciones (ver teoría 04) — en Android no requiere permiso previo.
-  final token = await FirebaseMessaging.instance.getToken();
-  return token;
+Future<void> registerDevice() async {
+  // Primero se escucha y después se registra: si no, el evento se pierde.
+  FirebaseMessaging.instance.onRegistered.listen((fid) {
+    if (kDebugMode) debugPrint('FID: $fid');
+    // Aquí lo enviarías a tu backend, asociado al usuario con sesión.
+  });
+  await FirebaseMessaging.instance.register();
 }
 ```
 
-> 💡 **Diferencia con otros frameworks**: no hay equivalente directo en apps web tradicionales —
-> es conceptualmente parecido a una suscripción de Web Push, pero gestionado enteramente por el
-> SDK nativo de Firebase, sin que el desarrollador maneje claves VAPID manualmente.
+> 💡 **En tutoriales verás `getToken()` y `onTokenRefresh`**: es la API anterior, obsoleta en `firebase_messaging` 17.
+> Hace lo mismo con otro identificador, el *registration token*. Las dos no conviven: al activar el registro por FID
+> (teoría 01), `getToken()` falla.
 
-### 2. El token cambia — `onTokenRefresh`
+### 2. El FID cambia
 
-El token no es permanente: cambia si el usuario reinstala la app, limpia los datos, o restaura
-un backup en otro dispositivo. Por eso el backend debe escuchar su renovación, no guardarlo una
-sola vez:
+Cambia si el usuario reinstala la app, borra sus datos o restaura un backup en otro dispositivo. `onRegistered` vuelve
+a emitir en cada registro: el backend debe **reemplazar** el valor guardado y anotar la fecha, para descartar los
+dispositivos que llevan meses sin aparecer.
+
+### 3. El FID en los logs
+
+Quien tenga el FID y las credenciales de tu backend puede escribirle a ese dispositivo, y el log de un celular lo puede
+leer cualquiera que lo conecte a un computador. Por eso se imprime solo con `kDebugMode`: en release esa línea no
+existe.
+
+### 4. Topics — enviar a muchos sin conocer su FID
+
+Un **topic** es un canal de suscripción. Un mensaje enviado al topic llega a todos los suscritos, sin que el backend
+guarde la lista:
 
 ```dart
-FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
-  // Enviar newToken a tu backend para reemplazar el token anterior
-  // guardado para este usuario.
-  debugPrint('Token renovado: $newToken');
-});
+Future<void> subscribeToPromotions() =>
+    FirebaseMessaging.instance.subscribeToTopic('promotions');
+
+Future<void> unsubscribeFromPromotions() =>
+    FirebaseMessaging.instance.unsubscribeFromTopic('promotions');
 ```
-
-### 3. Topics — enviar a muchos sin conocer sus tokens
-
-Un **topic** es un canal de suscripción. Cualquier dispositivo puede suscribirse, y un mensaje
-enviado al topic llega a todos los suscritos — sin que el backend necesite conocer sus tokens
-individuales:
-
-```dart
-Future<void> subscribeToPromotions() async {
-  await FirebaseMessaging.instance.subscribeToTopic('promotions');
-}
-
-Future<void> unsubscribeFromPromotions() async {
-  await FirebaseMessaging.instance.unsubscribeFromTopic('promotions');
-}
-```
-
-### 4. Token vs. Topic — cuándo usar cada uno
 
 | Necesitas notificar... | Usa |
 |---|---|
-| A un usuario específico ("tu pedido #123 fue enviado") | **Token** guardado en tu backend |
-| A todos los usuarios de una categoría ("nueva promoción de electrónica") | **Topic** |
+| A un usuario específico ("tu pedido #123 fue enviado") | **FID** guardado en tu backend |
+| A todos los interesados en una categoría ("nueva promoción de electrónica") | **Topic** |
 | A todos los usuarios de la app | Topic general (ej. `all-users`) |
+
+> ⚠️ Cualquier instalación puede suscribirse a cualquier topic. No envíes por ahí datos privados.
 
 ### 5. Enviar un mensaje de prueba
 
-Sin backend propio, puedes probar FCM directamente desde Firebase Console → **Messaging** →
-"Crear tu primera campaña" → pegar el token del dispositivo (o el nombre del topic) como
-destino. Es la forma más rápida de verificar que la app recibe mensajes antes de escribir
-código de servidor.
+Sin backend propio, en [Firebase Console](https://console.firebase.google.com/): **Messaging** → crea una campaña de
+mensajes de notificación → escribe el texto → **Enviar mensaje de prueba** → pega el FID. Es la forma más rápida de
+comprobar que la app recibe mensajes.
 
 ### 6. Casos de Uso Móvil
 
-Spotify usa topics para "nuevo episodio de tus podcasts seguidos" (un topic por podcast) y
-tokens individuales para "tu descarga offline terminó" (específico del dispositivo que la
-inició).
+Una app de podcasts usaría topics para "nuevo episodio" (un topic por podcast) y el FID para "tu descarga terminó",
+que solo interesa al dispositivo que la inició.
 
 ## ⚠️ Errores Comunes
 
-- **Guardar el token una sola vez** sin escuchar `onTokenRefresh`: el backend termina enviando
-  mensajes a un token que ya no existe.
-- **Confundir topic con "canal de notificación" de Android**: son conceptos distintos — el
-  topic es del lado de FCM (servidor), el `NotificationChannel` es una categoría local en el
-  dispositivo Android (ver teoría 03).
-- **Pedir el token antes de tener permiso en iOS**: devuelve `null` silenciosamente, no lanza
-  una excepción — verifica siempre el resultado.
+- **Guardar el FID una sola vez**: el backend termina escribiendo a una instalación que ya no existe.
+- **Llamar `register()` antes de escuchar `onRegistered`**: el registro funciona, pero nadie recibe el FID.
+- **Confundir topic con "canal de notificación" de Android**: el topic vive en el servidor de FCM; el
+  `NotificationChannel` es una categoría dentro del dispositivo (teoría 03).
 
 ## 📚 Recursos Adicionales
 
-- [FCM — Tokens de registro](https://firebase.google.com/docs/cloud-messaging/manage-tokens)
-- [FCM — Topics](https://firebase.google.com/docs/cloud-messaging/flutter/topic-messaging)
-- [firebase_messaging — pub.dev](https://pub.dev/packages/firebase_messaging)
+- [FCM — Empezar en Flutter](https://firebase.google.com/docs/cloud-messaging/flutter/get-started)
+- [FCM — Gestión de registros](https://firebase.google.com/docs/cloud-messaging/manage-tokens)
+- [FCM — Topics](https://firebase.google.com/docs/cloud-messaging/topic-messaging)
 
 ## ✅ Checklist de Verificación
 
 Antes de continuar, verifica que entiendes:
 
-- [ ] Qué identifica el FCM token y por qué puede cambiar
-- [ ] Cuándo usar un topic en vez de un token
-- [ ] Cómo enviar un mensaje de prueba desde Firebase Console
+- [ ] Qué identifica el FID y por qué puede cambiar
+- [ ] Por qué solo se imprime en modo debug
+- [ ] Cuándo usar un topic en vez de un FID
