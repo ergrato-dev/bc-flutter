@@ -1,22 +1,25 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================
 // WIDGET: PhotoPickerField
-// Campo de foto para CreateItemScreen — permission_handler (permiso de
-// cámara) + image_picker (cámara/galería). Mismo patrón de las teorías 01
-// y 02 de semana 13, aplicado al dominio de tu proyecto.
+// Campo de foto de CreateItemScreen — semana 13.
 // ============================================
 //
 // NOTA PARA EL APRENDIZ:
-// Este archivo ya está completo (semana 13) — no necesitas modificarlo.
+// Este archivo ya está completo — no necesitas modificarlo.
 class PhotoPickerField extends StatefulWidget {
-  const PhotoPickerField({super.key, required this.onChanged});
+  const PhotoPickerField({
+    super.key,
+    required this.onTakePhoto,
+    required this.onPickFromGallery,
+    required this.onChanged,
+  });
 
-  final ValueChanged<String?> onChanged;
+  final Future<String?> Function() onTakePhoto;
+  final Future<String?> Function() onPickFromGallery;
+  final ValueChanged<String> onChanged;
 
   @override
   State<PhotoPickerField> createState() => _PhotoPickerFieldState();
@@ -25,31 +28,11 @@ class PhotoPickerField extends StatefulWidget {
 class _PhotoPickerFieldState extends State<PhotoPickerField> {
   String? _photoPath;
 
-  Future<bool> _ensureCameraPermission() async {
-    var status = await Permission.camera.status;
-
-    if (status.isDenied) {
-      status = await Permission.camera.request();
-    }
-
-    if (status.isPermanentlyDenied) {
-      await openAppSettings();
-      return false;
-    }
-
-    return status.isGranted;
-  }
-
-  Future<void> _pick(ImageSource source) async {
-    if (source == ImageSource.camera && !await _ensureCameraPermission()) {
-      return;
-    }
-
-    final photo = await ImagePicker().pickImage(source: source);
-    if (photo == null) return; // el usuario canceló, no es un error
-
-    setState(() => _photoPath = photo.path);
-    widget.onChanged(photo.path);
+  Future<void> _select(Future<String?> Function() source) async {
+    final path = await source();
+    if (path == null || !mounted) return; // cancelar no es un error
+    setState(() => _photoPath = path);
+    widget.onChanged(path);
   }
 
   @override
@@ -63,12 +46,14 @@ class _PhotoPickerFieldState extends State<PhotoPickerField> {
         ),
         const SizedBox(width: 16),
         IconButton(
+          tooltip: 'Tomar foto',
           icon: const Icon(Icons.camera_alt),
-          onPressed: () => _pick(ImageSource.camera),
+          onPressed: () => _select(widget.onTakePhoto),
         ),
         IconButton(
+          tooltip: 'Elegir de la galería',
           icon: const Icon(Icons.photo_library),
-          onPressed: () => _pick(ImageSource.gallery),
+          onPressed: () => _select(widget.onPickFromGallery),
         ),
       ],
     );

@@ -20,7 +20,7 @@ mal alineado: nada de eso rompe un `find.text(...)`, pero sí rompe el diseño r
 ### 2. `matchesGoldenFile` — comparar contra una imagen de referencia
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -55,10 +55,12 @@ test` normal de CI, porque eso ocultaría regresiones reales en vez de detectarl
 
 ### 4. Estabilidad entre máquinas
 
-Un golden generado en macOS puede no coincidir píxel a píxel con el mismo test corrido en Linux
-(fuentes, antialiasing distintos). Este bootcamp usa Docker (`ghcr.io/cirruslabs/flutter:stable`)
-precisamente para esto — generar y verificar los goldens siempre dentro del mismo contenedor
-garantiza que todos comparen contra el mismo entorno de renderizado.
+Un golden generado en macOS puede no coincidir píxel a píxel con el mismo test corrido en Linux (fuentes y antialiasing
+distintos). Por eso se generan y verifican siempre dentro de la misma imagen de Docker, la `bc-flutter:3.50.4` del
+curso, que es también la que debe usar tu CI.
+
+En los tests el texto se pinta como bloques: `flutter_test` no carga las fuentes reales. Un golden sirve para formas,
+colores y alineación, no para revisar textos.
 
 ```bash
 docker compose run --rm flutter flutter test --update-goldens

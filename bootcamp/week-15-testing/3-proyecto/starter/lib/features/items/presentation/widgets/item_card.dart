@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/app_motion.dart';
 import '../../domain/entities/item.dart';
 import '../cubit/favorites_cubit.dart';
 
@@ -64,7 +65,7 @@ class _FavoriteButton extends StatefulWidget {
 
 class _FavoriteButtonState extends State<_FavoriteButton> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
-    duration: const Duration(milliseconds: 300),
+    duration: AppMotion.medium,
     vsync: this,
   );
 
@@ -82,8 +83,8 @@ class _FavoriteButtonState extends State<_FavoriteButton> with SingleTickerProvi
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeOut,
+      duration: AppMotion.medium,
+      curve: AppMotion.enter,
       decoration: BoxDecoration(
         color: widget.isFavorite ? Colors.red.withValues(alpha: 0.12) : Colors.transparent,
         shape: BoxShape.circle,

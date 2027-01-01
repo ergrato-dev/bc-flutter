@@ -32,9 +32,10 @@
 
 | Ejercicio | Puntos | Criterio |
 |---|---|---|
-| Ejercicio 01 (unit test con mocktail) | 30 | Los pasos descomentados, `MockItemsRepository` verificado con `when`/`verify`, test en verde |
-| Ejercicio 02 (widget test de formulario) | 35 | Los pasos descomentados, el test llena el formulario, lo envía y verifica el resultado esperado |
-| Ejercicio 03 (bloc_test de un Cubit) | 35 | Los pasos descomentados, `blocTest` cubre el estado de éxito y el de error del Cubit |
+| Ejercicio 01 (unit test con mocktail) | 20 | Pasos completos; `MockItemsRepository` verificado con `when`/`verify`, test en verde |
+| Ejercicio 02 (widget test de formulario) | 25 | Pasos completos; el test llena el formulario, lo envía y verifica el resultado esperado |
+| Ejercicio 03 (bloc_test de un Cubit) | 25 | Pasos completos; `blocTest` cubre el estado de éxito y el de error del Cubit |
+| Ejercicio 04 (golden e integración) | 30 | Pasos completos; el golden detecta un cambio en el dibujo y el recorrido pasa en un emulador |
 
 ## 📦 Producto (30%)
 
@@ -42,10 +43,10 @@ Proyecto **Testing**, adaptado al dominio asignado:
 
 | Criterio | Puntos |
 |---|---|
-| Unit test de un use case con `mocktail` (repository mockeado, sin red real) | 25 |
+| Unit test del repository con `mocktail`: con red, sin red y sin cache | 25 |
 | `blocTest` de un Cubit cubriendo al menos éxito y error | 25 |
-| Widget test de una pantalla o widget clave del dominio | 25 |
-| Arquitectura, animaciones, foto y notificaciones de semanas 10-14 sin romper | 10 |
+| Widget test de `ItemCard`: contenido y favorito guardado | 25 |
+| Cada test falla al introducir el error que le corresponde (tabla del README del proyecto) | 10 |
 | `flutter analyze` sin errores y `flutter test` pasando (toda la suite, no solo los tests nuevos) | 15 |
 
 ### Criterios transversales

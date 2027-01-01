@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_motion.dart';
 import '../../../../shared/widgets/error_retry_view.dart';
 import '../../../../shared/widgets/loading_ring.dart';
 import '../../domain/entities/item.dart';
@@ -59,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: BlocBuilder<ItemsCubit, ItemsState>(
             builder: (context, state) {
               return AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
+                duration: AppMotion.medium,
                 child: switch (state) {
                   ItemsInitial() || ItemsLoading() => const Center(
                       key: ValueKey('loading'),

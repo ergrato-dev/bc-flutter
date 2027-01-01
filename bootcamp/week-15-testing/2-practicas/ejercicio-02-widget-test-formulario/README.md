@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter test
 ```
@@ -37,7 +38,7 @@ testWidgets('muestra el formulario vacío al inicio', (tester) async {
 });
 ```
 
-**Abre `starter/test/widget_test.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/test/widget_test.dart`** y descomenta los dos bloques `PASO 1`: los `import` y el test.
 
 ## Paso 2: llenar el campo y tocar el botón
 

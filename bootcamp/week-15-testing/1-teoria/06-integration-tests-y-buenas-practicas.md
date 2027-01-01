@@ -27,14 +27,14 @@ import 'package:domain_testing_app/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('login y navegación al detalle de un elemento', (tester) async {
+  testWidgets('login muestra la lista', (tester) async {
     app.main();
     await tester.pumpAndSettle();
 
-    // Login con las credenciales fake del curso (dummyjson.com).
-    await tester.enterText(find.byKey(const Key('username-field')), 'emilys');
-    await tester.enterText(find.byKey(const Key('password-field')), 'emilyspass');
-    await tester.tap(find.byKey(const Key('login-button')));
+    // Credenciales de prueba de dummyjson.com.
+    await tester.enterText(find.byType(TextField).first, 'emilys');
+    await tester.enterText(find.byType(TextField).last, 'emilyspass');
+    await tester.tap(find.byType(ElevatedButton));
     await tester.pumpAndSettle();
 
     expect(find.byType(ListView), findsOneWidget);

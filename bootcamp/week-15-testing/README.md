@@ -42,6 +42,7 @@ Al finalizar esta semana, el estudiante será capaz de:
 1. [Ejercicio 01 — Unit Test con mocktail](2-practicas/ejercicio-01-unit-test-con-mocktail/README.md)
 2. [Ejercicio 02 — Widget Test de un Formulario](2-practicas/ejercicio-02-widget-test-formulario/README.md)
 3. [Ejercicio 03 — bloc_test de un Cubit](2-practicas/ejercicio-03-bloc-test-cubit/README.md)
+4. [Ejercicio 04 — Golden e Integración](2-practicas/ejercicio-04-golden-e-integracion/README.md)
 
 ### Proyecto
 

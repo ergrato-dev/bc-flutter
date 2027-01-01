@@ -13,10 +13,14 @@ import '../datasources/auth_remote_data_source.dart';
 // Este archivo ya está completo — no necesitas modificarlo. Tu trabajo esta
 // semana está en AuthCubit (presentation/cubit/) — ver teoría 03.
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._remote, this._storage);
+  AuthRepositoryImpl(this._remote, this._storage, {required this.clearUserData});
 
   final AuthRemoteDataSource _remote;
   final FlutterSecureStorage _storage;
+
+  /// Borra lo que otras features guardaron en el dispositivo. Llega como función para que auth no
+  /// dependa de items.
+  final Future<void> Function() clearUserData;
 
   static const _tokenKey = 'auth_token';
 
@@ -31,5 +35,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> logout() => _storage.delete(key: _tokenKey);
+  Future<void> logout() async {
+    await _storage.delete(key: _tokenKey);
+    await clearUserData();
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/item.dart';
+import '../../domain/repositories/photo_repository.dart';
 import '../../domain/usecases/create_item.dart';
 import 'create_item_state.dart';
 
@@ -14,9 +15,14 @@ import 'create_item_state.dart';
 // NOTA PARA EL APRENDIZ:
 // Este archivo ya está completo — no necesitas modificarlo.
 class CreateItemCubit extends Cubit<CreateItemState> {
-  CreateItemCubit(this._createItem) : super(const CreateItemIdle());
+  CreateItemCubit(this._createItem, this._photos) : super(const CreateItemIdle());
 
   final CreateItem _createItem;
+  final PhotoRepository _photos;
+
+  Future<String?> takePhoto() => _photos.takePhoto();
+
+  Future<String?> pickFromGallery() => _photos.pickFromGallery();
 
   Future<void> submit(Item item) async {
     emit(const CreateItemSubmitting());

@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter test
 ```
@@ -45,7 +46,7 @@ blocTest<ItemsCubit, ItemsState>(
 );
 ```
 
-**Abre `starter/test/items_cubit_test.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/test/items_cubit_test.dart`** y descomenta los dos bloques `PASO 1`: los `import` y el test.
 
 ## Paso 2: caso de error
 

@@ -53,7 +53,8 @@ void main() {
 ```
 
 `thenAnswer` es para respuestas asíncronas (`Future`); `thenReturn` para valores síncronos
-directos. Sin `when()`, cualquier método del mock devuelve `null` (o lanza, según el tipo).
+directos. Sin `when()`, el mock devuelve `null`. Si el método promete otro tipo, como `Future`, el test falla con
+`type 'Null' is not a subtype of type 'Future<...>'`: es la señal de que falta un `when()`.
 
 ### 4. `registerFallbackValue()` — cuándo hace falta
 

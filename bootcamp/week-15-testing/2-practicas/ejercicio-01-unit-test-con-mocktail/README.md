@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter test
 ```
@@ -37,7 +38,7 @@ no los modifiques.
 class MockItemsRepository extends Mock implements ItemsRepository {}
 ```
 
-**Abre `starter/test/get_items_test.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/test/get_items_test.dart`** y descomenta el bloque `PASO 1`: los `import` y el mock.
 
 ## Paso 2: programar el mock y escribir el test
 
@@ -58,8 +59,19 @@ test('GetItems retorna la lista del repository', () async {
 
 **Descomenta la sección `PASO 2`** en `starter/test/get_items_test.dart`.
 
-✅ **Verifica**: `flutter test` debe mostrar `All tests passed!` — si ves `MissingStubError`,
+✅ **Verifica**: `flutter test` debe mostrar `All tests passed!` — si ves `type Null is not a subtype`,
 revisa que el `when()` esté antes de llamar a `GetItems(repository)()`.
+
+## Paso 3: probar también el fallo
+
+Un use case que se traga los errores deja la pantalla sin saber qué pasó. `thenThrow` simula el fallo:
+
+```dart
+when(() => repository.getItems()).thenThrow(Exception('sin conexión'));
+expect(() => GetItems(repository)(), throwsException);
+```
+
+**Descomenta el `PASO 3`** y comprueba que los dos tests pasan.
 
 ## ✅ Resultado final
 
