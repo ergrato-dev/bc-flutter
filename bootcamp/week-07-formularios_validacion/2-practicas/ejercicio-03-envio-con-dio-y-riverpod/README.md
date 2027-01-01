@@ -20,6 +20,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -38,14 +39,15 @@ Dio dio(Ref ref) {
 @riverpod
 class CreateNotifier extends _$CreateNotifier {
   @override
-  Future<void> build() async {
-    // idle — no hace nada hasta que se llama create()
-  }
+  FutureOr<void> build() {} // en reposo hasta que se llama create()
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar
-`part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y descomenta todo lo marcado como `PASO 1`: los `import` con
+`part 'main.g.dart';`, los providers del final del archivo y la llave que cierra la clase. Regenera con build_runner.
+
+> ⚠️ `build()` no es `async`. Si lo fuera, el provider arrancaría en `loading` y pasaría a `data` solo, y el
+> `ref.listen` del paso 3 anunciaría "Enviado con éxito" al abrir la pantalla.
 
 ---
 
@@ -56,7 +58,7 @@ Future<void> create(String title) async {
   state = const AsyncLoading();
   state = await AsyncValue.guard(() async {
     try {
-      await ref.read(dioProvider).post('/posts', data: {'title': title});
+      await ref.read(dioProvider).post<void>('/posts', data: {'title': title});
     } on DioException catch (e) {
       throw Exception(
         e.type == DioExceptionType.connectionError
@@ -68,7 +70,7 @@ Future<void> create(String title) async {
 }
 ```
 
-**Descomenta el método `create()` dentro de `CreateNotifier`** (sección `PASO 2`). Regenera con
+**Descomenta el bloque `PASO 2`**: el método `create()` dentro de `CreateNotifier`. Regenera con
 build_runner.
 
 > 💡 `AsyncValue.guard()` retorna `AsyncData` (aunque el tipo genérico sea `void`, el `Future`
@@ -96,10 +98,8 @@ ref.listen(createProvider, (previous, next) {
 });
 ```
 
-**Descomenta la sección `PASO 3`** — agrega estas líneas al inicio de `build()` en
-`_HomeScreenState`, y usa `isLoading` para deshabilitar el campo (`enabled: !isLoading`) y el
-botón (`onPressed: isLoading ? null : ...`, mostrando un `CircularProgressIndicator` mientras
-`isLoading` es `true`).
+**Resuelve los tres bloques `PASO 3`**: el código al inicio de `build()`, `enabled: !isLoading` en el campo, y el
+`onPressed` y el `child` del botón, donde además borras las dos líneas marcadas con `Quita esta línea`.
 
 ✅ **Verifica**: al enviar, el campo y el botón se deshabilitan brevemente, luego aparece
 "Enviado con éxito" y el campo se limpia. Prueba en modo avión — debe aparecer el mensaje de

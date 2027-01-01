@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -38,7 +39,7 @@ FormBuilderDropdown<String>(
 ),
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta el bloque `PASO 1`, debajo del campo `name`.
 
 ---
 
@@ -63,7 +64,7 @@ FormBuilderCheckbox(
 ),
 ```
 
-**Descomenta la sección `PASO 2`.**
+**Descomenta el bloque `PASO 2`**, debajo del anterior.
 
 ✅ **Verifica**: escribe `-5` en precio — debe mostrar "No puede ser negativo". Escribe `abc` —
 debe mostrar "Debe ser un número" (el primer error de la composición que falle).
@@ -86,8 +87,7 @@ OutlinedButton(
 ),
 ```
 
-**Descomenta la sección `PASO 3`** (agrega `autovalidateMode` al `FormBuilder` del ejercicio 01,
-y el botón "Limpiar" junto al de "Enviar").
+**Descomenta los dos bloques `PASO 3`**: `autovalidateMode` y el botón "Limpiar", junto al de "Enviar".
 
 ✅ **Verifica**: toca el campo de precio y bórralo — el error debe aparecer inmediatamente (sin
 tocar "Enviar"), pero los demás campos aún sin tocar no deben mostrar error todavía. El botón

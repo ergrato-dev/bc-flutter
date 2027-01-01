@@ -24,9 +24,7 @@ acción:
 @riverpod
 class CreateItemNotifier extends _$CreateItemNotifier {
   @override
-  Future<void> build() async {
-    // idle — no hace nada hasta que se llama create()
-  }
+  FutureOr<void> build() {} // en reposo hasta que se llama create()
 
   Future<void> create(Item item) async {
     state = const AsyncLoading();
@@ -36,6 +34,9 @@ class CreateItemNotifier extends _$CreateItemNotifier {
 }
 ```
 
+- `build()` retorna `FutureOr<void>` y **no es `async`**: el provider arranca en `AsyncData`. Con `async`
+  arrancaría en `AsyncLoading` y pasaría solo a `AsyncData`; el `ref.listen` de la sección 2 lo tomaría por un
+  envío terminado y cerraría la pantalla al abrirla. `FutureOr` viene de `dart:async`.
 - `state = const AsyncLoading()` — dispara el estado de carga manualmente, antes de esperar el
   resultado.
 - `AsyncValue.guard(() => ...)` ejecuta el `Future`, y automáticamente lo envuelve en
@@ -45,11 +46,18 @@ class CreateItemNotifier extends _$CreateItemNotifier {
 ### 2. Consumir el estado del envío desde la UI
 
 ```dart
-class CreateItemScreen extends ConsumerWidget {
+class CreateItemScreen extends ConsumerStatefulWidget {
   const CreateItemScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CreateItemScreen> createState() => _CreateItemScreenState();
+}
+
+class _CreateItemScreenState extends ConsumerState<CreateItemScreen> {
+  final _formKey = GlobalKey<FormBuilderState>();
+
+  @override
+  Widget build(BuildContext context) {
     final submitState = ref.watch(createItemProvider);
     final isLoading = submitState.isLoading;
 

@@ -5,9 +5,13 @@
 /// AsyncNotifier de semana 5-6 se combina con esto recién en el ejercicio 03.
 library;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: importa FormBuilder
+// Descomenta la siguiente línea:
+// import 'package:flutter_form_builder/flutter_form_builder.dart';
+// PASO 2: importa los validadores
+// Descomenta la siguiente línea:
+// import 'package:form_builder_validators/form_builder_validators.dart';
 
 void main() {
   debugPrint('--- Ejercicio 01: FormBuilder Básico ---');
@@ -21,7 +25,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -35,74 +39,55 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // TODO temporal: descomenta esta línea como parte del PASO 1.
+  // PASO 1: la clave da acceso al estado del formulario
+  // Descomenta la siguiente línea:
   // final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 01')),
-      // TODO temporal: en el PASO 1 reemplaza este Placeholder por el
-      // FormBuilder — ver instrucciones abajo.
-      body: const Center(child: Placeholder()),
+      // PASO 1: FormBuilder con un campo de texto
+      body: const Placeholder(), // Quita esta línea en el PASO 1
+      // Descomenta las siguientes líneas; deja comentados los bloques de los pasos 2 y 3:
+      // body: Padding(
+      //   padding: const EdgeInsets.all(16),
+      //   child: FormBuilder(
+      //     key: _formKey,
+      //     child: Column(
+      //       children: [
+      //         FormBuilderTextField(
+      //           name: 'name',
+      //           decoration: const InputDecoration(labelText: 'Nombre'),
+      // PASO 2: valida el nombre y agrega el campo de correo
+      //           validator: FormBuilderValidators.required(errorText: 'El nombre es obligatorio'),
+      //         ),
+      //         const SizedBox(height: 12),
+      //         FormBuilderTextField(
+      //           name: 'email',
+      //           decoration: const InputDecoration(labelText: 'Correo'),
+      //           keyboardType: TextInputType.emailAddress,
+      //           validator: FormBuilderValidators.email(errorText: 'Formato de correo inválido'),
+      // PASO 1 (sigue): cierra el campo de texto
+      //         ),
+      // PASO 3: lee los valores con saveAndValidate()
+      //         const SizedBox(height: 24),
+      //         ElevatedButton(
+      //           onPressed: () {
+      //             if (_formKey.currentState!.saveAndValidate()) {
+      //               final values = _formKey.currentState!.value;
+      //               ScaffoldMessenger.of(context).showSnackBar(
+      //                 SnackBar(content: Text('${values['name']} — ${values['email']}')),
+      //               );
+      //             }
+      //           },
+      //           child: const Text('Enviar'),
+      //         ),
+      // PASO 1 (final): cierra el formulario
+      //       ],
+      //     ),
+      //   ),
+      // ),
     );
   }
 }
-
-// ============================================
-// PASO 1: FormBuilder con GlobalKey
-// ============================================
-// 1. Descomenta el `GlobalKey<FormBuilderState>` arriba, dentro de
-//    _HomeScreenState.
-// 2. Reemplaza el `body:` de HomeScreen por:
-//
-// Padding(
-//   padding: const EdgeInsets.all(16),
-//   child: FormBuilder(
-//     key: _formKey,
-//     child: Column(
-//       children: [
-//         FormBuilderTextField(
-//           name: 'name',
-//           decoration: const InputDecoration(labelText: 'Nombre'),
-//         ),
-//       ],
-//     ),
-//   ),
-// ),
-
-// ============================================
-// PASO 2: Validadores simples
-// ============================================
-// Reemplaza el FormBuilderTextField del PASO 1 por estos dos campos:
-//
-// FormBuilderTextField(
-//   name: 'name',
-//   decoration: const InputDecoration(labelText: 'Nombre'),
-//   validator: FormBuilderValidators.required(errorText: 'El nombre es obligatorio'),
-// ),
-// const SizedBox(height: 12),
-// FormBuilderTextField(
-//   name: 'email',
-//   decoration: const InputDecoration(labelText: 'Correo'),
-//   keyboardType: TextInputType.emailAddress,
-//   validator: FormBuilderValidators.email(errorText: 'Formato de correo inválido'),
-// ),
-
-// ============================================
-// PASO 3: Leer los valores con saveAndValidate()
-// ============================================
-// Agrega este botón como último hijo del Column (después del campo email):
-//
-// const SizedBox(height: 24),
-// ElevatedButton(
-//   onPressed: () {
-//     if (_formKey.currentState!.saveAndValidate()) {
-//       final values = _formKey.currentState!.value;
-//       ScaffoldMessenger.of(context).showSnackBar(
-//         SnackBar(content: Text('${values['name']} — ${values['email']}')),
-//       );
-//     }
-//   },
-//   child: const Text('Enviar'),
-// ),

@@ -12,18 +12,20 @@ part of 'items_repository_provider.dart';
 @ProviderFor(itemsRepository)
 final itemsRepositoryProvider = ItemsRepositoryProvider._();
 
-final class ItemsRepositoryProvider extends $FunctionalProvider<ItemsRepository,
-    ItemsRepository, ItemsRepository> with $Provider<ItemsRepository> {
+final class ItemsRepositoryProvider
+    extends
+        $FunctionalProvider<ItemsRepository, ItemsRepository, ItemsRepository>
+    with $Provider<ItemsRepository> {
   ItemsRepositoryProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'itemsRepositoryProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'itemsRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$itemsRepositoryHash();

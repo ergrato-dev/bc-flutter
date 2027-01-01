@@ -65,7 +65,7 @@ FormBuilderCheckbox(
 ```dart
 FormBuilderDateTimePicker(
   name: 'birthDate',
-  inputType: FormBuilderDateTimePickerInputType.date,
+  inputType: InputType.date,
   decoration: const InputDecoration(labelText: 'Fecha de nacimiento'),
 ),
 ```

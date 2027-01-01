@@ -36,7 +36,7 @@ validación dispersa por todo el widget.
 ```yaml
 # pubspec.yaml
 dependencies:
-  flutter_form_builder: 10.3.0+2
+  flutter_form_builder: 11.0.0
   form_builder_validators: 11.3.0
 ```
 
@@ -54,7 +54,7 @@ flutter pub add flutter_form_builder form_builder_validators
 ### 3. Estructura mínima de un FormBuilder
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 class MyFormScreen extends StatefulWidget {

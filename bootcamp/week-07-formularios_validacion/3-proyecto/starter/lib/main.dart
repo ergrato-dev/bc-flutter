@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'router/app_router.dart';
@@ -13,7 +13,7 @@ import 'router/app_router.dart';
 // lib/screens/create_item_screen.dart (campos del formulario y feedback
 // de envío).
 void main() {
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -21,10 +21,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Domain Forms App',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      routerConfig: appRouter,
+    return ProviderScope(
+      // Sin reintentos automáticos: la app reintenta con un botón (semana 6, teoría 05).
+      retry: (retryCount, error) => null,
+      child: MaterialApp.router(
+        title: 'Domain Forms App',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        routerConfig: appRouter,
+      ),
     );
   }
 }
