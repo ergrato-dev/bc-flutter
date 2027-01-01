@@ -60,7 +60,7 @@ class CachedItem {
 ```
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 | | Map/List directo | TypeAdapter generado |

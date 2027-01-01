@@ -20,6 +20,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -37,13 +38,13 @@ Dio dio(Ref ref) {
 
 @riverpod
 Box<dynamic> itemsBox(Ref ref) {
-  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de ProviderScope.');
+  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de MyApp.');
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar
-`part 'main.g.dart';` junto a los imports, y el `main()` async que abre el Box y lo inyecta con
-`overrideWithValue()`). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y resuelve los tres bloques `PASO 1`: los `import` con
+`part 'main.g.dart';` (borra la línea marcada con `Quita esta línea`), el contenido de `main()` (borra la línea marcada con `Quita esta línea`) y los providers.
+Regenera con build_runner.
 
 > 💡 `itemsBoxProvider` nunca ejecuta su cuerpo real en la app — `main()` lo sobreescribe con el
 > Box ya abierto antes de `runApp()`. El `throw` es solo una red de seguridad si alguien olvida
@@ -62,11 +63,10 @@ class QuotesNotifier extends _$QuotesNotifier {
   @override
   Future<List<String>> build() async {
     final box = ref.watch(itemsBoxProvider);
+    final dio = ref.watch(dioProvider);
     try {
-      final response = await ref.read(dioProvider).get('/posts');
-      final titles = (response.data as List)
-          .map((json) => json['title'] as String)
-          .toList();
+      final response = await dio.get<List<dynamic>>('/posts');
+      final titles = [for (final json in response.data!) json['title'] as String];
       await box.put(_cacheKey, titles);
       return titles;
     } catch (_) {
@@ -78,7 +78,7 @@ class QuotesNotifier extends _$QuotesNotifier {
 }
 ```
 
-**Descomenta la sección `PASO 2`** (la clase `QuotesNotifier` completa). Regenera con
+**Descomenta el `PASO 2`** (la clase `QuotesNotifier` completa). Regenera con
 build_runner.
 
 - El `catch (_)` es intencionalmente genérico — no distingue `DioException` de otros errores,
@@ -99,7 +99,7 @@ quotesAsync.when(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('$error'),
+        Text('$error', maxLines: 4, overflow: TextOverflow.ellipsis),
         ElevatedButton(
           onPressed: () => ref.invalidate(quotesProvider),
           child: const Text('Reintentar'),
@@ -114,7 +114,8 @@ quotesAsync.when(
 );
 ```
 
-**Descomenta la sección `PASO 3`** — reemplaza el `Placeholder` del body por este widget.
+**Resuelve los dos bloques `PASO 3`**, dentro de `HomeScreen`: la línea que observa `quotesProvider` y el `body`,
+donde además borras la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: corre la app con conexión — debe listar títulos. Actívale modo avión y haz un
 **hot restart** — debe seguir mostrando la misma lista (ahora desde el Box). Desinstala la app

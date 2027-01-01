@@ -28,6 +28,7 @@ avión después de haber cargado la lista al menos una vez.
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -39,6 +40,7 @@ flutter run
 ## 🐳 Validar con Docker
 
 ```bash
+docker compose run --rm flutter dart run build_runner build
 docker compose run --rm flutter flutter analyze
 docker compose run --rm flutter flutter test
 ```
@@ -49,14 +51,17 @@ docker compose run --rm flutter flutter test
    `SharedPreferences` en `build()`, y persiste cada cambio en `toggle()` (ver teoría 02).
 2. `lib/repositories/items_repository.dart` — implementa
    `CachedItemsRepository.fetchItems()`: red primero, y si falla, cae al `Box` de Hive como
-   respaldo (ver teoría 05 y ejercicio 03).
+   respaldo (ver teoría 05 y ejercicio 03). Agrega las propiedades de tu dominio a `_toCacheMap` y
+   `_fromCacheMap`.
 
 ## 🛠️ Entregables
 
 1. App funcional en emulador/simulador iOS y/o Android
 2. Favoritos y lista de elementos persistidos, verificables con un hot restart
-3. README actualizado con descripción de tu implementación
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

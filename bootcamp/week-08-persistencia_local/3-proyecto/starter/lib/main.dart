@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,29 +24,36 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
-  final itemsBox = await Hive.openBox('items_cache');
+  final itemsBox = await Hive.openBox<dynamic>('items_cache');
   final prefs = await SharedPreferences.getInstance();
 
   runApp(
-    ProviderScope(
+    MyApp(
       overrides: [
         itemsCacheBoxProvider.overrideWithValue(itemsBox),
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
-      child: const MyApp(),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.overrides = const []});
+
+  /// Instancias ya cargadas en main(); en los tests, versiones falsas.
+  final List<Override> overrides;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Domain Persistence App',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      routerConfig: appRouter,
+    return ProviderScope(
+      overrides: overrides,
+      // Sin reintentos automáticos: la app reintenta con un botón (semana 6, teoría 05).
+      retry: (retryCount, error) => null,
+      child: MaterialApp.router(
+        title: 'Domain Persistence App',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        routerConfig: appRouter,
+      ),
     );
   }
 }

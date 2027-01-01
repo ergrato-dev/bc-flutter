@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -33,8 +34,10 @@ void main() async {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — reemplaza el `main()` actual
-y agrega el parámetro `prefs` a `MyApp` y `HomeScreen`.
+**Abre `starter/lib/main.dart`** y resuelve el `PASO 1`, dentro de `main()`: descomenta las tres líneas y borra
+la marcada con `Quita esta línea`. `MyApp` y `HomeScreen` ya reciben `prefs` en su constructor.
+
+> 🧪 `flutter test` comprueba la práctica: falla hasta que completes todos los pasos.
 
 ---
 
@@ -48,7 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 ```
 
-**Descomenta la sección `PASO 2`** — reemplaza la inicialización de `_counter`.
+**Resuelve el `PASO 2`**: descomenta la nueva `_counter` y borra la anterior, marcada con `Quita esta línea`.
+`late` hace falta porque `widget` no existe todavía cuando se crean los campos.
 
 ✅ **Verifica**: la primera vez que corres la app, el contador arranca en `0` (no hay nada
 guardado todavía).
@@ -64,7 +68,7 @@ void _increment() {
 }
 ```
 
-**Descomenta la sección `PASO 3`** y conecta `_increment` al `FloatingActionButton`.
+**Descomenta el `PASO 3`**, dentro de `_increment()`, que ya está conectado al `FloatingActionButton`.
 
 ✅ **Verifica**: presiona el botón varias veces, luego haz un **hot restart** (no hot reload —
 `Shift+R` en la terminal, o el botón de restart en tu IDE). El contador debe mantener el valor

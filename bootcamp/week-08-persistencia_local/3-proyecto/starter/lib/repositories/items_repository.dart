@@ -1,3 +1,5 @@
+// Borra la siguiente línea cuando completes CachedItemsRepository.fetchItems().
+// ignore_for_file: unused_element, unused_field
 import 'package:dio/dio.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
@@ -85,6 +87,8 @@ class CachedItemsRepository implements ItemsRepository {
   @override
   Future<void> createItem(Item item) => _remote.createItem(item);
 
+  // TODO: guarda y lee aquí también las propiedades propias de tu dominio. Lo que no pase por estos dos
+  // métodos se pierde al leer el cache.
   Map<String, dynamic> _toCacheMap(Item item) => {
         'id': item.id,
         'name': item.name,

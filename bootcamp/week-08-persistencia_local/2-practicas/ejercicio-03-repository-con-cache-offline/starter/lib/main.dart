@@ -5,31 +5,44 @@
 /// en el proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:dio/dio.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:flutter_riverpod/misc.dart'; // Quita esta línea en el PASO 1: la reemplaza riverpod_annotation
+// PASO 1: importa Dio y Hive, y activa la generación de código (main.g.dart)
+// Descomenta las siguientes líneas:
+// import 'package:dio/dio.dart';
+// import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// TODO temporal: descomenta esta línea como parte del PASO 1 — build_runner
-// no genera main.g.dart mientras no exista ningún @riverpod en este archivo.
 // part 'main.g.dart';
 
-void main() {
+void main() async {
   debugPrint('--- Ejercicio 03: Repository con Cache Offline ---');
-  // TODO temporal: reemplaza este main() como parte del PASO 1.
-  runApp(const ProviderScope(child: MyApp()));
+  // PASO 1: abre el Box antes de runApp() y entrégalo con un override
+  runApp(const MyApp()); // Quita esta línea en el PASO 1
+  // Descomenta las siguientes líneas:
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await Hive.initFlutter();
+  // final box = await Hive.openBox<dynamic>('quotes_cache');
+  // runApp(MyApp(overrides: [itemsBoxProvider.overrideWithValue(box)]));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.overrides = const []});
+
+  final List<Override> overrides;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const HomeScreen(),
+    return ProviderScope(
+      overrides: overrides,
+      /// Sin reintentos automáticos: el error se ve de inmediato (semana 6, teoría 05).
+      retry: (retryCount, error) => null,
+      child: MaterialApp(
+        title: 'Ejercicio 03',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        home: const HomeScreen(),
+      ),
     );
   }
 }
@@ -39,14 +52,34 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // TODO temporal: en el PASO 3 agrega aquí:
+    // PASO 3: observa el provider
+    // Descomenta la siguiente línea:
     // final quotesAsync = ref.watch(quotesProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por
-      // quotesAsync.when(...) — ver instrucciones abajo.
-      body: const Center(child: Placeholder()),
+      // PASO 3: muestra la lista, o el error con un botón para reintentar
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta las siguientes líneas:
+      // body: quotesAsync.when(
+      //   loading: () => const Center(child: CircularProgressIndicator()),
+      //   error: (error, stackTrace) => Center(
+      //     child: Column(
+      //       mainAxisSize: MainAxisSize.min,
+      //       children: [
+      //         Text('$error', maxLines: 4, overflow: TextOverflow.ellipsis),
+      //         ElevatedButton(
+      //           onPressed: () => ref.invalidate(quotesProvider),
+      //           child: const Text('Reintentar'),
+      //         ),
+      //       ],
+      //     ),
+      //   ),
+      //   data: (titles) => ListView.builder(
+      //     itemCount: titles.length,
+      //     itemBuilder: (context, index) => ListTile(title: Text(titles[index])),
+      //   ),
+      // ),
     );
   }
 }
@@ -54,21 +87,7 @@ class HomeScreen extends ConsumerWidget {
 // ============================================
 // PASO 1: dioProvider + itemsBoxProvider
 // ============================================
-// Descomenta `part 'main.g.dart';` arriba (junto a los imports) Y las
-// siguientes líneas. Luego reemplaza el main() de arriba por:
-//
-// void main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await Hive.initFlutter();
-//   final box = await Hive.openBox('quotes_cache');
-//   runApp(
-//     ProviderScope(
-//       overrides: [itemsBoxProvider.overrideWithValue(box)],
-//       child: const MyApp(),
-//     ),
-//   );
-// }
-//
+// Descomenta las siguientes líneas y corre build_runner:
 // @Riverpod(keepAlive: true)
 // Dio dio(Ref ref) {
 //   return Dio(BaseOptions(baseUrl: 'https://jsonplaceholder.typicode.com'));
@@ -76,16 +95,13 @@ class HomeScreen extends ConsumerWidget {
 //
 // @riverpod
 // Box<dynamic> itemsBox(Ref ref) {
-//   throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de ProviderScope.');
+//   throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de MyApp.');
 // }
-//
-// Regenera con build_runner después de agregar estos providers.
 
 // ============================================
 // PASO 2: QuotesNotifier — red primero, cache como respaldo
 // ============================================
-// Agrega esta clase junto a los providers del PASO 1:
-//
+// Descomenta las siguientes líneas y corre build_runner:
 // @riverpod
 // class QuotesNotifier extends _$QuotesNotifier {
 //   static const _cacheKey = 'titles';
@@ -93,11 +109,10 @@ class HomeScreen extends ConsumerWidget {
 //   @override
 //   Future<List<String>> build() async {
 //     final box = ref.watch(itemsBoxProvider);
+//     final dio = ref.watch(dioProvider);
 //     try {
-//       final response = await ref.read(dioProvider).get('/posts');
-//       final titles = (response.data as List)
-//           .map((json) => json['title'] as String)
-//           .toList();
+//       final response = await dio.get<List<dynamic>>('/posts');
+//       final titles = [for (final json in response.data!) json['title'] as String];
 //       await box.put(_cacheKey, titles);
 //       return titles;
 //     } catch (_) {
@@ -107,32 +122,3 @@ class HomeScreen extends ConsumerWidget {
 //     }
 //   }
 // }
-//
-// Regenera con build_runner después de agregar la clase.
-
-// ============================================
-// PASO 3: UI reactiva con reintento
-// ============================================
-// Sigue las instrucciones de los comentarios TODO temporal dentro de
-// HomeScreen.build() — descomenta `final quotesAsync = ...` y reemplaza el
-// Placeholder por:
-//
-// quotesAsync.when(
-//   loading: () => const Center(child: CircularProgressIndicator()),
-//   error: (error, stackTrace) => Center(
-//     child: Column(
-//       mainAxisSize: MainAxisSize.min,
-//       children: [
-//         Text('$error'),
-//         ElevatedButton(
-//           onPressed: () => ref.invalidate(quotesProvider),
-//           child: const Text('Reintentar'),
-//         ),
-//       ],
-//     ),
-//   ),
-//   data: (titles) => ListView.builder(
-//     itemCount: titles.length,
-//     itemBuilder: (context, index) => ListTile(title: Text(titles[index])),
-//   ),
-// ),

@@ -19,6 +19,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -36,8 +37,10 @@ void main() async {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — reemplaza el `main()` actual
-y agrega el parámetro `notesBox` a `MyApp` y `HomeScreen`.
+**Abre `starter/lib/main.dart`** y resuelve el `PASO 1`, dentro de `main()`: descomenta las cuatro líneas y borra
+la marcada con `Quita esta línea`. `MyApp` y `HomeScreen` ya reciben `notesBox` en su constructor.
+
+> 🧪 `flutter test` comprueba la práctica: falla hasta que completes todos los pasos.
 
 ---
 
@@ -51,11 +54,11 @@ void _addNote(String text) {
 }
 ```
 
-**Descomenta la sección `PASO 2`** y conéctalo al botón "Agregar" junto al `TextField`.
+**Descomenta el `PASO 2`**, dentro de `_addNote()`, que ya está conectado al botón "+" junto al `TextField`.
 
 `box.add()` asigna una clave numérica autoincremental — no necesitas generarla tú.
 
-✅ **Verifica**: al escribir una nota y presionar "Agregar", el campo de texto se limpia.
+✅ **Verifica**: al escribir una nota y presionar "+", el campo de texto se limpia.
 
 ---
 
@@ -64,7 +67,7 @@ void _addNote(String text) {
 ```dart
 ValueListenableBuilder(
   valueListenable: widget.notesBox.listenable(),
-  builder: (context, Box<String> box, _) {
+  builder: (context, box, _) {
     return ListView.builder(
       itemCount: box.length,
       itemBuilder: (context, index) => ListTile(
@@ -79,7 +82,7 @@ ValueListenableBuilder(
 )
 ```
 
-**Descomenta la sección `PASO 3`** y reemplaza el `Placeholder` del body por este widget.
+**Resuelve el `PASO 3`**: descomenta la lista y borra la línea del `Placeholder`, marcada con `Quita esta línea`.
 
 `box.listenable()` es un `ValueListenable` — `ValueListenableBuilder` reconstruye la lista solo
 cuando el contenido del Box cambia, sin necesitar `setState()` manual en `_addNote()` ni en la

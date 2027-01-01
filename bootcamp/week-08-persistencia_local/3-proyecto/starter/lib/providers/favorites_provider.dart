@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'shared_preferences_provider.dart';
+// Descomenta este import cuando completes los TODOs:
+// import 'shared_preferences_provider.dart';
 
 part 'favorites_provider.g.dart';
 
@@ -15,6 +16,8 @@ part 'favorites_provider.g.dart';
 // desde SharedPreferences en build(), y persistirlo en cada toggle().
 @riverpod
 class FavoritesNotifier extends _$FavoritesNotifier {
+  // Borra la siguiente línea cuando uses _prefsKey.
+  // ignore: unused_field
   static const _prefsKey = 'favorite_ids';
 
   @override

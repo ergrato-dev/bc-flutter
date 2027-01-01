@@ -34,6 +34,11 @@ guardarlo como `String`, o usar Hive (siguiente archivo) directamente.
 almacenamiento una vez y lo cachea en memoria. A partir de ahí, `getString()`, `setBool()`, etc.
 leen de esa copia en memoria de forma síncrona (el "escribir a disco" ocurre en segundo plano).
 
+> 📌 **API nuevas del paquete**: `shared_preferences` incluye también `SharedPreferencesAsync` y
+> `SharedPreferencesWithCache`, que su documentación recomienda para código nuevo. La segunda funciona igual que lo
+> descrito aquí (se abre una vez y se lee de forma síncrona). El curso usa `SharedPreferences` porque es la que
+> encontrarás en la mayoría de proyectos.
+
 Esto importa para Riverpod: si abrieras la instancia dentro de un provider, ese provider tendría
 que ser un `FutureProvider` — y todo lo que dependa de él (como `FavoritesNotifier`) también
 terminaría siendo async, complicando cada `ref.watch()` con `.when()`.
@@ -50,10 +55,7 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
 
   runApp(
-    ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: const MyApp(),
-    ),
+    MyApp(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]),
   );
 }
 ```
@@ -62,7 +64,25 @@ void main() async {
 // providers/shared_preferences_provider.dart
 @riverpod
 SharedPreferences sharedPreferences(Ref ref) {
-  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de ProviderScope.');
+  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de MyApp.');
+}
+```
+
+`MyApp` entrega esa lista a su `ProviderScope`, que sigue dentro de `build()` como en las semanas anteriores:
+
+```dart
+class MyApp extends StatelessWidget {
+  const MyApp({super.key, this.overrides = const []});
+
+  final List<Override> overrides; // import 'package:flutter_riverpod/misc.dart';
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      overrides: overrides,
+      child: MaterialApp.router(routerConfig: appRouter),
+    );
+  }
 }
 ```
 

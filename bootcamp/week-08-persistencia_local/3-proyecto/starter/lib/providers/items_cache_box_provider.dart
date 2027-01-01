@@ -16,5 +16,5 @@ part 'items_cache_box_provider.g.dart';
 // Hive.openBox().
 @riverpod
 Box<dynamic> itemsCacheBox(Ref ref) {
-  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de ProviderScope.');
+  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de MyApp.');
 }

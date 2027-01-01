@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/item.dart';
@@ -16,10 +18,10 @@ part 'create_item_provider.g.dart';
 // ejercicio 03. No necesitas modificarlo.
 @riverpod
 class CreateItemNotifier extends _$CreateItemNotifier {
+  /// No es `async`: arranca en reposo. Con `async` arrancaría en loading y, al terminar, la pantalla
+  /// creería que ya se envió el formulario.
   @override
-  Future<void> build() async {
-    // idle — no hace nada hasta que se llama create()
-  }
+  FutureOr<void> build() {}
 
   Future<void> create(Item item) async {
     state = const AsyncLoading();

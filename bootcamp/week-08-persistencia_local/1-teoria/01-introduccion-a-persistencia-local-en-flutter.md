@@ -41,16 +41,17 @@ no profundiza en SQL crudo, pero necesitas saber cuándo lo elegirías en un pro
 ```yaml
 # pubspec.yaml
 dependencies:
-  shared_preferences: 2.5.5
-  hive_ce_flutter: 2.3.4
+  shared_preferences: 2.5.6
+  hive_ce: 2.26.2
+  hive_ce_flutter: 2.6.2
 
 dev_dependencies:
-  hive_ce_generator: 1.11.2
-  build_runner: 2.15.1
+  hive_ce_generator: 1.13.0
+  build_runner: 2.17.2
 ```
 
 ```bash
-flutter pub add shared_preferences hive_ce_flutter
+flutter pub add shared_preferences hive_ce hive_ce_flutter
 flutter pub add -d hive_ce_generator build_runner
 ```
 

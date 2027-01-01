@@ -5,35 +5,39 @@
 /// cachear la lista de elementos del proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
-void main() {
+void main() async {
   debugPrint('--- Ejercicio 02: Hive/hive_ce CRUD Local ---');
-  // TODO temporal: reemplaza este main() como parte del PASO 1.
-  runApp(const MyApp());
+  // PASO 1: inicia Hive y abre el Box antes de runApp()
+  runApp(const Placeholder()); // Quita esta línea en el PASO 1
+  // Descomenta las siguientes líneas:
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await Hive.initFlutter();
+  // final notesBox = await Hive.openBox<String>('notes');
+  // runApp(MyApp(notesBox: notesBox));
 }
 
-// TODO temporal: en el PASO 1, agrega `required this.notesBox` al
-// constructor y el campo `final Box<String> notesBox;`.
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.notesBox});
+
+  final Box<String> notesBox;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      // TODO temporal: en el PASO 1, pasa `notesBox: notesBox` aquí.
-      home: const HomeScreen(),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+      home: HomeScreen(notesBox: notesBox),
     );
   }
 }
 
-// TODO temporal: en el PASO 1, agrega `required this.notesBox` al
-// constructor y el campo `final Box<String> notesBox;`.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.notesBox});
+
+  final Box<String> notesBox;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -46,6 +50,14 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _addNote(String text) {
+    if (text.trim().isEmpty) return;
+    // PASO 2: guarda la nota y limpia el campo
+    // Descomenta las siguientes líneas:
+    // widget.notesBox.add(text.trim());
+    // _controller.clear();
   }
 
   @override
@@ -66,73 +78,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.add),
-                  // TODO temporal: en el PASO 2 reemplaza este onPressed
-                  // por `() => _addNote(_controller.text)`.
-                  onPressed: () {},
+                  onPressed: () => _addNote(_controller.text),
                 ),
               ],
             ),
           ),
-          // TODO temporal: en el PASO 3 reemplaza este Placeholder por el
-          // Expanded(child: ValueListenableBuilder(...)) — ver instrucciones
-          // abajo.
-          const Expanded(child: Center(child: Placeholder())),
+          // PASO 3: lista reactiva con box.listenable()
+          const Expanded(child: Placeholder()), // Quita esta línea en el PASO 3
+          // Descomenta las siguientes líneas:
+          // Expanded(
+          //   child: ValueListenableBuilder(
+          //     valueListenable: widget.notesBox.listenable(),
+          //     builder: (context, box, _) {
+          //       return ListView.builder(
+          //         itemCount: box.length,
+          //         itemBuilder: (context, index) => ListTile(
+          //           title: Text(box.getAt(index) ?? ''),
+          //           trailing: IconButton(
+          //             icon: const Icon(Icons.delete_outline),
+          //             onPressed: () => box.deleteAt(index),
+          //           ),
+          //         ),
+          //       );
+          //     },
+          //   ),
+          // ),
         ],
       ),
     );
   }
 }
-
-// ============================================
-// PASO 1: Hive.initFlutter() + Hive.openBox()
-// ============================================
-// Reemplaza el main() de arriba por:
-//
-// void main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   await Hive.initFlutter();
-//   final notesBox = await Hive.openBox<String>('notes');
-//   runApp(MyApp(notesBox: notesBox));
-// }
-//
-// Agrega `required this.notesBox;` y `final Box<String> notesBox;` a MyApp,
-// y pasa `notesBox: notesBox` al construir HomeScreen dentro de
-// MyApp.build(). Agrega también `required this.notesBox;` y
-// `final Box<String> notesBox;` a HomeScreen — lo necesitarás en el PASO 2.
-
-// ============================================
-// PASO 2: agregar una nota con box.add()
-// ============================================
-// Agrega este método dentro de _HomeScreenState:
-//
-// void _addNote(String text) {
-//   if (text.trim().isEmpty) return;
-//   widget.notesBox.add(text.trim());
-//   _controller.clear();
-// }
-//
-// Reemplaza el `onPressed: () {}` del IconButton por
-// `() => _addNote(_controller.text)`.
-
-// ============================================
-// PASO 3: lista reactiva con box.listenable() + eliminar
-// ============================================
-// Reemplaza `const Expanded(child: Center(child: Placeholder()))` por:
-//
-// Expanded(
-//   child: ValueListenableBuilder(
-//     valueListenable: widget.notesBox.listenable(),
-//     builder: (context, Box<String> box, _) {
-//       return ListView.builder(
-//         itemCount: box.length,
-//         itemBuilder: (context, index) => ListTile(
-//           title: Text(box.getAt(index) ?? ''),
-//           trailing: IconButton(
-//             icon: const Icon(Icons.delete_outline),
-//             onPressed: () => box.deleteAt(index),
-//           ),
-//         ),
-//       );
-//     },
-//   ),
-// ),

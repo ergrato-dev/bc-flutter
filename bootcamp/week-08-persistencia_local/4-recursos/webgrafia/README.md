@@ -9,4 +9,4 @@
 - [hive_ce — repositorio y guía completa (GitHub)](https://github.com/IO-Design-Team/hive_ce)
 - [sqflite — pub.dev](https://pub.dev/packages/sqflite)
 - [Flutter — Persist data with SQLite (guía oficial)](https://docs.flutter.dev/cookbook/persistence/sqlite)
-- [riverpod.dev — overrideWithValue (referencia)](https://riverpod.dev/docs/concepts/provider_lifecycle)
+- [riverpod.dev — overrideWithValue (referencia)](https://riverpod.dev/docs/concepts2/overrides)
