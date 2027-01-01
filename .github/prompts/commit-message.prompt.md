@@ -52,7 +52,7 @@ El cuerpo (`For:` / `Impact:`) puede estar en inglés o español.
 | `docs`     | Documentación general (docs/)                           |
 | `rubrica`  | Rúbricas de evaluación                                  |
 | `docker`   | Dockerfile / docker-compose.yml (raíz o por proyecto)   |
-| `deps`     | Dependencias de proyectos starter/solution (pubspec.yaml) |
+| `deps`     | Dependencias de proyectos starter (pubspec.yaml) |
 
 ## Ejemplos del proyecto
 

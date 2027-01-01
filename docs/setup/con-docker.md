@@ -68,11 +68,16 @@ cd bc-flutter
 
 ---
 
-## 4. Validar el Proyecto Raíz
+## 4. Construir la Imagen del Curso
+
+Desde la raíz del repositorio. La primera vez descarga Flutter y tarda varios minutos:
 
 ```bash
+docker compose build flutter
 docker compose run --rm flutter flutter --version
 ```
+
+Debe decir `Flutter 3.50.4`. Todas las semanas reutilizan esta imagen.
 
 ## 5. Trabajar en un Proyecto Semanal
 
@@ -93,7 +98,7 @@ docker compose run --rm flutter flutter test
 ```bash
 docker compose run --rm flutter flutter analyze     # análisis estático
 docker compose run --rm flutter flutter test        # unit + widget tests
-docker compose run --rm flutter flutter build apk    # build headless (no requiere emulador)
+docker compose run --rm android flutter build apk    # build headless (no requiere emulador)
 docker compose run --rm flutter bash                  # shell interactiva
 docker compose down -v                                 # reset completo (borra pub-cache)
 ```
@@ -109,6 +114,14 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
+### Validar una práctica, que no trae `docker-compose.yml`
+
+Desde la carpeta `starter/` de la práctica:
+
+```bash
+docker run --rm -v "$PWD:/app" bc-flutter:3.50.4 flutter analyze
+```
+
 ### `flutter run` no funciona dentro del contenedor
 
 Esperado — Docker no renderiza GUI. Usa el SDK local (ver [sdk-local.md](sdk-local.md)) para
@@ -117,7 +130,6 @@ Esperado — Docker no renderiza GUI. Usa el SDK local (ver [sdk-local.md](sdk-l
 ### Imagen desactualizada
 
 ```bash
-docker compose pull
 docker compose build --no-cache
 ```
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ============================================================
 # scaffold-bootcamp.sh
-# Genera la estructura completa de las 19 semanas del bootcamp.
-# Solo crea archivos si no existen (idempotente).
+# Genera la estructura completa de las 21 semanas del bootcamp.
+# Solo crea las semanas que no existen: nunca toca una carpeta ya creada.
 # Uso: bash scripts/scaffold-bootcamp.sh
 # ============================================================
 set -euo pipefail
@@ -11,13 +11,13 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASE="$REPO_ROOT/bootcamp"
 
 echo ""
-echo "🚀 Scaffold bc-flutter Bootcamp — 19 semanas"
+echo "🚀 Scaffold bc-flutter Bootcamp — 21 semanas"
 echo "   Destino: $BASE"
 echo ""
 
-# ─── Datos de semanas (índice 1..19, índice 0 vacío) ────────────────────────
+# ─── Datos de semanas (índice 1..21, índice 0 vacío) ────────────────────────
 NUMS=(   ""   "01" "02" "03" "04" "05" "06" "07" "08" "09" "10"
-                "11" "12" "13" "14" "15" "16" "17" "18" "19")
+                "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21")
 
 SLUGS=(  ""
   "fundamentos_dart_y_entorno"
@@ -35,7 +35,9 @@ SLUGS=(  ""
   "apis_nativas_platform_channels"
   "push_notifications"
   "testing"
+  "adaptativo_accesibilidad_i18n"
   "performance_devtools"
+  "seguridad_y_reporte_de_fallos"
   "build_release_publicacion"
   "cicd"
   "proyecto_final"
@@ -57,7 +59,9 @@ TITLES=( ""
   "APIs Nativas y Platform Channels"
   "Push Notifications"
   "Testing"
+  "Interfaz Adaptativa, Accesibilidad e i18n"
   "Performance y DevTools"
+  "Seguridad Móvil y Reporte de Fallos"
   "Build, Release y Publicación"
   "CI/CD"
   "Proyecto Final Integrador"
@@ -80,12 +84,14 @@ PHASES=( ""
   "Fase 3 — Avanzado"
   "Fase 3 — Avanzado"
   "Fase 3 — Avanzado"
+  "Fase 3 — Avanzado"
+  "Fase 3 — Avanzado"
   "Fase 4 — Producción"
   "Fase 4 — Producción"
   "Fase 4 — Producción"
 )
 
-TOTAL=19
+TOTAL=21
 
 # ─── Loop principal ──────────────────────────────────────────────────────────
 for I in $(seq 1 $TOTAL); do
@@ -96,6 +102,7 @@ for I in $(seq 1 $TOTAL); do
   IS_FINAL_WEEK=$([[ $I -eq $TOTAL ]] && echo 1 || echo 0)
 
   WEEK_DIR="$BASE/week-${NUM}-${SLUG}"
+  [[ -d "$WEEK_DIR" ]] && continue
   echo "  → week-${NUM}: $TITLE"
 
   # 1. Directorios (la semana final solo lleva 3-proyecto y 5-glosario)
@@ -171,7 +178,7 @@ proyecto de su dominio único construido a lo largo del bootcamp.
 
 ## 📚 Requisitos previos
 
-- Semanas 1-18 completadas
+- Semanas 1-20 completadas
 
 ## 🗂️ Estructura de la semana
 
@@ -317,7 +324,7 @@ Implementar los conceptos de **${TITLE}** aplicados a tu dominio asignado.
 
 \`\`\`bash
 cd starter
-flutter pub get
+flutter create . --platforms=android,ios   # solo la primera vez
 flutter run
 \`\`\`
 
@@ -336,7 +343,7 @@ docker compose run --rm flutter flutter test
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../../rubrica-evaluacion.md)
+Ver [rubrica-evaluacion.md](../rubrica-evaluacion.md)
 ENDOFPROYECTO
 
   # 8. 5-glosario/README.md
@@ -349,12 +356,12 @@ Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 
 ---
 
-> 📚 Glosario global del bootcamp: [docs/plan-estudios.md](../../docs/plan-estudios.md)
+> 📚 Glosario global del bootcamp: [docs/plan-estudios.md](../../../docs/plan-estudios.md)
 ENDOFGLOSARIO
 
 done
 
 echo ""
-echo "✅ Scaffold completo — 19 semanas generadas en bootcamp/"
+echo "✅ Scaffold completo — 21 semanas en bootcamp/"
 echo ""
 ls "$BASE"

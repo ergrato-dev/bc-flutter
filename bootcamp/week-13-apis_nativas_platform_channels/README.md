@@ -1,6 +1,6 @@
 # Semana 13 — APIs Nativas y Platform Channels
 
-> **Fase 3 — Avanzado** | Semana 13 de 19 | ⏱️ 16 horas
+> **Fase 3 — Avanzado** | Semana 13 de 21 | ⏱️ 16 horas
 
 ## 🎯 Objetivos de aprendizaje
 

@@ -1,6 +1,6 @@
 # Semana 06 — Networking con Dio y Riverpod
 
-> **Fase 2 — Estado y Datos** | Semana 6 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 6 de 21 | ⏱️ 16 horas
 
 Esta semana conecta tu app a una API REST real usando **Dio**, y reemplaza el `Future.delayed`
 simulado de semana 5 por una llamada HTTP real dentro de un `AsyncNotifier` de Riverpod.

@@ -1,0 +1,7 @@
+# Semanas ya revisadas con el stack de docs/stack-versions.md. Una por línea: week-NN.
+# El CI y scripts/verificar-enlaces.sh les exigen todas las reglas; a las demás, solo las generales.
+week-01
+week-02
+week-03
+week-04
+week-05

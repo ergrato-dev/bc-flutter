@@ -1,6 +1,6 @@
 # Semana 08 — Persistencia Local
 
-> **Fase 2 — Estado y Datos** | Semana 8 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 8 de 21 | ⏱️ 16 horas
 
 Esta semana agrega persistencia local al proyecto de semana 7 — los favoritos y la lista de
 elementos de tu dominio sobreviven al cierre de la app y quedan disponibles sin conexión.

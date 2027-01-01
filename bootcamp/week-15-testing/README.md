@@ -1,6 +1,6 @@
 # Semana 15 — Testing
 
-> **Fase 3 — Avanzado** | Semana 15 de 19 | ⏱️ 16 horas
+> **Fase 3 — Avanzado** | Semana 15 de 21 | ⏱️ 16 horas
 
 ## 🎯 Objetivos de aprendizaje
 
@@ -65,4 +65,4 @@ Clean Architecture de semanas 10-14.
 
 ## 🔗 Navegación
 
-[← Semana 14 — Push Notifications](../week-14-push_notifications/README.md) | [Semana 16 — Performance y DevTools →](../week-16-performance_devtools/README.md)
+[← Semana 14 — Push Notifications](../week-14-push_notifications/README.md) | [Semana 16 — Interfaz Adaptativa, Accesibilidad e i18n →](../week-16-adaptativo_accesibilidad_i18n/README.md)

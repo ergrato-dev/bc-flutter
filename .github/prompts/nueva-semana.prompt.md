@@ -36,8 +36,8 @@ bootcamp/week-XX-tema_principal/
     └── README.md
 ```
 
-> ⚠️ La carpeta `3-proyecto/solution/` está en `.gitignore`. NO la crees.
-> Semana 19 (proyecto final) es la única excepción sin `1-teoria/`/`2-practicas/`/`0-assets/`/`4-recursos/`.
+> ⚠️ NO crees `3-proyecto/solution/`: la solución va en `bc-instructor/bc-flutter/<semana>/3-proyecto/`.
+> Semana 21 (proyecto final) es la única excepción sin `1-teoria/`/`2-practicas/`/`0-assets/`/`4-recursos/`.
 
 ## Convenciones obligatorias
 
@@ -46,7 +46,7 @@ bootcamp/week-XX-tema_principal/
 - **Dart**: null safety estricto, `const` siempre que se pueda, sin `dynamic`
 - **Gestor de estado vigente**: Provider (semana 4), Riverpod (semana 5+), Bloc/Cubit (semana 10+) — no mezclar
 - **flutter pub / dart pub**: SOLO estos, versiones exactas para paquetes core del curso
-- **Docker**: `3-proyecto/starter/` incluye `Dockerfile` + `docker-compose.yml` (imagen `ghcr.io/cirruslabs/flutter:stable`)
+- **Docker**: `3-proyecto/starter/` incluye `Dockerfile` + `docker-compose.yml` (copia exacta de los de la raíz)
 - **Ejercicios**: patrón uncomment (código comentado para descomentar), SIN TODOs
 - **Proyectos**: TODOs genéricos adaptables al dominio asignado al aprendiz
 - **Teoría**: ~150 líneas por archivo, máx 200 — dividir si es necesario
@@ -176,7 +176,7 @@ Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 7. Crear `3-proyecto/starter/` con estructura Flutter básica, `Dockerfile`/`docker-compose.yml` y TODOs genéricos
 8. Crear `5-glosario/README.md` con los términos clave del tema
 9. Crear `0-assets/.gitkeep` para que la carpeta quede trackeada por git mientras esté vacía
-10. NO crear la carpeta `solution/` — está en `.gitignore`
+10. NO crear la carpeta `solution/`: la solución va en `bc-instructor`
 11. **Al terminar la semana** (cuando cada carpeta ya tenga contenido real): eliminar el
     `.gitkeep` de toda carpeta que ya no esté vacía (`0-assets/`, `1-teoria/`,
     `4-recursos/{ebooks-free,videografia,webgrafia}/`, etc.). `.gitkeep` es solo un placeholder

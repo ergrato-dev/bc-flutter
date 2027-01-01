@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
-  <a href="#"><img src="https://img.shields.io/badge/semanas-19-yellow.svg" alt="19 Semanas"></a>
-  <a href="#"><img src="https://img.shields.io/badge/horas-304-orange.svg" alt="304 Horas"></a>
+  <a href="#"><img src="https://img.shields.io/badge/semanas-21-yellow.svg" alt="21 Semanas"></a>
+  <a href="#"><img src="https://img.shields.io/badge/horas-336-orange.svg" alt="336 Horas"></a>
   <a href="#"><img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter"></a>
   <a href="#"><img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart"></a>
 </p>
@@ -16,11 +16,11 @@
 
 ---
 
-> 🚧 **En construcción: 15 de 19 semanas publicadas.** Hoy están disponibles las semanas 01 a 15; el resto está pendiente y su temario puede cambiar.
+> 🚧 **En construcción: 15 de 21 semanas publicadas.** Hoy están disponibles las semanas 01 a 15; el resto está pendiente y su temario puede cambiar.
 
 ## 📋 Descripción
 
-Bootcamp intensivo de **19 semanas (~4.75 meses)** enfocado en **Dart y Flutter** para construir aplicaciones móviles multiplataforma modernas. Diseñado para llevar a desarrolladores con **conocimientos básicos de programación (POO)** — sin experiencia previa en Dart — hasta **Desarrollador Flutter Junior**, con énfasis en código limpio, arquitectura escalable y apps listas para producción.
+Bootcamp intensivo de **21 semanas (~5 meses)** enfocado en **Dart y Flutter** para construir aplicaciones móviles multiplataforma modernas. Diseñado para llevar a desarrolladores con **conocimientos básicos de programación (POO)** — sin experiencia previa en Dart — hasta **Desarrollador Flutter Junior**, con énfasis en código limpio, arquitectura escalable y apps listas para producción.
 
 ### 🎯 Objetivos
 
@@ -32,13 +32,15 @@ Al finalizar el bootcamp, los estudiantes serán capaces de:
 - ✅ Gestionar estado con la progresión Provider → Riverpod → Bloc/Cubit
 - ✅ Consumir APIs REST de forma robusta con Dio
 - ✅ Manejar formularios con validación
-- ✅ Implementar persistencia local (SharedPreferences, Hive/Isar, sqflite) y autenticación completa
+- ✅ Implementar persistencia local (SharedPreferences, Hive, sqflite) y autenticación completa
 - ✅ Diseñar apps con Clean Architecture
 - ✅ Crear animaciones implícitas y explícitas, y widgets personalizados con CustomPainter
 - ✅ Acceder a APIs nativas (cámara, geolocalización, permisos) vía platform channels
 - ✅ Implementar push notifications con Firebase Cloud Messaging
 - ✅ Escribir tests automatizados (unit, widget, integration, golden)
+- ✅ Adaptar la interfaz a pantallas grandes, accesibilidad y varios idiomas
 - ✅ Optimizar performance de apps Flutter con DevTools
+- ✅ Proteger la app y registrar los fallos que ocurren en producción
 - ✅ Publicar en App Store y Google Play
 - ✅ Implementar CI/CD y actualizaciones OTA
 
@@ -73,10 +75,10 @@ Este material se elaboró con asistencia de IA generativa. El autor del bootcamp
 | **Lenguaje (Dart)**    |    1    |  16h  | Null safety, async/await, POO, mixins, extension methods                    |
 | **Fundamentos Flutter**|   2-3   |  32h  | Widgets, layout, Material/Cupertino, navegación con go_router               |
 | **Estado y Datos**     |  4-10   | 112h  | Provider, Riverpod, networking, forms, persistencia, auth, Clean Architecture + Bloc |
-| **Avanzado**           | 11-16   |  96h  | Animaciones, platform channels, push notifications, testing, performance    |
-| **Producción**         | 17-19   |  48h  | Build/release, publicación en tiendas, CI/CD, proyecto final                |
+| **Avanzado**           | 11-18   | 128h  | Animaciones, platform channels, push notifications, testing, interfaz adaptativa y accesible, i18n, performance, seguridad móvil |
+| **Producción**         | 19-21   |  48h  | Build/release, publicación en tiendas, CI/CD, proyecto final                |
 
-**Total: 19 semanas** | **304 horas** de formación intensiva
+**Total: 21 semanas** | **336 horas** de formación intensiva
 
 ---
 
@@ -99,7 +101,7 @@ bootcamp/week-XX-tema_principal/
 └── 5-glosario/               # Términos clave
 ```
 
-Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-estudios.md).
+Ver el [índice de semanas](bootcamp/README.md) y el temario completo en [docs/plan-estudios.md](docs/plan-estudios.md).
 
 ### 🔑 Componentes Clave
 
@@ -115,14 +117,14 @@ Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-est
 | Tecnología          | Uso                                  |
 | -------------------- | ------------------------------------- |
 | Dart                  | Lenguaje principal (null safety)      |
-| Flutter (canal stable)| Framework UI multiplataforma          |
+| Flutter 3.50.4        | Framework UI multiplataforma          |
 | go_router             | Navegación declarativa                |
 | Provider              | Gestión de estado local (semana 4)    |
 | Riverpod               | Gestión de estado estándar del curso  |
 | flutter_bloc           | Gestión de estado por eventos (semana 10) |
 | Dio                    | Cliente HTTP y consumo de APIs REST   |
 | flutter_secure_storage | Almacenamiento seguro (tokens)        |
-| Hive / Isar / sqflite  | Persistencia local                    |
+| Hive / sqflite         | Persistencia local                    |
 | Firebase Auth          | Autenticación                         |
 | Firebase Cloud Messaging | Push notifications                  |
 | flutter_test / mocktail | Testing unitario y de widgets        |
@@ -143,7 +145,7 @@ Ver el temario semana a semana completo en [docs/plan-estudios.md](docs/plan-est
 ### Prerrequisitos
 
 - **Docker 27+** y **Docker Compose 2.31+** — entorno oficial para analyze/test/build (`docker --version`, `docker compose version`)
-- **Flutter SDK** (canal stable) instalado localmente y `flutter doctor` sin errores — necesario para `flutter run` en emulador/simulador
+- **Flutter SDK 3.50.4** instalado localmente y `flutter doctor` sin errores — necesario para `flutter run` en emulador/simulador
 - **Git** para control de versiones
 - **VS Code** (recomendado) con extensiones incluidas, o Android Studio
 - Emulador Android (Android Studio) y/o simulador iOS (Xcode, solo macOS)
@@ -177,6 +179,8 @@ cd bootcamp/week-01-fundamentos_dart_y_entorno
 Cada semana contiene un `README.md` con instrucciones detalladas.
 
 ### 5. Validar tu Código con Docker (analyze/test/build)
+
+Desde la carpeta `3-proyecto/starter/` de la semana:
 
 ```bash
 docker compose run --rm flutter flutter analyze
@@ -294,7 +298,7 @@ Ver el archivo [LICENSE](LICENSE) para el texto completo.
 
 <p align="center">
   <strong>🎓 Bootcamp Flutter - Zero to Hero</strong><br>
-  <em>De cero conocimiento de Dart a desarrollador Flutter en 4.75 meses</em>
+  <em>De cero conocimiento de Dart a desarrollador Flutter en 5 meses</em>
 </p>
 
 <p align="center">

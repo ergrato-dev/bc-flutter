@@ -16,7 +16,7 @@ que cada aprendiz adapta a su dominio asignado.
 | Ejercicios (2-practicas/)         | Proyectos (3-proyecto/)              |
 | --------------------------------- | ------------------------------------ |
 | Código comentado para descomentar | TODOs para implementar desde cero    |
-| Sin `solution/`                   | Con `solution/` (oculta, .gitignore) |
+| Sin `solution/`                   | Solución en `bc-instructor`          |
 | Instructor guía paso a paso       | Estudiante implementa autónomamente  |
 | Concepto único y acotado          | Integración de múltiples conceptos   |
 
@@ -54,7 +54,7 @@ Incluir siempre ejemplos de adaptación:
             └── api_client.dart    ← llamadas API (Dio) con TODOs
 ```
 
-> ⚠️ NO crear la carpeta `solution/` — está en `.gitignore`.
+> ⚠️ NO crear la carpeta `solution/`: la solución va en `bc-instructor/bc-flutter/<semana>/3-proyecto/`.
 
 ## Convenciones obligatorias
 
@@ -65,7 +65,7 @@ Incluir siempre ejemplos de adaptación:
 - **flutter pub** exclusivamente, versiones exactas para paquetes core
 - **TODOs genéricos**: usar `Item` / `Entity` como nombres genéricos
 - **Comentarios NOTA PARA EL APRENDIZ**: guiar la adaptación al dominio
-- **Docker**: incluir `Dockerfile`/`docker-compose.yml` (imagen `ghcr.io/cirruslabs/flutter:stable`) para `analyze`/`test`
+- **Docker**: incluir `Dockerfile`/`docker-compose.yml` (copia exacta de los de la raíz) para `analyze`/`test`
 
 ## README.md del proyecto
 
@@ -178,7 +178,7 @@ class HomeScreen extends ConsumerWidget {
 6. Crear widgets en `starter/lib/widgets/` con TODOs y modelo `Item` genérico
 7. Crear `starter/lib/models/item.dart` con clase genérica + TODO para atributos del dominio
 8. Crear `starter/lib/services/api_client.dart` con funciones vacías + TODOs (Dio)
-9. NO crear `solution/`
+9. NO crear `solution/`: la solución va en `bc-instructor`
 
 ## Datos del proyecto a crear
 

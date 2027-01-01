@@ -1,0 +1,31 @@
+name: Verificar contenido
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Principio de mínimo privilegio: solo lectura
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Enlaces, SVG y normas
+        run: ./scripts/verificar-enlaces.sh
+
+      # Las soluciones viven en el repo privado del instructor: aquí solo se prueban los starters.
+      - name: Prácticas y starters de las semanas migradas
+        run: |
+          for week in $(grep -oE '^week-[0-9]{2}' scripts/semanas-migradas.txt || true); do
+            echo "::group::$week"
+            python3 -I scripts/revisar_dependencias.py "$week"
+            ./scripts/compilar-starters.sh "$week"
+            echo "::endgroup::"
+          done

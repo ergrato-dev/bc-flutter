@@ -7,7 +7,7 @@ Este documento especifica cómo y para qué se usa Docker en el bootcamp.
 1. **Entorno consistente**: `flutter analyze`/`flutter test`/`flutter build` corren igual en
    cualquier máquina, sin importar qué versión de Flutter tenga instalada cada estudiante.
 2. **Paridad con CI**: el mismo `docker-compose.yml` que usa el estudiante en su máquina es el
-   que corre en GitHub Actions (semana 18).
+   que corre en GitHub Actions (semana 20).
 3. **Sin conflictos de versiones**: no hace falta gestionar múltiples SDKs de Flutter con FVM
    para cumplir con la versión pineada del curso.
 4. **Reproducible**: el mismo código se analiza/testea igual en cualquier máquina.
@@ -80,15 +80,19 @@ Cada proyecto semanal (`3-proyecto/starter/`) incluye su propia imagen:
 
 ```
 3-proyecto/starter/
-├── Dockerfile           # Basado en ghcr.io/cirruslabs/flutter:stable
+├── Dockerfile           # Flutter 3.50.4 y Android SDK, con versiones fijas
 ├── docker-compose.yml   # Servicio único: flutter (analyze/test/build)
 ├── .env.example         # Template de variables de entorno (si aplica)
 ├── pubspec.yaml
 └── lib/
 ```
 
-La plantilla raíz (`Dockerfile`/`docker-compose.yml` en la raíz del repo) es la base que se
-copia a cada `3-proyecto/starter/` al generar contenido de una semana nueva.
+El `Dockerfile` y el `docker-compose.yml` de la raíz son la plantilla: cada `3-proyecto/starter/` lleva una copia
+exacta. Como todos construyen la misma imagen (`bc-flutter:3.50.4`), la primera construcción descarga Flutter y tarda;
+las demás semanas la reutilizan.
+
+> El archivo oficial de Flutter para Linux es solo x64, por eso Compose fija `platform: linux/amd64`. En un Mac con
+> chip Apple, Docker lo emula y es más lento.
 
 ## 🔧 Comandos Esenciales
 
@@ -100,7 +104,7 @@ docker compose run --rm flutter flutter analyze
 docker compose run --rm flutter flutter test
 
 # Compilar APK (headless, no requiere emulador)
-docker compose run --rm flutter flutter build apk
+docker compose run --rm android flutter build apk
 
 # Abrir shell en el contenedor
 docker compose run --rm flutter bash
@@ -117,12 +121,12 @@ docker compose down -v
 - Los errores de `flutter analyze` dentro de Docker son idénticos a los que reportaría el SDK
   local — no hay diferencia de comportamiento entre ambos entornos para análisis estático.
 - Si `flutter test` pasa en Docker pero falla en tu máquina (o viceversa), sospecha primero de
-  una diferencia de versión del SDK local vs. la imagen `ghcr.io/cirruslabs/flutter:stable`
-  fijada — ejecuta `flutter --version` en ambos entornos y compara.
+  una diferencia de versión del SDK local vs. la imagen
+  `bc-flutter:3.50.4` — ejecuta `flutter --version` en ambos entornos y compara.
 
 ## 📚 Recursos
 
 - [Docker Documentation](https://docs.docker.com/)
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
-- [cirruslabs/docker-images-flutter](https://github.com/cirruslabs/docker-images-flutter)
+- [Archivo de versiones de Flutter](https://docs.flutter.dev/install/archive)
 - [Flutter CI/CD](https://docs.flutter.dev/deployment/cd)

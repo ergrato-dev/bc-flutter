@@ -1,6 +1,6 @@
 # Semana 11 — Animaciones Básicas
 
-> **Fase 3 — Avanzado** | Semana 11 de 19 | ⏱️ 16 horas
+> **Fase 3 — Avanzado** | Semana 11 de 21 | ⏱️ 16 horas
 
 ## 🎯 Objetivos de aprendizaje
 

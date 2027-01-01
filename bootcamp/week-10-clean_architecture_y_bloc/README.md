@@ -1,6 +1,6 @@
 # Semana 10 — Clean Architecture y Bloc
 
-> **Fase 2 — Estado y Datos** | Semana 10 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 10 de 21 | ⏱️ 16 horas
 
 Esta semana reorganiza el proyecto de semana 9 en Clean Architecture (capas domain/data/
 presentation, por feature) y migra la gestión de estado de Riverpod a Bloc/Cubit — el cierre de

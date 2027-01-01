@@ -1,6 +1,6 @@
 # Semana 14 — Push Notifications
 
-> **Fase 3 — Avanzado** | Semana 14 de 19 | ⏱️ 16 horas
+> **Fase 3 — Avanzado** | Semana 14 de 21 | ⏱️ 16 horas
 
 ## 🎯 Objetivos de aprendizaje
 

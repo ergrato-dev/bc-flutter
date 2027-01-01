@@ -57,7 +57,10 @@ int count = 0;
 - **Idioma del código**: inglés (variables, funciones, tipos, nombres)
 - **Comentarios educativos**: español, explican conceptos para devs nuevos en Dart/Flutter
 - **Dart**: null safety estricto, sin `dynamic`, `const` siempre que se pueda
-- **flutter pub** exclusivamente, versiones exactas en el `pubspec.yaml` de referencia
+- **flutter pub** exclusivamente, versiones exactas de `docs/stack-versions.md`; incluye el `pubspec.lock`
+- **Convención que comprueba `scripts/compilar-starters.sh`**: el código se activa quitando `// `. Solo son
+  instrucciones `// PASO N: ...`, `// =====` y `// Descomenta ...` (una línea cada una). Las líneas provisionales
+  terminan en `// Quita esta línea en el PASO N`. Las explicaciones van con `///`
 - **Pasos numerados**: de simple a complejo, progresión didáctica clara
 - **debugPrint** al inicio de cada paso para rastrear ejecución
 - **Diferencias con otros frameworks**: señalar cuando aplique (React Native, web)
@@ -83,7 +86,7 @@ int count = 0;
 
 \`\`\`bash
 cd starter
-flutter pub get
+flutter create . --platforms=android,ios   # solo la primera vez
 flutter run
 \`\`\`
 
@@ -184,7 +187,7 @@ dev_dependencies:
 1. Crear `2-practicas/ejercicio-XX-nombre/README.md` con pasos numerados y ejemplos explicativos
 2. Crear `starter/lib/main.dart` con código organizado por pasos, todo comentado listo para descomentar
 3. Crear `starter/pubspec.yaml` con versiones exactas de los paquetes core usados en la semana
-4. Verificar que el código descomentado sea Dart válido (null safety, sin `dynamic`)
+4. Verificar con `./scripts/compilar-starters.sh week-NN`
 5. Incluir `debugPrint` al inicio de cada paso para que el estudiante pueda verificar ejecución
 6. Señalar diferencias con otros frameworks en los comentarios cuando sea relevante
 7. NO crear carpeta `solution/`

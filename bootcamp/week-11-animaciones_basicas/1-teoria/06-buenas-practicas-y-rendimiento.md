@@ -57,7 +57,7 @@ RepaintBoundary(
 Úsalo con criterio: cada `RepaintBoundary` tiene su propio costo de memoria (una capa de
 composición extra). No lo agregues "por si acaso" en cada widget — reserva su uso para el caso
 concreto de un elemento que anima frecuentemente al lado de contenido costoso de pintar (esto lo
-verificarás con DevTools en semana 16, no a simple vista).
+verificarás con DevTools en semana 17, no a simple vista).
 
 ### 4. Cuándo una implícita ya no alcanza (gancho a semana 12)
 

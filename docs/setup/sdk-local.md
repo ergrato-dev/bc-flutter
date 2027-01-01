@@ -7,7 +7,7 @@ Necesaria para `flutter run` en un emulador/simulador — Docker no puede render
 
 | Herramienta | Notas |
 |-------------|-------|
-| Flutter SDK (canal stable) | `flutter doctor` debe pasar sin errores |
+| Flutter SDK 3.50.4 | `flutter doctor` debe pasar sin errores |
 | Android Studio | Para el emulador Android y las Android SDK tools |
 | Xcode | Solo macOS, para el simulador iOS |
 | VS Code | Recomendado, con extensiones `Dart-Code.dart-code` y `Dart-Code.flutter` |
@@ -15,6 +15,9 @@ Necesaria para `flutter run` en un emulador/simulador — Docker no puede render
 ## 1. Instalar Flutter
 
 Sigue la guía oficial para tu sistema operativo: https://docs.flutter.dev/get-started/install
+
+Instala la versión **3.50.4**, la del curso, desde el
+[archivo de versiones](https://docs.flutter.dev/install/archive).
 
 ```bash
 flutter doctor
@@ -42,9 +45,11 @@ open -a Simulator
 ```bash
 git clone https://github.com/ergrato-dev/bc-flutter.git
 cd bc-flutter/bootcamp/week-02-widgets_y_layout/3-proyecto/starter
-flutter pub get
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter run
 ```
+
+Los starters no incluyen las carpetas de plataforma. `flutter create .` las genera sin tocar tu `lib/`.
 
 ## 4. Verificar Coherencia con la Versión Pineada del Curso
 

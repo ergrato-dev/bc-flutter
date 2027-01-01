@@ -6,9 +6,9 @@ Este es un **Bootcamp de Flutter Zero to Hero** estructurado para llevar a desar
 
 ### 📊 Datos del Bootcamp
 
-- **Duración**: 19 semanas (~4.75 meses)
+- **Duración**: 21 semanas (~5 meses)
 - **Dedicación semanal**: 16 horas (2 sesiones de 8h)
-- **Total de horas**: 304 horas
+- **Total de horas**: 336 horas
 - **Nivel de entrada**: Programación básica (POO), sin Dart previo
 - **Nivel de salida**: Desarrollador Flutter Junior
 - **Enfoque**: Flutter moderno (canal stable), Dart con null safety, progresión Provider → Riverpod → Bloc
@@ -62,24 +62,26 @@ Al finalizar el bootcamp, los estudiantes serán capaces de:
 - Riverpod (estándar del curso desde semana 5): providers, `AsyncNotifier`, code generation
 - Networking con Dio, manejo de errores, estado async con Riverpod
 - Formularios complejos con validación
-- Persistencia local: SharedPreferences, Hive/Isar, sqflite
+- Persistencia local: SharedPreferences, Hive (`hive_ce`), sqflite
 - Autenticación completa: Firebase Auth / JWT, `flutter_secure_storage`
 - Clean Architecture en Flutter + Bloc/Cubit (cierre de la progresión de estado)
 
-#### **Avanzado (Semanas 11-16)** - 96 horas
+#### **Avanzado (Semanas 11-18)** - 128 horas
 
 - Animaciones implícitas (`AnimatedContainer`, `Hero`) y explícitas (`AnimationController`, `CustomPainter`)
 - APIs nativas: cámara, ubicación, permisos, platform channels
 - Push Notifications con Firebase Cloud Messaging
 - Testing: `flutter_test`, `mocktail`, `integration_test`, golden tests
+- Interfaz adaptativa, accesibilidad e internacionalización (`gen-l10n`)
 - Performance: Flutter DevTools, `const`, control de rebuilds, profiling
+- Seguridad móvil (OWASP MASVS) y reporte de fallos en producción
 
-#### **Producción (Semanas 17-19)** - 48 horas
+#### **Producción (Semanas 19-21)** - 48 horas
 
 - Build y release: APK/AAB/IPA, firma, flavors
 - Publicación en App Store Connect y Google Play Console
 - CI/CD con GitHub Actions + Fastlane, actualizaciones OTA (Shorebird)
-- Proyecto final integrador (semana 19)
+- Proyecto final integrador (semana 21)
 
 ---
 
@@ -96,8 +98,7 @@ bootcamp/week-XX-tema_principal/
 ├── 2-practicas/              # Ejercicios guiados paso a paso
 ├── 3-proyecto/               # Proyecto semanal integrador
 │   ├── README.md             # Instrucciones del proyecto
-│   ├── starter/               # Código inicial para el estudiante
-│   └── solution/               # ⚠️ OCULTA - Solo para instructores (.gitignore)
+│   └── starter/               # Código inicial para el estudiante
 ├── 4-recursos/               # Recursos adicionales
 │   ├── ebooks-free/          # Libros electrónicos gratuitos
 │   ├── videografia/          # Videos y tutoriales recomendados
@@ -106,7 +107,7 @@ bootcamp/week-XX-tema_principal/
     └── README.md
 ```
 
-`week-19-proyecto_final/` es la excepción: solo tiene `README.md`, `rubrica-evaluacion.md`, `3-proyecto/` y `5-glosario/` (sin `1-teoria/`, `2-practicas/`, `0-assets/` ni `4-recursos/`), porque es semana de consolidación pura.
+`week-21-proyecto_final/` es la excepción: solo tiene `README.md`, `rubrica-evaluacion.md`, `3-proyecto/` y `5-glosario/` (sin `1-teoria/`, `2-practicas/`, `0-assets/` ni `4-recursos/`), porque es semana de consolidación pura.
 
 ### 📁 Carpetas Raíz
 
@@ -199,7 +200,7 @@ Widget buildItem(Item item) {
 - Proyecto integrador que consolida lo aprendido en la semana
 - README.md con instrucciones claras
 - Código inicial en `starter/`
-- Carpeta `solution/` oculta (en `.gitignore`) solo para instructores
+- Sin carpeta `solution/`: la solución va en el repo privado `bc-instructor/bc-flutter/<semana>/3-proyecto/`
 - Criterios de evaluación específicos
 - **Política de Dominios Únicos**: Cada aprendiz trabaja sobre un dominio diferente
 
@@ -427,9 +428,9 @@ lib/
 
 - **Docker es el entorno oficial** para `flutter analyze`, `flutter test` y `flutter build` — garantiza versiones idénticas entre estudiantes y paridad con CI.
 - Docker **no reemplaza** el SDK local: `flutter run` en un emulador/simulador siempre requiere Flutter instalado en el host (Docker no renderiza GUI). Ver [docs/docker-setup.md](../docs/docker-setup.md).
-- Cada proyecto semanal (`3-proyecto/starter/`) incluye su propio `Dockerfile` y `docker-compose.yml` basados en la imagen `ghcr.io/cirruslabs/flutter:stable`.
+- Cada proyecto semanal (`3-proyecto/starter/`) incluye su propio `Dockerfile` y `docker-compose.yml` idénticos a los de la raíz, que fijan Flutter 3.50.4 (ver `docs/stack-versions.md`).
 - Comandos estándar: `docker compose run --rm flutter flutter analyze`, `docker compose run --rm flutter flutter test`.
-- Builds de iOS (`flutter build ipa`) requieren siempre un host macOS con Xcode — esto no es una limitación de Docker, es una limitación de Apple. Documentarlo explícitamente en semana 17.
+- Builds de iOS (`flutter build ipa`) requieren siempre un host macOS con Xcode — esto no es una limitación de Docker, es una limitación de Apple. Documentarlo explícitamente en semana 19.
 
 ---
 
@@ -442,6 +443,7 @@ El bootcamp enseña testing con **`flutter_test`** (unit/widget), **`mocktail`**
 ```dart
 // test/screens/home_screen_test.dart
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:app/screens/home_screen.dart';
@@ -615,7 +617,8 @@ String formatCurrency(double amount, String currencyCode) {
 
 - Nunca almacenar tokens en SharedPreferences (usar `flutter_secure_storage`)
 - Validar todos los inputs de formularios
-- No exponer API keys en el código fuente (usar `--dart-define` o `flutter_dotenv`, nunca hardcodear)
+- Una app no puede guardar secretos: todo lo que va en el APK/IPA se puede extraer, también lo que entra por `--dart-define` o `.env`. Esos mecanismos sirven para configuración por entorno; las claves secretas viven en un backend
+- Enviar el token de sesión solo al host que lo emitió, nunca a otra API
 - Sanitizar datos de APIs externas antes de renderizar
 - Nunca commitear `google-services.json` / `GoogleService-Info.plist` reales (están en `.gitignore`; cada estudiante usa los suyos)
 
@@ -699,7 +702,7 @@ Cuando trabajes en este proyecto:
 
 3. **Gestión de Paquetes**
    - ✅ **SOLO usar `flutter pub` / `dart pub`** como gestor de paquetes
-   - ✅ Versiones exactas para paquetes core del curso (sin `^` en el `pubspec.yaml` de referencia del instructor)
+   - ✅ Versiones exactas de `docs/stack-versions.md` en todos los paquetes (sin `^`), con 7 días o más de publicadas
    - Comandos: `flutter pub add dio`, `flutter pub add -d mocktail`
 
 4. **Plataformas**

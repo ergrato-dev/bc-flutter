@@ -1,6 +1,6 @@
 # Semana 07 — Formularios y Validación
 
-> **Fase 2 — Estado y Datos** | Semana 7 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 7 de 21 | ⏱️ 16 horas
 
 Esta semana agrega formularios con validación al proyecto de semana 6 — un usuario podrá crear
 un nuevo elemento de tu dominio, validado en el cliente y enviado a la API vía Dio.

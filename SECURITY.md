@@ -63,13 +63,14 @@ await storage.write(key: 'access_token', value: token);
 // ❌ NUNCA guardar tokens/credenciales en SharedPreferences (texto plano)
 ```
 
-### Variables de Entorno
+### Secretos y configuración
 
 ```dart
-// ✅ Nunca hardcodear secretos — usar flutter_dotenv o --dart-define
-final apiKey = const String.fromEnvironment('API_KEY');
+// ✅ --dart-define sirve para configuración que cambia por entorno, no para secretos
+const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
-// ❌ NUNCA: final apiKey = "sk-live-abc123...";
+// ❌ NUNCA una clave secreta en la app: ni escrita en el código, ni por --dart-define, ni en un .env.
+// Todo eso queda dentro del APK/IPA y se puede extraer. Las claves secretas viven en un backend.
 ```
 
 ### Inyección SQL
@@ -85,7 +86,9 @@ final result = await db.query('users', where: 'email = ?', whereArgs: [email]);
 ### Comunicación con APIs
 
 ```dart
-// ✅ HTTPS siempre, certificate pinning en apps que manejan datos sensibles
+// ✅ HTTPS siempre
+// ✅ El token de sesión se envía solo al host que lo emitió, nunca a otra API
+// ✅ Certificate pinning en apps que manejan datos sensibles
 // ✅ Nunca loguear tokens, contraseñas ni datos personales (usar solo datos sintéticos en dev)
 ```
 
@@ -93,9 +96,10 @@ final result = await db.query('users', where: 'email = ?', whereArgs: [email]);
 
 Mantenemos las dependencias actualizadas para evitar vulnerabilidades conocidas. Usamos:
 
-- Versiones exactas (`pubspec.yaml` sin `^`/`>=` en dependencias críticas) para reproducibilidad
-- `flutter pub outdated` y Dependabot para alertas automáticas
-- Auditorías regulares de seguridad
+- Versiones exactas en `pubspec.yaml` y `pubspec.lock` versionado, según [docs/stack-versions.md](docs/stack-versions.md)
+- Ninguna versión publicada hace menos de 7 días
+- `scripts/revisar_dependencias.py`, que consulta los avisos de [OSV](https://osv.dev/) y la antigüedad de cada
+  paquete, también de los indirectos. El CI lo corre en las semanas ya migradas
 
 ---
 

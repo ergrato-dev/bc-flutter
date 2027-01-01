@@ -1,6 +1,6 @@
 # Semana 09 — Autenticación Completa
 
-> **Fase 2 — Estado y Datos** | Semana 9 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 9 de 21 | ⏱️ 16 horas
 
 Esta semana agrega autenticación al proyecto de semana 8 — el usuario inicia sesión con JWT
 contra una API real, el token se guarda cifrado con `flutter_secure_storage`, y toda la app

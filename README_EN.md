@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey.svg" alt="License CC BY-NC-SA 4.0"></a>
-  <a href="#"><img src="https://img.shields.io/badge/weeks-19-yellow.svg" alt="19 Weeks"></a>
-  <a href="#"><img src="https://img.shields.io/badge/hours-304-orange.svg" alt="304 Hours"></a>
+  <a href="#"><img src="https://img.shields.io/badge/weeks-21-yellow.svg" alt="21 Weeks"></a>
+  <a href="#"><img src="https://img.shields.io/badge/hours-336-orange.svg" alt="336 Hours"></a>
   <a href="#"><img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Flutter"></a>
   <a href="#"><img src="https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white" alt="Dart"></a>
 </p>
@@ -16,11 +16,11 @@
 
 ---
 
-> 🚧 **Under construction: 15 of 19 weeks published.** Weeks 01 to 15 are available today; the rest are pending and their syllabus may change.
+> 🚧 **Under construction: 15 of 21 weeks published.** Weeks 01 to 15 are available today; the rest are pending and their syllabus may change.
 
 ## 📋 Description
 
-Intensive **19-week (~4.75 months)** bootcamp focused on **Dart and Flutter** for building modern cross-platform mobile applications. Designed to take developers with **basic OOP programming knowledge** — no prior Dart experience required — to **Junior Flutter Developer**, with an emphasis on clean code, scalable architecture, and production-ready apps.
+Intensive **21-week (~5 months)** bootcamp focused on **Dart and Flutter** for building modern cross-platform mobile applications. Designed to take developers with **basic OOP programming knowledge** — no prior Dart experience required — to **Junior Flutter Developer**, with an emphasis on clean code, scalable architecture, and production-ready apps.
 
 ### 🎯 Objectives
 
@@ -73,10 +73,10 @@ This material was developed with the assistance of generative AI. The bootcamp a
 | **Language (Dart)**      |   1   |  16h  | Null safety, async/await, OOP, mixins, extension methods                     |
 | **Flutter Fundamentals** |  2-3  |  32h  | Widgets, layout, Material/Cupertino, navigation with go_router               |
 | **State & Data**         | 4-10  | 112h  | Provider, Riverpod, networking, forms, persistence, auth, Clean Architecture + Bloc |
-| **Advanced**             | 11-16 |  96h  | Animations, platform channels, push notifications, testing, performance      |
-| **Production**           | 17-19 |  48h  | Build/release, store publishing, CI/CD, final project                        |
+| **Advanced**             | 11-18 | 128h  | Animations, platform channels, push notifications, testing, adaptive and accessible UI, i18n, performance, mobile security |
+| **Production**           | 19-21 |  48h  | Build/release, store publishing, CI/CD, final project                        |
 
-**Total: 19 weeks** | **304 hours** of intensive training
+**Total: 21 weeks** | **336 hours** of intensive training
 
 ---
 
@@ -115,7 +115,7 @@ See the complete week-by-week syllabus in [docs/plan-estudios.md](docs/plan-estu
 | Technology              | Use                                              |
 | ------------------------ | ------------------------------------------------- |
 | Dart                      | Main language (null safety)                       |
-| Flutter (stable channel)  | Cross-platform UI framework                        |
+| Flutter 3.50.4            | Cross-platform UI framework                        |
 | go_router                 | Declarative navigation                              |
 | Provider                  | Local state management (week 4)                    |
 | Riverpod                  | Course-standard state management                    |
@@ -143,7 +143,7 @@ See the complete week-by-week syllabus in [docs/plan-estudios.md](docs/plan-estu
 ### Prerequisites
 
 - **Docker 27+** and **Docker Compose 2.31+** — official environment for analyze/test/build (`docker --version`, `docker compose version`)
-- **Flutter SDK** (stable channel) installed locally with a clean `flutter doctor` — required for `flutter run` on an emulator/simulator
+- **Flutter SDK 3.50.4** installed locally with a clean `flutter doctor` — required for `flutter run` on an emulator/simulator
 - **Git** for version control
 - **VS Code** (recommended) with the included extensions, or Android Studio
 - Android emulator (Android Studio) and/or iOS simulator (Xcode, macOS only)
