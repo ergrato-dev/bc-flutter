@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -32,8 +33,7 @@ abstract final class AppMotion {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — agrega la clase `AppMotion`
-antes de `MyApp`.
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`, justo antes de `MyApp`.
 
 ---
 
@@ -43,6 +43,7 @@ antes de `MyApp`.
 AnimatedContainer(
   duration: AppMotion.medium,
   curve: AppMotion.standard,
+  width: 220,
   height: _expanded ? 220 : 96,
   padding: EdgeInsets.all(_expanded ? 24 : 12),
   decoration: BoxDecoration(
@@ -56,8 +57,8 @@ AnimatedContainer(
 )
 ```
 
-**Descomenta la sección `PASO 2`** — reemplaza el `Container` estático dentro del
-`GestureDetector`.
+**Resuelve la sección `PASO 2`**: borra la línea marcada con `Quita esta línea` y descomenta las tres que la
+reemplazan. El resto de propiedades no cambia: `AnimatedContainer` recibe las mismas que `Container`.
 
 ✅ **Verifica**: al tocar la tarjeta, `height`, `color` y `padding` cambian **a la vez**, en la
 misma transición de 250ms — no necesitas tres animaciones separadas.
@@ -78,8 +79,8 @@ AnimatedDefaultTextStyle(
 )
 ```
 
-**Descomenta la sección `PASO 3`** — reemplaza el `Text` fijo dentro del `AnimatedContainer` por
-este `AnimatedDefaultTextStyle`.
+**Resuelve la sección `PASO 3`** igual: borra el `Text` marcado y descomenta el `AnimatedDefaultTextStyle`.
+El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: el texto crece y se pone en negrita junto con el resto de la tarjeta, sin un
 segundo `setState` ni una segunda animación manual — cada widget `Animated*` interpola su propia

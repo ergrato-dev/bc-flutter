@@ -5,7 +5,7 @@
 /// en el proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   debugPrint('--- Ejercicio 02: Hero Entre Pantallas ---');
@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -50,14 +50,13 @@ class HomeScreen extends StatelessWidget {
         children: [
           for (final color in colors)
             ListTile(
-              // TODO temporal: en el PASO 1, envuelve este Container en un
-              // Hero con tag 'color-square-${color.index}'.
-              leading: Container(
-                width: 56,
-                height: 56,
-                color: color.value,
-                margin: const EdgeInsets.all(12),
-              ),
+              // PASO 1: el cuadro de la lista, dentro de un Hero
+              leading: Container(width: 56, height: 56, color: color.value), // Quita esta línea en el PASO 1
+              // Descomenta las siguientes líneas:
+              // leading: Hero(
+              //   tag: 'color-square-${color.index}',
+              //   child: Container(width: 56, height: 56, color: color.value),
+              // ),
               title: Text(color.label),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => DetailScreen(color: color)),
@@ -79,42 +78,14 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(color.label)),
       body: Center(
-        // TODO temporal: en el PASO 2, envuelve este Container en un Hero
-        // con el MISMO tag que usaste en HomeScreen.
-        child: Container(width: 200, height: 200, color: color.value),
+        // PASO 2: el cuadro del detalle, en otro Hero con el mismo tag
+        child: Container(width: 200, height: 200, color: color.value), // Quita esta línea en el PASO 2
+        // Descomenta las siguientes líneas:
+        // child: Hero(
+        //   tag: 'color-square-${color.index}',
+        //   child: Container(width: 200, height: 200, color: color.value),
+        // ),
       ),
     );
   }
 }
-
-// ============================================
-// PASO 1: Hero en la tarjeta de la lista
-// ============================================
-// Reemplaza el `Container` dentro de `leading:` por:
-//
-// Hero(
-//   tag: 'color-square-${color.index}',
-//   child: Container(
-//     width: 56,
-//     height: 56,
-//     color: color.value,
-//     margin: const EdgeInsets.all(12),
-//   ),
-// )
-
-// ============================================
-// PASO 2: Hero (mismo tag) en el detalle
-// ============================================
-// Reemplaza el `Container` dentro del `Center` de DetailScreen por:
-//
-// Hero(
-//   tag: 'color-square-${color.index}',
-//   child: Container(width: 200, height: 200, color: color.value),
-// )
-
-// ============================================
-// PASO 3: tag único por instancia, no un string fijo
-// ============================================
-// Cambia temporalmente ambos tag a 'color-square' (sin ${color.index}),
-// corre la app, y luego revierte el cambio dejando ${color.index} en
-// ambos — ver instrucciones en el README para el porqué.

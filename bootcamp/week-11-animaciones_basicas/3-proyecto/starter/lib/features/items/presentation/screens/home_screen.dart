@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,8 +16,7 @@ import '../widgets/item_card.dart';
 // ============================================
 //
 // NOTA PARA EL APRENDIZ:
-// Tu trabajo esta semana es completar el TODO del body — envolver el
-// switch en un AnimatedSwitcher (ver PASO 1 al final del archivo).
+// Tu trabajo esta semana es completar el TODO del body.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -54,23 +53,19 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         Expanded(
-          // TODO temporal: en el PASO 1, envuelve el `switch` de abajo (el
-          // valor retornado por `builder`) en un AnimatedSwitcher — ver
-          // instrucciones al final del archivo.
           child: BlocBuilder<ItemsCubit, ItemsState>(
             builder: (context, state) {
+              // TODO: devuelve este switch dentro de un AnimatedSwitcher y dale a
+              // cada rama una ValueKey distinta (teoría 05). Usa AppMotion para la
+              // duración. Al escribir en el buscador la lista no debe volver a animarse.
               return switch (state) {
-                ItemsInitial() || ItemsLoading() => const Center(
-                    key: ValueKey('loading'),
-                    child: CircularProgressIndicator(),
-                  ),
+                ItemsInitial() || ItemsLoading() =>
+                  const Center(child: CircularProgressIndicator()),
                 ItemsError(:final message) => ErrorRetryView(
-                    key: const ValueKey('error'),
                     message: message,
                     onRetry: () => context.read<ItemsCubit>().fetchItems(),
                   ),
-                ItemsLoaded(:final items) =>
-                  _ItemsList(key: const ValueKey('loaded'), items: items, query: _query),
+                ItemsLoaded(:final items) => _ItemsList(items: items, query: _query),
               };
             },
           ),
@@ -80,39 +75,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// ============================================
-// PASO 1: AnimatedSwitcher envolviendo el switch de estados
-// ============================================
-// Reemplaza `builder: (context, state) { return switch (state) { ... }; }`
-// por:
-//
-// builder: (context, state) {
-//   return AnimatedSwitcher(
-//     duration: const Duration(milliseconds: 300),
-//     child: switch (state) {
-//       ItemsInitial() || ItemsLoading() => const Center(
-//           key: ValueKey('loading'),
-//           child: CircularProgressIndicator(),
-//         ),
-//       ItemsError(:final message) => ErrorRetryView(
-//           key: const ValueKey('error'),
-//           message: message,
-//           onRetry: () => context.read<ItemsCubit>().fetchItems(),
-//         ),
-//       ItemsLoaded(:final items) =>
-//         _ItemsList(key: const ValueKey('loaded'), items: items, query: _query),
-//     },
-//   );
-// },
-//
-// Cada rama ya tiene su `ValueKey` única (`'loading'`, `'error'`, `'loaded'`)
-// — sin ellas, `AnimatedSwitcher` no detectaría el cambio de widget (ver
-// teoría 05). `_ItemsList` sigue reconstruyéndose en cada tecleo de
-// búsqueda con la MISMA key `'loaded'`, así que no vuelve a animar el fundido
-// en cada letra — solo cuando cambia de rama (loading/error/loaded).
-
 class _ItemsList extends StatelessWidget {
-  const _ItemsList({super.key, required this.items, required this.query});
+  const _ItemsList({required this.items, required this.query});
 
   final List<Item> items;
   final String query;

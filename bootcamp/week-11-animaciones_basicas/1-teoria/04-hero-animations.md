@@ -42,8 +42,9 @@ Hero(
 ```
 
 El `tag` debe ser **único por instancia** (por eso incluye `item.id`, no un string fijo) — si dos
-`Hero` visibles en la misma pantalla comparten `tag`, Flutter lanza un error en tiempo de
-desarrollo (`There are multiple heroes that share the same tag`).
+`Hero` de la misma pantalla comparten `tag`, Flutter lanza un error en tiempo de desarrollo
+(`There are multiple heroes that share the same tag within a subtree`). El error no sale al pintar la pantalla, sino al
+navegar, que es cuando Flutter busca las parejas.
 
 ### 3. Errores comunes que rompen el vuelo
 

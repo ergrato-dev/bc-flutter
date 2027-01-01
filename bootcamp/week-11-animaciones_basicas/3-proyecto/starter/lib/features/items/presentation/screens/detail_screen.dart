@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/item.dart';
@@ -14,7 +14,7 @@ import '../cubit/items_state.dart';
 //
 // NOTA PARA EL APRENDIZ:
 // Tu trabajo esta semana es completar el TODO de _DetailContent — un Hero
-// que empareje con el de ItemCard (ver PASO 1 al final del archivo).
+// que empareje con el de ItemCard.
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.itemId, this.preloadedItem});
 
@@ -80,9 +80,8 @@ class _DetailContent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // TODO temporal: en el PASO 1, envuelve este CircleAvatar en un
-            // Hero con el MISMO tag que usaste en ItemCard — ver
-            // instrucciones abajo.
+            // TODO: envuelve este CircleAvatar en un Hero con el MISMO tag que
+            // usaste en ItemCard (teoría 04).
             const CircleAvatar(radius: 32, child: Icon(Icons.inventory_2, size: 32)),
             const SizedBox(height: 16),
             Text(item.description),
@@ -93,15 +92,3 @@ class _DetailContent extends StatelessWidget {
   }
 }
 
-// ============================================
-// PASO 1: Hero (mismo tag) en el detalle
-// ============================================
-// Reemplaza el `CircleAvatar` de arriba por:
-//
-// Hero(
-//   tag: 'item-icon-${item.id}',
-//   child: const CircleAvatar(radius: 32, child: Icon(Icons.inventory_2, size: 32)),
-// ),
-//
-// El tag debe coincidir EXACTAMENTE con el de ItemCard (PASO 1 de
-// item_card.dart) — mismo id, mismo prefijo `'item-icon-'`.

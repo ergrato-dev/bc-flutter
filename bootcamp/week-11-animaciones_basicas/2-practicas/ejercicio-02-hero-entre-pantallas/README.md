@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -29,17 +30,12 @@ flutter run
 ```dart
 Hero(
   tag: 'color-square-${color.index}',
-  child: Container(
-    width: 56,
-    height: 56,
-    color: color.value,
-    margin: const EdgeInsets.all(12),
-  ),
+  child: Container(width: 56, height: 56, color: color.value),
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — envuelve el cuadro de color
-dentro de cada `ListTile.leading`.
+**Abre `starter/lib/main.dart`** y resuelve la sección `PASO 1`: borra la línea marcada con `Quita esta línea` y
+descomenta el `Hero` dentro de `ListTile.leading`.
 
 ---
 
@@ -52,12 +48,12 @@ Hero(
 )
 ```
 
-**Descomenta la sección `PASO 2`** en `DetailScreen` — el `tag` debe coincidir **exactamente**
+**Resuelve la sección `PASO 2`** en `DetailScreen` — el `tag` debe coincidir **exactamente**
 con el de la lista (mismo `color.index`).
 
 ✅ **Verifica**: al tocar una tarjeta, el cuadro de color viaja desde su posición en la lista
-hasta el centro de la pantalla de detalle, cambiando de tamaño en el camino. Si ves un fundido sin
-movimiento, revisa que ambos `tag` sean idénticos.
+hasta el centro de la pantalla de detalle, cambiando de tamaño en el camino. Si no vuela, revisa que ambos
+`tag` sean idénticos. El ejercicio trae un test: córrelo con `flutter test`.
 
 ---
 
@@ -66,15 +62,14 @@ movimiento, revisa que ambos `tag` sean idénticos.
 Cambia temporalmente ambos `tag` a un string fijo (`'color-square'`, sin `${color.index}`) y
 vuelve a correr la app.
 
-✅ **Verifica**: al abrir cualquier tarjeta, la app funciona igual porque solo hay un `Hero`
-visible por pantalla a la vez — pero si esta lista tuviera más de una tarjeta visible con el mismo
-`tag` en la **misma** pantalla, Flutter lanzaría `There are multiple heroes that share the same
-tag`. **Revierte el cambio** dejando `${color.index}` en ambos — es lo que garantiza que cada
-instancia tenga un identificador único, igual que harás con `item.id` en el proyecto.
+✅ **Verifica**: la lista se ve igual, pero al tocar una tarjeta la consola muestra
+`There are multiple heroes that share the same tag within a subtree`. Flutter busca las parejas cuando empieza la
+navegación, y en la lista hay tres `Hero` con el mismo `tag`: no puede saber cuál vuela. **Revierte el cambio** y
+deja `${color.index}` en ambos; en el proyecto harás lo mismo con `item.id`.
 
 ---
 
 ## ✅ Resultado final
 
-Una transición `Hero` funcional entre lista y detalle, con la razón concreta (más de una
-instancia por pantalla) de por qué el `tag` siempre debe incluir un identificador único.
+Una transición `Hero` funcional entre lista y detalle, con la razón concreta (varias
+instancias en la misma pantalla) de por qué el `tag` siempre debe incluir un identificador único.

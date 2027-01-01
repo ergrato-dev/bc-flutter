@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/di/injection_container.dart';
 import '../features/auth/presentation/cubit/auth_cubit.dart';
 import '../features/auth/presentation/cubit/auth_state.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
@@ -33,8 +32,7 @@ import 'about_screen.dart';
 // Este archivo ya está completo — no necesitas modificarlo.
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {
-    notifyListeners();
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
+    _subscription = stream.listen((_) => notifyListeners());
   }
 
   late final StreamSubscription<dynamic> _subscription;
@@ -100,7 +98,7 @@ GoRouter buildAppRouter(AuthCubit authCubit) {
                   ),
                   IconButton(
                     icon: const Icon(Icons.logout),
-                    onPressed: () => getIt<AuthCubit>().logout(),
+                    onPressed: () => context.read<AuthCubit>().logout(),
                   ),
                 ],
               ),

@@ -32,10 +32,10 @@ AnimatedSwitcher(
 ### 2. Por qué el `key` es obligatorio aquí
 
 `AnimatedSwitcher` decide "esto es un widget nuevo, hay que animar la transición" comparando el
-`key` (y el tipo) del child entre un `build()` y el siguiente. Sin una `key` distinta por estado,
-dos `CircularProgressIndicator()` seguidos parecen "el mismo widget" para Flutter y no dispara
-ninguna transición — igual, si vuelves de `ItemsError` a `ItemsLoading` sin keys distintas,
-Flutter puede confundir ambos widgets si comparten tipo. La regla práctica: **cada rama del
+`key` y el tipo del child entre un `build()` y el siguiente. Si dos estados usan el mismo tipo de widget (por
+ejemplo, un `Center` para la carga y otro `Center` para el error) y no tienen `key` distinta, para Flutter son el
+mismo widget y no hay transición: el contenido cambia de golpe. Al revés también sirve: mientras la `key` no cambie,
+actualizar los datos de la lista no repite el fundido. La regla práctica: **cada rama del
 `switch`/`if` necesita su propia `ValueKey` única**.
 
 ### 3. AnimatedList — animar altas y bajas en una lista

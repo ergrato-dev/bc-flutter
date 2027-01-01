@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -47,7 +47,7 @@ class _CreateItemScreenState extends State<CreateItemScreen> {
         builder: (context, state) {
           final isLoading = state is CreateItemSubmitting;
 
-          return Padding(
+          return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: FormBuilder(
               key: _formKey,

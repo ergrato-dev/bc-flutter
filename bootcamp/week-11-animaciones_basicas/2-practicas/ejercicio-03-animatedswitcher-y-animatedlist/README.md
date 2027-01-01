@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -37,8 +38,8 @@ AnimatedSwitcher(
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — reemplaza el `switch` plano
-por este `AnimatedSwitcher`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: la apertura y el cierre del
+`AnimatedSwitcher` que envuelve el `switch`. Las ramas ya traen su `ValueKey`.
 
 ✅ **Verifica**: al presionar los botones "Cargando"/"Error"/"Listo", el widget anterior se
 desvanece y el nuevo aparece con un fundido — no hay salto instantáneo.
@@ -54,17 +55,19 @@ final _listKey = GlobalKey<AnimatedListState>();
 
 AnimatedList(
   key: _listKey,
-  shrinkWrap: true,
   initialItemCount: _favorites.length,
   itemBuilder: (context, index, animation) => SizeTransition(
     sizeFactor: animation,
-    child: ListTile(title: Text(_favorites[index])),
+    child: ListTile(title: Text(_favorites[index]), /* botón de quitar */),
   ),
 )
 ```
 
-**Descomenta la sección `PASO 2`** — reemplaza el `ListView` estático de favoritos por este
-`AnimatedList`, y agrega el `GlobalKey<AnimatedListState> _listKey` como campo del `State`.
+**Resuelve los dos bloques `PASO 2`**: descomenta el campo `_listKey` y, en la lista, borra las tres líneas marcadas
+con `Quita esta línea` y descomenta el `AnimatedList` (apertura y cierre).
+
+> ⚠️ Haz el paso 3 antes de probar los botones: con `AnimatedList`, cambiar `_favorites` sin avisar a la lista la
+> desincroniza.
 
 ---
 
@@ -88,8 +91,8 @@ void _removeFavorite(int index) {
 }
 ```
 
-**Descomenta la sección `PASO 3`** y conecta `_addFavorite`/`_removeFavorite` a los botones de
-agregar/quitar de cada `ListTile`.
+**Resuelve los tres bloques `PASO 3`**: descomenta los dos métodos y cambia el `onPressed` de cada botón por el que
+los llama. El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: agregar un favorito lo desliza hacia adentro creciendo desde altura cero;
 quitarlo lo colapsa antes de desaparecer. Si modificaras `_favorites` directamente con

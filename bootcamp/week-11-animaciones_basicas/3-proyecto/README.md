@@ -29,12 +29,13 @@ Igual que semanas 6-10: `jsonplaceholder.typicode.com` para tus datos de dominio
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
 
 > ⚠️ El starter parte de la migración de semana 10 ya terminada (`ItemsCubit`, `CreateItemCubit`
-> y `AuthCubit` completos) — esta semana **no** toca `domain/` ni `data/`, solo
+> y `AuthCubit` completos) — las animaciones **no** tocan `domain/` ni `data/`, solo
 > `presentation/`.
 
 ## 🐳 Validar con Docker
@@ -46,22 +47,26 @@ docker compose run --rm flutter flutter test
 
 ## 🛠️ Qué debes completar
 
-1. `lib/features/items/presentation/widgets/item_card.dart` — Hero en el `leading` (PASO 1) y
-   `AnimatedContainer` en el fondo del botón de favorito (PASO 2).
+1. `lib/features/items/presentation/widgets/item_card.dart` — `Hero` en el `leading` (TODO 1) y
+   `AnimatedContainer` en el fondo del botón de favorito (TODO 2).
 2. `lib/features/items/presentation/screens/detail_screen.dart` — Hero con el mismo `tag` que
-   `item_card.dart` (PASO 1).
+   `item_card.dart`.
 3. `lib/features/items/presentation/screens/home_screen.dart` — `AnimatedSwitcher` envolviendo
-   el `switch` de loading/error/loaded (PASO 1).
+   el `switch` de loading/error/loaded, con una `ValueKey` por rama.
 
-Los tres siguen el patrón de las teorías 02, 04 y 05: mismo `tag` en ambos `Hero`, `ValueKey`
-única por rama del `AnimatedSwitcher`, `duration`/`curve` consistentes en el `AnimatedContainer`.
+Las duraciones y curvas salen de `lib/core/theme/app_motion.dart`, que ya está completo (teoría 03).
+
+> ⚠️ Igual que en semana 10, adapta a tu dominio `Item`, `ItemModel`, `CreateItemScreen` y `AboutScreen`: puedes
+> traer los tuyos.
 
 ## 🛠️ Entregables
 
 1. App funcional en emulador/simulador iOS y/o Android
 2. `Hero` funcional entre la lista y el detalle, sin romper la navegación de `go_router`
-3. README actualizado con descripción de tu implementación
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

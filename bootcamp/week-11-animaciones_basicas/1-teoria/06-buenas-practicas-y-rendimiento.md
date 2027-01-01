@@ -13,23 +13,22 @@ Al finalizar este archivo, comprenderás:
 ### 1. El costo real de una animación
 
 Cada widget `Animated*` reconstruye su `build()` en **cada frame** mientras dura la transición —
-a 60fps, una animación de 300ms ejecuta ~18 rebuilds. Si ese `build()` reconstruye un subárbol
-grande (una pantalla completa en vez de solo la tarjeta que cambia), el costo se multiplica por
-18 innecesariamente. Esto es una extensión directa de lo que ya conoces de Riverpod/`setState`
+a 60fps, una animación de 300ms ejecuta ~18 rebuilds. El `child` que le pasaste no se reconstruye en esos frames:
+Flutter reutiliza la misma instancia. Lo que sí se repite es el layout y el pintado de lo que cambia: si animas el
+tamaño de un subárbol grande (una pantalla completa en vez de solo la tarjeta), lo pagas 18 veces. Esto es una extensión directa de lo que ya conoces de Riverpod/`setState`
 desde semana 4-5: minimizar qué se reconstruye, solo que aquí el rebuild ocurre automáticamente
 en cada frame de la animación, no una sola vez por evento de usuario.
 
 ### 2. const en el subárbol que no cambia
 
-El `child` de un `AnimatedContainer` que no depende de la propiedad animada debe ser `const` — así
-Flutter no lo reconstruye en cada frame, solo reposiciona/redimensiona el `RenderObject` ya
-existente.
+El `setState` que dispara la animación sí reconstruye el widget que la contiene, con todos sus hijos. Lo que no
+depende del valor animado debe ser `const`: Flutter ve la misma instancia y se lo salta.
 
 ```dart
 AnimatedContainer(
   duration: AppMotion.medium,
   height: _expanded ? 220 : 96,
-  // ✅ child const: no se reconstruye en cada uno de los ~18 frames de la transición
+  // ✅ child const: el setState que cambia _expanded no lo reconstruye
   child: const Padding(
     padding: EdgeInsets.all(16),
     child: Text('Contenido estático'),
@@ -76,7 +75,7 @@ necesidad — la mayoría de animaciones de producto no la requieren.
 
 ## ✅ Checklist de Verificación
 
-- [ ] Sé por qué un `Animated*` ejecuta rebuilds en cada frame y qué implica en costo
+- [ ] Sé qué se repite en cada frame de un `Animated*` y qué no (el `child`)
 - [ ] Sé marcar `const` el subárbol que no depende del valor animado
 - [ ] Sé cuándo un `RepaintBoundary` tiene sentido y por qué no se usa "por si acaso" en todo
 - [ ] Sé identificar al menos dos síntomas que indican que hace falta `AnimationController`

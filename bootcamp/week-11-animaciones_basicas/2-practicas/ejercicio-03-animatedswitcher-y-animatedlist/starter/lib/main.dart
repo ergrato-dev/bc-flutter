@@ -5,7 +5,7 @@
 /// lista de favoritos del proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: AnimatedSwitcher y AnimatedList ---');
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -36,7 +36,30 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   ViewState _state = ViewState.loading;
-  final List<String> _favorites = ['Elemento A', 'Elemento B'];
+  final List<String> _favorites = ['Elemento 1', 'Elemento 2'];
+  int _created = 2;
+
+  // PASO 2: la llave que da acceso al estado de la lista
+  // Descomenta la siguiente línea:
+  // final _listKey = GlobalKey<AnimatedListState>();
+
+  // PASO 3: insertar y eliminar con animación
+  // Descomenta las siguientes líneas:
+  // void _addFavorite(String name) {
+  //   _favorites.add(name);
+  //   _listKey.currentState?.insertItem(_favorites.length - 1);
+  // }
+  //
+  // void _removeFavorite(int index) {
+  //   final removed = _favorites.removeAt(index);
+  //   _listKey.currentState?.removeItem(
+  //     index,
+  //     (context, animation) => SizeTransition(
+  //       sizeFactor: animation,
+  //       child: ListTile(title: Text(removed)),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -66,40 +89,54 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SizedBox(
             height: 64,
-            // TODO temporal: en el PASO 1, reemplaza este switch plano por
-            // el AnimatedSwitcher de las instrucciones.
             child: Center(
-              child: switch (_state) {
-                ViewState.loading => const CircularProgressIndicator(),
-                ViewState.error => const Text('Error al cargar'),
-                ViewState.loaded => const Icon(Icons.check_circle, size: 48),
-              },
+              // PASO 1: el mismo switch, dentro de un AnimatedSwitcher
+              // Descomenta las siguientes líneas:
+              // child: AnimatedSwitcher(
+              //   duration: const Duration(milliseconds: 300),
+                child: switch (_state) {
+                  ViewState.loading => const CircularProgressIndicator(key: ValueKey('loading')),
+                  ViewState.error => const Text('Error al cargar', key: ValueKey('error')),
+                  ViewState.loaded => const Icon(Icons.check_circle, size: 48, key: ValueKey('loaded')),
+                },
+              // Descomenta la siguiente línea:
+              // ),
             ),
           ),
           const Divider(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ElevatedButton(
-              onPressed: () =>
-                  setState(() => _favorites.add('Elemento ${_favorites.length + 1}')),
+              // PASO 3: agrega a través de la lista animada
+              onPressed: () => setState(() => _favorites.add('Elemento ${++_created}')), // Quita esta línea en el PASO 3
+              // Descomenta la siguiente línea:
+              // onPressed: () => _addFavorite('Elemento ${++_created}'),
               child: const Text('Agregar favorito'),
             ),
           ),
           Expanded(
-            // TODO temporal: en el PASO 2, reemplaza este ListView estático
-            // por el AnimatedList de las instrucciones (agrega también el
-            // GlobalKey<AnimatedListState> _listKey como campo del State).
-            child: ListView.builder(
-              itemCount: _favorites.length,
-              itemBuilder: (context, index) => ListTile(
+            // PASO 2: cada fila entra y sale con una animación
+            child: ListView.builder( // Quita esta línea en el PASO 2
+              itemCount: _favorites.length, // Quita esta línea en el PASO 2
+              itemBuilder: (context, index) => ListTile( // Quita esta línea en el PASO 2
+            // Descomenta las siguientes líneas:
+            // child: AnimatedList(
+            //   key: _listKey,
+            //   initialItemCount: _favorites.length,
+            //   itemBuilder: (context, index, animation) => SizeTransition(
+            //     sizeFactor: animation,
+            //     child: ListTile(
                 title: Text(_favorites[index]),
                 trailing: IconButton(
                   icon: const Icon(Icons.remove_circle_outline),
-                  // TODO temporal: en el PASO 3, reemplaza este setState por
-                  // una llamada a `_removeFavorite(index)`.
-                  onPressed: () => setState(() => _favorites.removeAt(index)),
+                  // PASO 3: quita a través de la lista animada
+                  onPressed: () => setState(() => _favorites.removeAt(index)), // Quita esta línea en el PASO 3
+                  // Descomenta la siguiente línea:
+                  // onPressed: () => _removeFavorite(index),
                 ),
               ),
+            // Descomenta la siguiente línea:
+            // ),
             ),
           ),
         ],
@@ -107,65 +144,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: AnimatedSwitcher con key por estado
-// ============================================
-// Reemplaza el `switch` dentro del `Center` (dentro del SizedBox de
-// height: 64) por:
-//
-// AnimatedSwitcher(
-//   duration: const Duration(milliseconds: 300),
-//   child: switch (_state) {
-//     ViewState.loading => const CircularProgressIndicator(key: ValueKey('loading')),
-//     ViewState.error => const Text('Error al cargar', key: ValueKey('error')),
-//     ViewState.loaded => const Icon(Icons.check_circle, size: 48, key: ValueKey('loaded')),
-//   },
-// )
-
-// ============================================
-// PASO 2: lista de favoritos con AnimatedList
-// ============================================
-// Agrega este campo a _HomeScreenState:
-//
-// final _listKey = GlobalKey<AnimatedListState>();
-//
-// Reemplaza el `ListView.builder` de favoritos por:
-//
-// AnimatedList(
-//   key: _listKey,
-//   initialItemCount: _favorites.length,
-//   itemBuilder: (context, index, animation) => SizeTransition(
-//     sizeFactor: animation,
-//     child: ListTile(
-//       title: Text(_favorites[index]),
-//       trailing: IconButton(
-//         icon: const Icon(Icons.remove_circle_outline),
-//         onPressed: () => _removeFavorite(index),
-//       ),
-//     ),
-//   ),
-// )
-
-// ============================================
-// PASO 3: insertar y eliminar con animación
-// ============================================
-// Agrega estos métodos a _HomeScreenState, y usa `_addFavorite` en el botón
-// "Agregar favorito" en vez del `setState` directo:
-//
-// void _addFavorite(String name) {
-//   setState(() => _favorites.add(name));
-//   _listKey.currentState?.insertItem(_favorites.length - 1);
-// }
-//
-// void _removeFavorite(int index) {
-//   final removed = _favorites[index];
-//   setState(() => _favorites.removeAt(index));
-//   _listKey.currentState?.removeItem(
-//     index,
-//     (context, animation) => SizeTransition(
-//       sizeFactor: animation,
-//       child: ListTile(title: Text(removed)),
-//     ),
-//   );
-// }

@@ -43,7 +43,7 @@ Proyecto **Animaciones Básicas**, adaptado al dominio asignado:
 | Criterio | Puntos |
 |---|---|
 | `Hero` funcional entre `ItemCard` (lista) y `DetailScreen`, con `tag` único por ítem | 25 |
-| `AnimatedContainer` en la tarjeta o el detalle con curva/duración de `AppMotion` | 20 |
+| `AnimatedContainer` en el fondo del botón de favorito con curva/duración de `AppMotion` | 20 |
 | `AnimatedSwitcher` reemplazando el `switch` plano de loading/error/loaded en la pantalla de items | 20 |
 | Arquitectura Clean Architecture del proyecto sin romper (animaciones solo tocan `presentation/`) | 20 |
 | `flutter analyze` sin errores y `flutter test` pasando | 15 |
