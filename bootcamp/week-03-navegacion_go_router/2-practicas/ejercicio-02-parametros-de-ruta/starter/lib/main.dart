@@ -5,7 +5,7 @@
 /// detalle del resto del bootcamp.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class SampleItem {
@@ -71,9 +71,10 @@ class HomeScreen extends StatelessWidget {
           final item = _items[index];
           return ListTile(
             title: Text(item.name),
-            // TODO temporal: en el PASO 2 reemplaza `() {}` por
-            // `() => context.push('/items/${item.id}', extra: item)`
-            onTap: () {},
+            // PASO 2: navega con el id y el objeto completo
+            onTap: null, // Quita esta línea en el PASO 2
+            // Descomenta la siguiente línea:
+            // onTap: () => context.push('/items/${item.id}', extra: item),
           );
         },
       ),
@@ -89,10 +90,10 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // PASO 3: descomenta la línea de abajo y borra la línea siguiente
-    // (la que dice "TODO temporal, ver PASO 3")
+    // PASO 3: si no llegó el objeto, búscalo por id
+    final resolvedItem = preloadedItem; // Quita esta línea en el PASO 3
+    // Descomenta la siguiente línea:
     // final resolvedItem = preloadedItem ?? findById(itemId);
-    final SampleItem? resolvedItem = preloadedItem; // TODO temporal, ver PASO 3
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detalle')),

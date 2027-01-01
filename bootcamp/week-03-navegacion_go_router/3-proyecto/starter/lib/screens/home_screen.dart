@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../data/sample_items.dart';
-import '../widgets/item_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================
 // SCREEN: HomeScreen (tab "Lista")
@@ -21,7 +17,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _searchController = TextEditingController();
-  String _query = '';
+  // TODO: declara aquí `String _query = '';`, el texto que escribe el usuario.
 
   @override
   void dispose() {
@@ -31,6 +27,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // TODO: importa 'package:go_router/go_router.dart', '../data/sample_items.dart' y
+    // '../widgets/item_card.dart'.
     // TODO: filtra `sampleItems` según `_query` (case-insensitive, por
     // `item.name`), igual que en semana 2. Guarda el resultado en
     // `filteredItems`.
@@ -42,7 +40,8 @@ class _HomeScreenState extends State<HomeScreen> {
           child: TextField(
             controller: _searchController,
             decoration: const InputDecoration(labelText: 'Buscar', prefixIcon: Icon(Icons.search)),
-            onChanged: (value) => setState(() => _query = value),
+            // TODO: guarda `value` en `_query` con setState.
+            onChanged: (value) {},
           ),
         ),
         // TODO: reemplaza este Expanded por un ListView.builder sobre

@@ -4,7 +4,7 @@
 /// proyecto de esta semana y en el resto del bootcamp.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -17,13 +17,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO temporal: en el PASO 1 reemplaza este `return` completo por
-    // `return MaterialApp.router(routerConfig: _router);`
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: Text('Completa el PASO 1 para activar go_router')),
-      ),
-    );
+    // PASO 1: activa go_router (descomenta antes la primera ruta, al final del archivo)
+    return const MaterialApp(home: Scaffold(body: Text('Completa el PASO 1'))); // Quita esta línea en el PASO 1
+    // Descomenta la siguiente línea:
+    // return MaterialApp.router(routerConfig: router);
   }
 }
 
@@ -36,9 +33,10 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Inicio')),
       body: Center(
         child: ElevatedButton(
-          // TODO temporal: en el PASO 2 reemplaza `() {}` por
-          // `() => context.push('/detail')`
-          onPressed: () {},
+          // PASO 2: navega al detalle
+          onPressed: null, // Quita esta línea en el PASO 2
+          // Descomenta la siguiente línea:
+          // onPressed: () => context.push('/detail'),
           child: const Text('Ir al detalle'),
         ),
       ),
@@ -71,18 +69,18 @@ class DetailScreen extends StatelessWidget {
   }
 }
 
-// ============================================
-// PASO 1: GoRouter con una sola ruta
-// ============================================
-// Descomenta las siguientes líneas:
-// final _router = GoRouter(
-//   routes: [
-//     GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-//   ],
-// );
+final router = GoRouter(
+  routes: [
+    // ============================================
+    // PASO 1: la primera ruta
+    // ============================================
+    // Descomenta la siguiente línea:
+    // GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
 
-// ============================================
-// PASO 2: Segunda ruta — agrégala a `routes:` del _router de arriba
-// ============================================
-// Descomenta y agrega esta línea dentro de `routes: [ ... ]` del PASO 1:
-// GoRoute(path: '/detail', builder: (context, state) => const DetailScreen()),
+    // ============================================
+    // PASO 2: la segunda ruta
+    // ============================================
+    // Descomenta la siguiente línea:
+    // GoRoute(path: '/detail', builder: (context, state) => const DetailScreen()),
+  ],
+);

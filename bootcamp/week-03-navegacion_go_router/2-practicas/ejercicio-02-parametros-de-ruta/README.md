@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -47,7 +48,8 @@ GoRoute(
 context.push('/items/${item.id}', extra: item);
 ```
 
-**Descomenta la sección `PASO 2`** (el `onTap` de cada elemento de la lista).
+**Descomenta la sección `PASO 2`** (el `onTap` de cada elemento de la lista) y borra la
+línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: al tocar un elemento, `DetailScreen` debe mostrar su nombre correctamente.
 
@@ -59,8 +61,8 @@ context.push('/items/${item.id}', extra: item);
 final resolvedItem = preloadedItem ?? findById(itemId);
 ```
 
-**Descomenta la sección `PASO 3`** dentro de `DetailScreen` (y borra la línea temporal que
-queda justo debajo, marcada con `// TODO temporal, ver PASO 3`). `findById` ya está
+**Descomenta la sección `PASO 3`** dentro de `DetailScreen` y borra la línea marcada con
+`Quita esta línea`. `findById` ya está
 implementado arriba del archivo — el mismo patrón que reutilizarás en el proyecto de esta
 semana.
 

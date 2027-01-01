@@ -1,6 +1,6 @@
 # Semana 03 — Navegación con go_router
 
-> **Fase 1 — Fundamentos Flutter** | Semana 3 de 19 | ⏱️ 16 horas
+> **Fase 1 — Fundamentos Flutter** | Semana 3 de 21 | ⏱️ 16 horas
 
 Cierra la fase de fundamentos: le das navegación real a la app de semana 2, con tabs
 persistentes y una pantalla de detalle alcanzable por id.

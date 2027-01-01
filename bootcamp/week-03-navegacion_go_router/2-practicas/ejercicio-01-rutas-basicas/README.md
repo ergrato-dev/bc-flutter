@@ -16,6 +16,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -25,15 +26,15 @@ flutter run
 ## Paso 1: GoRouter con una sola ruta
 
 ```dart
-final _router = GoRouter(
+final router = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
   ],
 );
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye cambiar
-`MaterialApp` por `MaterialApp.router` y usar `_router`).
+**Abre `starter/lib/main.dart`** y resuelve las dos partes del `PASO 1`: la ruta `/`, al
+final del archivo, y el `MaterialApp.router` de `MyApp`. Borra la línea que dice `Quita esta línea`.
 
 ✅ **Verifica**: la app debe mostrar `HomeScreen` con un botón "Ir al detalle".
 
@@ -45,8 +46,8 @@ final _router = GoRouter(
 GoRoute(path: '/detail', builder: (context, state) => const DetailScreen()),
 ```
 
-**Descomenta la sección `PASO 2`** (la ruta nueva + el `onPressed` del botón en `HomeScreen`
-que llama `context.push('/detail')`).
+**Resuelve las dos partes del `PASO 2`**: la ruta nueva y el `onPressed` del botón en `HomeScreen`.
+Hasta ahora el botón estaba deshabilitado porque su `onPressed` era `null`.
 
 ✅ **Verifica**: al tocar el botón, debe navegar a `DetailScreen`.
 

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../data/sample_items.dart';
 import '../models/item.dart';
 
 // ============================================
@@ -20,8 +19,9 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: resuelve `resolvedItem` con `preloadedItem ?? findItemById(itemId)`.
-    final Item? resolvedItem = null; // TODO: reemplaza esta línea
+    // TODO: importa '../data/sample_items.dart' y, si `preloadedItem` es null, busca el elemento
+    // con `findItemById(itemId)`. Así la pantalla también funciona al llegar por un deep link.
+    final resolvedItem = preloadedItem;
 
     if (resolvedItem == null) {
       return Scaffold(

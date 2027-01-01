@@ -101,7 +101,7 @@ reaparecerá en semana 6 al cargar datos reales desde una API por id.
 
 ## 📚 Recursos Adicionales
 
-- [go_router — Parameters](https://pub.dev/documentation/go_router/latest/topics/Parameters-topic.html)
+- [go_router — Parameters](https://pub.dev/documentation/go_router/latest/topics/Configuration-topic.html)
 
 ## ✅ Checklist de Verificación
 

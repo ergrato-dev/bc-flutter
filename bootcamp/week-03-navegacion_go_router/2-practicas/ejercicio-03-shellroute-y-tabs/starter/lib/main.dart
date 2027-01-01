@@ -4,7 +4,7 @@
 /// para separar "Lista" de "Acerca de" sin reconstruir la barra inferior.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -21,17 +21,31 @@ class MyApp extends StatelessWidget {
   }
 }
 
-int _indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
+/// Qué pestaña corresponde a la ruta actual. La usarás en el PASO 1.
+int indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
+
+final tabRoutes = [
+  GoRoute(path: '/', builder: (context, state) => const HomeTab()),
+  // ============================================
+  // PASO 2: la segunda pestaña
+  // ============================================
+  // Descomenta la siguiente línea:
+  // GoRoute(path: '/about', builder: (context, state) => const AboutTab()),
+];
 
 final _router = GoRouter(
   routes: [
-    // PASO 1: descomenta el ShellRoute completo (reemplaza este comentario)
+    // ============================================
+    // PASO 1: ShellRoute con la barra inferior compartida
+    // ============================================
+    ...tabRoutes, // Quita esta línea en el PASO 1
+    // Descomenta las siguientes líneas:
     // ShellRoute(
     //   builder: (context, state, child) {
     //     return Scaffold(
     //       body: child,
     //       bottomNavigationBar: NavigationBar(
-    //         selectedIndex: _indexForLocation(state.uri.toString()),
+    //         selectedIndex: indexForLocation(state.uri.path),
     //         onDestinationSelected: (index) => context.go(index == 0 ? '/' : '/about'),
     //         destinations: const [
     //           NavigationDestination(icon: Icon(Icons.list), label: 'Inicio'),
@@ -40,11 +54,7 @@ final _router = GoRouter(
     //       ),
     //     );
     //   },
-    //   routes: [
-    //     // PASO 2: descomenta estas dos rutas hijas
-    //     // GoRoute(path: '/', builder: (context, state) => const HomeTab()),
-    //     // GoRoute(path: '/about', builder: (context, state) => const AboutTab()),
-    //   ],
+    //   routes: tabRoutes,
     // ),
   ],
 );

@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -31,7 +32,7 @@ ShellRoute(
     return Scaffold(
       body: child,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _indexForLocation(state.uri.toString()),
+        selectedIndex: indexForLocation(state.uri.path),
         onDestinationSelected: (index) => context.go(index == 0 ? '/' : '/about'),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.list), label: 'Inicio'),
@@ -40,26 +41,25 @@ ShellRoute(
       ),
     );
   },
-  routes: [],
+  routes: tabRoutes,
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye la función
-`_indexForLocation` que ya está provista arriba).
+**Abre `starter/lib/main.dart`** y resuelve el `PASO 1`: borra la línea marcada con
+`Quita esta línea` y descomenta el `ShellRoute`. La función `indexForLocation` ya viene escrita.
 
-✅ **Verifica**: la app debe compilar y mostrar la barra inferior, aunque todavía sin pantallas
-(la lista `routes: []` está vacía).
+✅ **Verifica**: la pestaña "Inicio" ahora tiene barra inferior. Si tocas "Acerca de", go_router
+muestra su página de error: esa ruta todavía no existe.
 
 ---
 
-## Paso 2: Rutas hijas del ShellRoute
+## Paso 2: La segunda ruta hija
 
 ```dart
-GoRoute(path: '/', builder: (context, state) => const HomeTab()),
 GoRoute(path: '/about', builder: (context, state) => const AboutTab()),
 ```
 
-**Descomenta la sección `PASO 2`** y agrega estas dos rutas dentro del `routes: []` del Paso 1.
+**Descomenta la sección `PASO 2`**, dentro de `tabRoutes`.
 
 ✅ **Verifica**: ambas pestañas deben mostrar contenido distinto al tocarlas, y la barra
 inferior **no debe parpadear/reconstruirse** al cambiar de tab.
@@ -69,7 +69,7 @@ inferior **no debe parpadear/reconstruirse** al cambiar de tab.
 ## Paso 3: Resaltar la pestaña activa correctamente
 
 ```dart
-int _indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
+int indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
 ```
 
 Esta función ya viene en el Paso 1 — en este paso solo debes **verificarla**, no hay código
