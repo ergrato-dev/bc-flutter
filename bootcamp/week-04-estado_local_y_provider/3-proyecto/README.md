@@ -48,6 +48,7 @@ badge del `AppBar` ya funcionan sin que los toques.
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -64,7 +65,8 @@ docker compose run --rm flutter flutter test
 1. App funcional en emulador/simulador iOS y/o Android: marcar/desmarcar favoritos desde lista
    y detalle, contador del `AppBar` actualizado en ambos casos
 2. Código adaptado a tu dominio (modelo, datos, pantallas)
-3. `flutter analyze` sin errores y `flutter test` pasando
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
 4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación

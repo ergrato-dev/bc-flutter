@@ -1,9 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../data/sample_items.dart';
 import '../models/item.dart';
-import '../providers/favorites_provider.dart';
 
 // ============================================
 // SCREEN: DetailScreen
@@ -21,8 +18,9 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: resuelve `resolvedItem` con `preloadedItem ?? findItemById(itemId)`.
-    final Item? resolvedItem = null; // TODO: reemplaza esta línea
+    // TODO: importa '../data/sample_items.dart' y, si `preloadedItem` es null, busca el elemento
+    // con `findItemById(itemId)` (patrón de semana 3).
+    final resolvedItem = preloadedItem;
 
     if (resolvedItem == null) {
       return Scaffold(
@@ -31,6 +29,7 @@ class DetailScreen extends StatelessWidget {
       );
     }
 
+    // TODO: importa 'package:provider/provider.dart' y '../providers/favorites_provider.dart'.
     // TODO: lee `isFavorite` desde `context.watch<FavoritesProvider>()`
     // usando `resolvedItem.id`, y agrega un IconButton en `actions:` del
     // AppBar que llame `context.read<FavoritesProvider>().toggle(resolvedItem.id)`

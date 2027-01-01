@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -47,14 +48,15 @@ class CartNotifier extends ChangeNotifier {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`. También debes reemplazar la
-línea `runApp(const MyApp());` de `main()` por:
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`. Son tres partes:
+la clase `CartNotifier`, el `import` de `provider` y el `ChangeNotifierProvider` de `MyApp`, donde además
+borras la línea marcada con `Quita esta línea`:
 
 ```dart
-runApp(ChangeNotifierProvider(create: (context) => CartNotifier(), child: const MyApp()));
+return ChangeNotifierProvider(create: (context) => CartNotifier(), child: app);
 ```
 
-✅ **Verifica**: la app compila y corre (todavía muestra un `Placeholder`, es esperado).
+✅ **Verifica**: la app compila y corre (todavía con la pantalla vacía, es esperado).
 
 ---
 
@@ -66,7 +68,7 @@ final cart = context.watch<CartNotifier>(); // se reconstruye con CUALQUIER camb
 onPressed: () => context.read<CartNotifier>().addItem('Producto ${cart.items.length + 1}'),
 ```
 
-**Descomenta la sección `PASO 2`.**
+**Descomenta el `PASO 2`**: la clase `CartFullView` y su uso en `HomeScreen`.
 
 ✅ **Verifica**: al tocar "Agregar producto", la lista crece y el widget completo se
 reconstruye (verás el `debugPrint('CartFullView rebuild')` en consola cada vez).
@@ -85,7 +87,7 @@ Selector<CartNotifier, int>(
 )
 ```
 
-**Descomenta la sección `PASO 3`.**
+**Descomenta el `PASO 3`**: la clase `CartCountBadge` y su uso en `HomeScreen`.
 
 ✅ **Verifica en consola**: toca "Cambiar nombre de tienda" (no agrega productos). Debes ver
 `CartFullView rebuild` (porque usa `watch`, reacciona a cualquier cambio) **pero NO**

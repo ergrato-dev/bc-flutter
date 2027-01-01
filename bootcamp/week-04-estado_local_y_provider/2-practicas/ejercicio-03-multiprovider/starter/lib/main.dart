@@ -4,13 +4,12 @@
 /// necesitan más de un notifier expuesto al mismo tiempo.
 library;
 
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 3: descomenta también este import
+// import 'package:provider/provider.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: MultiProvider ---');
-  // TODO temporal: en el PASO 3 reemplaza esta línea por runApp() con
-  // MultiProvider envolviendo MyApp.
   runApp(const MyApp());
 }
 
@@ -19,11 +18,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final app = MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
+
+    // PASO 3: expón el estado a toda la app
+    return app; // Quita esta línea en el PASO 3
+    // Descomenta lo siguiente:
+    // return MultiProvider(
+    //   providers: [
+    //     ChangeNotifierProvider(create: (context) => ThemeNotifier()),
+    //     ChangeNotifierProvider(create: (context) => CounterNotifier()),
+    //   ],
+    //   child: app,
+    // );
   }
 }
 
@@ -34,9 +44,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por
-      // const Center(child: HomeContent())
-      body: const Center(child: Placeholder()),
+      // PASO 3: consume los dos notifiers
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta la siguiente línea:
+      // body: const Center(child: HomeContent()),
     );
   }
 }

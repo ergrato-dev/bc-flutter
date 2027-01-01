@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -48,11 +49,13 @@ class CounterNotifier extends ChangeNotifier {
 ```dart
 ChangeNotifierProvider(
   create: (context) => CounterNotifier(),
-  child: const MyApp(),
+  child: app,
 )
 ```
 
-**Descomenta la sección `PASO 2`** (reemplaza el `runApp(const MyApp())` de `main()`).
+**Resuelve las dos partes del `PASO 2`**: el `import` de `provider` y el `ChangeNotifierProvider` de
+`MyApp`. Borra la línea marcada con `Quita esta línea`. El provider va dentro de `MyApp` y no en
+`main()`: así un test que monte `MyApp` también lo encuentra.
 
 ✅ **Verifica**: la app sigue compilando y corriendo sin errores.
 
@@ -74,7 +77,7 @@ Consumer<CounterNotifier>(
 )
 ```
 
-**Descomenta la sección `PASO 3`** dentro del `body` de `HomeScreen`.
+**Resuelve las dos partes del `PASO 3`**: la clase `CounterView` y el `body` de `HomeScreen`.
 
 ✅ **Verifica**: al tocar "Sumar", el número en pantalla debe aumentar.
 

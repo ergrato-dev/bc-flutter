@@ -2,16 +2,15 @@
 /// Qué: comparar watch/read y observar en consola cómo Selector evita
 /// rebuilds innecesarios.
 /// Para qué: evitar rebuilds de más es la primera optimización de
-/// performance real que verás en el bootcamp (antes de semana 16).
+/// performance real que verás en el bootcamp (antes de semana 17).
 library;
 
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: descomenta también este import
+// import 'package:provider/provider.dart';
 
 void main() {
   debugPrint('--- Ejercicio 02: watch, read y Selector ---');
-  // TODO temporal: en el PASO 1 reemplaza esta línea por
-  // runApp(ChangeNotifierProvider(create: (context) => CartNotifier(), child: const MyApp()));
   runApp(const MyApp());
 }
 
@@ -20,11 +19,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final app = MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
+
+    // PASO 1: expón el estado a toda la app
+    return app; // Quita esta línea en el PASO 1
+    // Descomenta lo siguiente:
+    // return ChangeNotifierProvider(create: (context) => CartNotifier(), child: app);
   }
 }
 
@@ -35,9 +39,17 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 02')),
-      // TODO temporal: en los PASO 2 y PASO 3 reemplaza este Placeholder
-      // por una Column con CartFullView() y CartCountBadge().
-      body: const Center(child: Placeholder()),
+      body: const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // PASO 2: descomenta también la clase CartFullView
+            // CartFullView(),
+            // PASO 3: descomenta también la clase CartCountBadge
+            // CartCountBadge(),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -45,8 +57,7 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 1: CartNotifier con dos campos independientes
 // ============================================
-// Descomenta las siguientes líneas Y actualiza main() (ver el TODO de
-// arriba) para envolver MyApp con ChangeNotifierProvider:
+// Descomenta las siguientes líneas, el import y el ChangeNotifierProvider de MyApp:
 // class CartNotifier extends ChangeNotifier {
 //   final List<String> _items = [];
 //   String storeName = 'Tienda';

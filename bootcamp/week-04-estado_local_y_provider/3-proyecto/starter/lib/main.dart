@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/favorites_provider.dart';
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
       create: (context) => FavoritesProvider(),
       child: MaterialApp.router(
         title: 'Domain Favorites App',
-        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
         routerConfig: appRouter,
       ),
     );

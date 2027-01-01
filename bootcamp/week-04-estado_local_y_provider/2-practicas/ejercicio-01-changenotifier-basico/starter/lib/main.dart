@@ -5,12 +5,12 @@
 /// reutilizan el mismo modelo mental).
 library;
 
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 2: descomenta también este import
+// import 'package:provider/provider.dart';
 
 void main() {
   debugPrint('--- Ejercicio 01: ChangeNotifier Básico ---');
-  // TODO temporal: en el PASO 2 envuelve MyApp con ChangeNotifierProvider
   runApp(const MyApp());
 }
 
@@ -19,11 +19,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final app = MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
+
+    // PASO 2: expón el estado a toda la app
+    return app; // Quita esta línea en el PASO 2
+    // Descomenta lo siguiente:
+    // return ChangeNotifierProvider(create: (context) => CounterNotifier(), child: app);
   }
 }
 
@@ -34,8 +39,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 01')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por el Consumer
-      body: const Center(child: Placeholder()),
+      // PASO 3: muestra el contador
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta la siguiente línea:
+      // body: const Center(child: CounterView()),
     );
   }
 }
@@ -55,19 +62,9 @@ class HomeScreen extends StatelessWidget {
 // }
 
 // ============================================
-// PASO 2: ChangeNotifierProvider en la raíz
-// ============================================
-// Descomenta las siguientes líneas y reemplaza `runApp(const MyApp());` en
-// main() por `runApp(ChangeNotifierProvider(create: (context) => CounterNotifier(), child: const MyApp()));`
-//
-// (no hay código adicional que descomentar aquí — el cambio es en main())
-
-// ============================================
 // PASO 3: Consumer para mostrar y modificar el contador
 // ============================================
-// Descomenta las siguientes líneas y reemplaza el `body:` de HomeScreen por
-// `body: const Center(child: CounterView())`:
-//
+// Descomenta las siguientes líneas y el `body:` de HomeScreen:
 // class CounterView extends StatelessWidget {
 //   const CounterView({super.key});
 //

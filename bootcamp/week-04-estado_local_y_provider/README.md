@@ -1,6 +1,6 @@
 # Semana 04 — Estado Local y Provider
 
-> **Fase 2 — Estado y Datos** | Semana 4 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 4 de 21 | ⏱️ 16 horas
 
 Abre la fase de Estado y Datos, y con ella la progresión de gestión de estado del bootcamp:
 **Provider (esta semana) → Riverpod (semana 5, estándar del curso) → Bloc/Cubit (semana 10)**.

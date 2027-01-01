@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -67,14 +68,14 @@ MultiProvider(
     ChangeNotifierProvider(create: (context) => ThemeNotifier()),
     ChangeNotifierProvider(create: (context) => CounterNotifier()),
   ],
-  child: const MyApp(),
+  child: app,
 )
 ```
 
-**Descomenta la sección `PASO 3`** (incluye reemplazar `runApp(const MyApp())` en `main()` y
-descomentar `HomeContent`, usado como `body` de `HomeScreen`).
+**Resuelve las cuatro partes del `PASO 3`**: el `import` de `provider`, el `MultiProvider` de `MyApp`, la
+clase `HomeContent` y el `body` de `HomeScreen`. Borra las líneas marcadas con `Quita esta línea`.
 
-✅ **Verifica**: el botón "Cambiar tema" debe cambiar el color de fondo del `Scaffold`
+✅ **Verifica**: el botón "Cambiar tema" debe cambiar el color de fondo del recuadro
 (`isDark`), y el botón "Sumar" debe aumentar el contador — **cada uno debe funcionar de forma
 independiente**, sin afectar al otro.
 

@@ -1,10 +1,7 @@
 # Videografía — Semana 04: Estado Local y Provider
 
-- **"Provider — Flutter package of the week"** — búsqueda recomendada en el canal oficial
-  [Flutter en YouTube](https://www.youtube.com/@FlutterDev): introducción oficial y concisa
-  al paquete Provider.
-- **"State management with Provider"** — charlas de conferencias Flutter que muestran patrones
-  reales de `ChangeNotifier` + `Selector` en apps de producción.
+Esta semana no recomienda videos: no hay uno de menos de un año comprobado que mejore la documentación
+oficial. Para ver los conceptos en acción:
 
-> 📌 Nota para el instructor: reemplazar por enlaces directos a videos específicos una vez
-> confirmados/vigentes al iniciar la cohorte.
+- [Flutter — Simple app state management](https://docs.flutter.dev/data-and-backend/state-mgmt/simple) — tutorial oficial con `ChangeNotifier` y Provider
+- [provider — ejemplo](https://pub.dev/packages/provider/example) — app mínima completa
