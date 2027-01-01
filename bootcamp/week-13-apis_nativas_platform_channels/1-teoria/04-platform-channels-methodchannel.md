@@ -27,6 +27,8 @@ paquete invertido) por donde Dart y el código nativo se pasan mensajes serializ
 ![Flujo de un platform channel entre Dart y el código nativo](../0-assets/02-platform-channel-flow.svg)
 
 ```dart
+import 'package:flutter/services.dart'; // MethodChannel no viene con material_ui
+
 class BatteryService {
   static const _channel = MethodChannel('com.bcflutter.week13/battery');
 
@@ -46,6 +48,7 @@ el motor de Flutter y la plataforma anfitriona.
 En `android/app/src/main/kotlin/.../MainActivity.kt`:
 
 ```kotlin
+import android.os.BatteryManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -86,26 +89,29 @@ import Flutter
 import UIKit
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
-  override func application(
-    _ application: UIApplication,
-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-  ) -> Bool {
-    let controller = window?.rootViewController as! FlutterViewController
-    let channel = FlutterMethodChannel(name: "com.bcflutter.week13/battery", binaryMessenger: controller.binaryMessenger)
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
 
+    let channel = FlutterMethodChannel(
+      name: "com.bcflutter.week13/battery",
+      binaryMessenger: engineBridge.engine.binaryMessenger
+    )
     channel.setMethodCallHandler { call, result in
-      if call.method == "getBatteryLevel" {
-        result(Int(UIDevice.current.batteryLevel * 100))
-      } else {
+      guard call.method == "getBatteryLevel" else {
         result(FlutterMethodNotImplemented)
+        return
       }
+      UIDevice.current.isBatteryMonitoringEnabled = true // sin esto, batteryLevel es -1
+      result(Int(UIDevice.current.batteryLevel * 100))
     }
-    GeneratedPluginRegistrant.register(with: self)
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
 ```
+
+El canal se registra en `didInitializeImplicitFlutterEngine`, no en `didFinishLaunchingWithOptions`: en las plantillas
+actuales la ventana la crea `SceneDelegate`, y al arrancar la app todavía no existe. Muchos tutoriales usan
+`window?.rootViewController`, que ya no funciona.
 
 Este bootcamp no puede verificar el lado iOS en Docker (requiere macOS con Xcode — ver
 `docs/docker-setup.md`); el código de arriba es una referencia fiel al patrón, pero solo el lado

@@ -32,9 +32,9 @@
 
 | Ejercicio | Puntos | Criterio |
 |---|---|---|
-| Ejercicio 01 (permission_handler) | 30 | Los pasos descomentados, ciclo completo del permiso de cámara incluyendo `permanentlyDenied` → `openAppSettings()` |
-| Ejercicio 02 (geolocator) | 30 | Los pasos descomentados, posición actual obtenida verificando permiso y servicio activo |
-| Ejercicio 03 (platform channel) | 40 | Los pasos descomentados, nivel de batería real obtenido vía `MethodChannel`; `flutter build apk --debug` compila sin errores |
+| Ejercicio 01 (permission_handler) | 30 | Pasos completos y `flutter test` pasando; ciclo completo del permiso de cámara incluyendo `permanentlyDenied` → `openAppSettings()` |
+| Ejercicio 02 (geolocator) | 30 | Pasos completos y `flutter test` pasando; posición actual obtenida verificando permiso y servicio activo |
+| Ejercicio 03 (platform channel) | 40 | Pasos completos y `flutter test` pasando; nivel de batería real obtenido vía `MethodChannel`; `flutter build apk --debug` compila sin errores |
 
 ## 📦 Producto (30%)
 
@@ -42,7 +42,7 @@ Proyecto **APIs Nativas y Platform Channels**, adaptado al dominio asignado:
 
 | Criterio | Puntos |
 |---|---|
-| `PhotoPickerField` — permiso de cámara verificado antes de `ImagePicker.pickImage` | 30 |
+| `PhotoRepositoryImpl` — permiso de cámara verificado antes de `ImagePicker.pickImage`; galería sin pedir permisos | 30 |
 | Foto mostrada en `ItemCard` y `DetailScreen` cuando `photoPath != null`, con fallback a ícono | 25 |
 | `photoPath` viaja por el cache local pero no se envía al API fake (`toJson()` sin ese campo) | 20 |
 | Arquitectura y animaciones de semanas 10-12 sin romper | 10 |

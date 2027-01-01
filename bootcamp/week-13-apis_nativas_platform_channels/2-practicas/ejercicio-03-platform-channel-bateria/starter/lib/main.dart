@@ -6,7 +6,14 @@
 /// solo requiere código Dart, no Kotlin.
 library;
 
-import 'package:flutter/material.dart';
+// PASO 1: importa MethodChannel y sus excepciones
+// Descomenta la siguiente línea:
+// import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+// PASO 1: declarar el MethodChannel, con el mismo nombre que usa MainActivity.kt
+// Descomenta la siguiente línea:
+// const _batteryChannel = MethodChannel('com.bcflutter.week13/battery');
 
 void main() {
   debugPrint('--- Ejercicio 03: Platform Channel Nivel de Batería ---');
@@ -20,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -34,8 +41,26 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // ignore: prefer_final_fields — se reasigna con setState al completar el PASO 2.
   String _status = 'sin consultar';
+
+  // PASO 2: invocar el método nativo
+  // Descomenta las siguientes líneas:
+  // Future<String> _readBatteryLevel() async {
+  //   try {
+  //     final level = await _batteryChannel.invokeMethod<int>('getBatteryLevel');
+  //     return 'Batería: $level%';
+  //   } on PlatformException catch (e) {
+  //     return 'Error nativo: ${e.code}';
+  //   } on MissingPluginException {
+  //     return 'Canal sin handler — revisa el nombre del canal';
+  //   }
+  // }
+  //
+  // Future<void> _getBatteryLevel() async {
+  //   final status = await _readBatteryLevel();
+  //   if (!mounted) return;
+  //   setState(() => _status = status);
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +72,11 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text(_status, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 24),
-            // TODO temporal: en el PASO 2, conecta este botón a
-            // `_getBatteryLevel` — ver instrucciones abajo.
             ElevatedButton(
-              onPressed: () => debugPrint('obtener nivel de batería'),
+              // PASO 2: conecta el botón
+              onPressed: () => setState(() => _status = 'sin conectar'), // Quita esta línea en el PASO 2
+              // Descomenta la siguiente línea:
+              // onPressed: _getBatteryLevel,
               child: const Text('Obtener nivel de batería'),
             ),
           ],
@@ -59,39 +85,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: declarar el MethodChannel
-// ============================================
-// Agrega esta constante arriba de `class MyApp` (fuera de cualquier clase):
-//
-// const _batteryChannel = MethodChannel('com.bcflutter.week13/battery');
-//
-// `MethodChannel`, `PlatformException` y `MissingPluginException` vienen de
-// `package:flutter/services.dart` — no necesitas importarlo aparte, porque
-// `package:flutter/material.dart` (ya importado arriba) lo re-exporta
-// completo.
-//
-// El nombre debe coincidir EXACTAMENTE con el de MainActivity.kt
-// (android/app/src/main/kotlin/.../MainActivity.kt) — ya está completo del
-// lado nativo, ver teoría 04.
-
-// ============================================
-// PASO 2: invocar el método nativo
-// ============================================
-// Agrega este método a `_HomeScreenState` y conéctalo al botón:
-//
-// Future<void> _getBatteryLevel() async {
-//   try {
-//     final level = await _batteryChannel.invokeMethod<int>('getBatteryLevel');
-//     setState(() => _status = 'Batería: $level%');
-//   } on PlatformException catch (e) {
-//     setState(() => _status = 'Error nativo: ${e.code}');
-//   } on MissingPluginException {
-//     setState(() => _status = 'Canal sin handler — revisa el nombre del canal');
-//   }
-// }
-//
-// ✅ Verifica en un dispositivo/emulador Android real (no en Chrome/desktop
-// — este platform channel solo tiene implementación nativa Android en este
-// ejercicio, ver teoría 04 sobre por qué iOS queda como referencia).

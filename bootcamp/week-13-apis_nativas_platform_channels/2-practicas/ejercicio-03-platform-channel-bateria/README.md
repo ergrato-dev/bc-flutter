@@ -29,9 +29,12 @@ flutter run
 
 ## 🐳 Validar con Docker
 
+Desde la raíz del bootcamp:
+
 ```bash
-docker run --rm -v "$(pwd)/starter:/app" -w /app ghcr.io/cirruslabs/flutter:stable flutter analyze
-docker run --rm -v "$(pwd)/starter:/app" -w /app ghcr.io/cirruslabs/flutter:stable flutter build apk --debug
+practica=bootcamp/week-13-apis_nativas_platform_channels/2-practicas/ejercicio-03-platform-channel-bateria/starter
+docker compose run --rm -w /app/$practica flutter flutter analyze
+docker compose run --rm -w /app/$practica android flutter build apk --debug   # la primera vez tarda varios minutos
 ```
 
 > `flutter build apk --debug` compila también el lado Kotlin (`MainActivity.kt`) — es la forma de
@@ -41,16 +44,16 @@ docker run --rm -v "$(pwd)/starter:/app" -w /app ghcr.io/cirruslabs/flutter:stab
 
 ## Paso 1: declarar el MethodChannel
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` — agrega la constante
-`_batteryChannel` fuera de cualquier clase, con el mismo nombre de canal que ya usa
-`MainActivity.kt`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: el `import` de `services.dart` y la
+constante `_batteryChannel`, con el mismo nombre de canal que ya usa `MainActivity.kt`.
 
 ---
 
 ## Paso 2: invocar el método nativo
 
-**Descomenta la sección `PASO 2`** — agrega `_getBatteryLevel()` y conéctalo al botón "Obtener
-nivel de batería".
+**Resuelve los dos bloques `PASO 2`**: descomenta los métodos y conecta `_getBatteryLevel` al botón "Obtener nivel de
+batería" (borra la línea marcada con `Quita esta línea`). El ejercicio trae un test, que responde en lugar del lado
+nativo: córrelo con `flutter test`.
 
 ✅ **Verifica en un emulador/dispositivo Android real** (no en Chrome/desktop — este platform
 channel no tiene implementación en esas plataformas): al presionar el botón, el texto muestra el

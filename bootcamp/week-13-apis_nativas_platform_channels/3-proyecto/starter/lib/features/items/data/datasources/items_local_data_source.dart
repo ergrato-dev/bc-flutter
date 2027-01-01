@@ -14,6 +14,10 @@ import '../models/item_model.dart';
 abstract class ItemsLocalDataSource {
   Future<List<ItemModel>?> getCachedItems();
   Future<void> cacheItems(List<ItemModel> items);
+
+  /// Los creados en este dispositivo: la API de prueba no los guarda.
+  Future<List<ItemModel>> getCreatedItems();
+  Future<void> saveCreatedItem(ItemModel item);
 }
 
 class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
@@ -22,6 +26,7 @@ class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
   final Box<dynamic> _box;
 
   static const _cacheKey = 'items';
+  static const _createdKey = 'created_items';
 
   @override
   Future<List<ItemModel>?> getCachedItems() async {
@@ -33,5 +38,17 @@ class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
   @override
   Future<void> cacheItems(List<ItemModel> items) async {
     await _box.put(_cacheKey, items.map((item) => item.toCacheMap()).toList());
+  }
+
+  @override
+  Future<List<ItemModel>> getCreatedItems() async {
+    final created = _box.get(_createdKey, defaultValue: const []) as List;
+    return created.map(ItemModel.fromCacheMap).toList();
+  }
+
+  @override
+  Future<void> saveCreatedItem(ItemModel item) async {
+    final created = [item, ...await getCreatedItems()];
+    await _box.put(_createdKey, created.map((item) => item.toCacheMap()).toList());
   }
 }

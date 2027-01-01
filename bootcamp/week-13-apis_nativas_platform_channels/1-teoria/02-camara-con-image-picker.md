@@ -44,12 +44,11 @@ setState(() => _photoPath = photo.path);
 **no requiere permiso de runtime** en versiones recientes de cada plataforma — el propio sistema
 operativo entrega solo la foto elegida, sin darle a tu app acceso a toda la galería.
 
-`ImageSource.camera` sí abre la cámara del dispositivo directamente, y **sí requiere** el permiso
-`Permission.camera` — `image_picker` internamente ya intenta solicitarlo, pero delegar el chequeo
-completo a la librería te deja sin control sobre el caso `permanentlyDenied` (no puedes mostrarle
-al usuario una explicación antes de redirigirlo a Ajustes). Por eso el patrón recomendado sigue
-siendo verificar tú el permiso (teoría 01) **antes** de llamar `pickImage(source: camera)`, para
-decidir con criterio propio qué mostrar en cada estado.
+`ImageSource.camera` abre la app de cámara del sistema. En iOS **requiere** el permiso `Permission.camera`. En Android
+depende de tu manifest: si declaras `CAMERA`, el sistema te lo exige, e `image_picker` lo pide por su cuenta. En ese
+caso no controlas el camino `permanentlyDenied`: la foto falla con una excepción y no puedes llevar al usuario a
+Ajustes. Por eso el patrón recomendado es verificar tú el permiso (teoría 01) **antes** de llamar
+`pickImage(source: camera)`, y decidir qué hacer en cada estado.
 
 ### 4. Mostrar la imagen elegida
 
@@ -68,6 +67,9 @@ Widget _preview(String? photoPath) {
 sistema de archivos local — no hay petición HTTP de por medio. El `File` viene de `dart:io`, no de
 Flutter — es la misma clase que usarías en cualquier programa Dart de servidor o CLI para leer un
 archivo.
+
+> ⚠️ La foto de la cámara queda en la carpeta de cache de la app, y el sistema puede borrarla. Para conservarla,
+> cópiala a la carpeta de documentos (paquete `path_provider`) y guarda esa ruta.
 
 ### 5. Elegir origen con una UI simple
 

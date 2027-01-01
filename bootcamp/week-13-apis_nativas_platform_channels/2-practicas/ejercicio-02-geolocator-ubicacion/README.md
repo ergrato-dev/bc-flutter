@@ -19,13 +19,17 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
 
-> ⚠️ Igual que el ejercicio 01, este permiso debe estar declarado en tu proyecto real:
-> `ACCESS_FINE_LOCATION` en `AndroidManifest.xml`, `NSLocationWhenInUseUsageDescription` en
-> `Info.plist` — ver teoría 03.
+Después de `flutter create`, declara el permiso en el proyecto nativo (teoría 03):
+
+- `android/app/src/main/AndroidManifest.xml`, antes de `<application>`:
+  `<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>`. Basta la aproximada: el ejercicio pide
+  precisión media
+- `ios/Runner/Info.plist`: la clave `NSLocationWhenInUseUsageDescription` con el motivo que verá el usuario
 
 ---
 
@@ -34,34 +38,21 @@ flutter run
 ```dart
 Future<bool> _ensurePermission() async {
   var permission = await Geolocator.checkPermission();
-
   if (permission == LocationPermission.denied) {
     permission = await Geolocator.requestPermission();
   }
-
-  if (permission == LocationPermission.deniedForever) {
-    return false;
-  }
-
-  return permission == LocationPermission.always ||
-      permission == LocationPermission.whileInUse;
+  return permission == LocationPermission.always || permission == LocationPermission.whileInUse;
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: el `import` y el método.
 
 ---
 
 ## Paso 2: verificar que el servicio de ubicación esté activo
 
 ```dart
-Future<bool> _ensureServiceEnabled() async {
-  final enabled = await Geolocator.isLocationServiceEnabled();
-  if (!enabled) {
-    setState(() => _status = 'Activa la ubicación del dispositivo');
-  }
-  return enabled;
-}
+Future<bool> _ensureServiceEnabled() => Geolocator.isLocationServiceEnabled();
 ```
 
 **Descomenta la sección `PASO 2`**.
@@ -71,21 +62,24 @@ Future<bool> _ensureServiceEnabled() async {
 ## Paso 3: obtener la posición actual
 
 ```dart
-Future<void> _getLocation() async {
-  if (!await _ensurePermission()) {
-    setState(() => _status = 'Permiso de ubicación denegado');
-    return;
-  }
-  if (!await _ensureServiceEnabled()) return;
-
+Future<String> _readLocation() async {
+  if (!await _ensurePermission()) return 'Permiso de ubicación denegado';
+  if (!await _ensureServiceEnabled()) return 'Activa la ubicación del dispositivo';
   final position = await Geolocator.getCurrentPosition(
     locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
   );
-  setState(() => _status = 'lat: ${position.latitude}, lng: ${position.longitude}');
+  return 'lat: ${position.latitude}, lng: ${position.longitude}';
+}
+
+Future<void> _getLocation() async {
+  final status = await _readLocation();
+  if (!mounted) return;
+  setState(() => _status = status);
 }
 ```
 
-**Descomenta la sección `PASO 3`** y conéctalo al botón "Obtener ubicación".
+**Resuelve los dos bloques `PASO 3`**: los métodos y el botón "Obtener ubicación" (borra la línea marcada con
+`Quita esta línea`). El ejercicio trae un test: córrelo con `flutter test`.
 
 ✅ **Verifica**: presiona el botón — la primera vez, aparece el diálogo nativo de permiso de
 ubicación; al concederlo, el texto muestra la latitud/longitud simulada del emulador.

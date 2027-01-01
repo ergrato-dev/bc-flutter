@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/item.dart';
@@ -18,7 +18,7 @@ import '../cubit/items_state.dart';
 // Este archivo ya está completo — no necesitas modificarlo. El Hero de
 // semana 11 sigue emparejado con ItemCard, ahora mostrando `item.photoPath`
 // cuando existe — esta semana no toca esta pantalla directamente (ver
-// photo_picker_field.dart).
+// photo_repository_impl.dart y photo_picker_field.dart).
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.itemId, this.preloadedItem});
 

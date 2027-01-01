@@ -5,7 +5,7 @@
 /// dominio en el proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 void main() {
@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -36,6 +36,22 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   PermissionStatus? _status;
 
+  // PASO 1: verificar el estado sin pedirlo
+  // Descomenta las siguientes líneas:
+  // Future<void> _checkStatus() async {
+  //   final status = await Permission.camera.status;
+  //   if (!mounted) return;
+  //   setState(() => _status = status);
+  // }
+
+  // PASO 2: solicitar el permiso
+  // Descomenta las siguientes líneas:
+  // Future<void> _requestPermission() async {
+  //   final status = await Permission.camera.request();
+  //   if (!mounted) return;
+  //   setState(() => _status = status);
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,61 +62,28 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text('Estado: ${_status?.toString() ?? 'sin verificar'}'),
             const SizedBox(height: 24),
-            // TODO temporal: en el PASO 1, conecta este botón a
-            // `_checkStatus` — ver instrucciones abajo.
             ElevatedButton(
-              onPressed: () => debugPrint('verificar estado'),
+              // PASO 1: conecta el botón
+              onPressed: () => debugPrint('verificar estado'), // Quita esta línea en el PASO 1
+              // Descomenta la siguiente línea:
+              // onPressed: _checkStatus,
               child: const Text('Verificar estado'),
             ),
             const SizedBox(height: 12),
-            // TODO temporal: en el PASO 3, reemplaza este botón fijo por
-            // el resultado de `_buildActions()` — ver instrucciones abajo.
             ElevatedButton(
-              onPressed: () => debugPrint('solicitar permiso'),
+              // PASO 2: conecta el botón
+              onPressed: () => debugPrint('solicitar permiso'), // Quita esta línea en el PASO 2
+              // Descomenta la siguiente línea:
+              // onPressed: _requestPermission,
               child: const Text('Solicitar permiso'),
             ),
+            // PASO 3: la salida cuando el sistema ya no muestra el diálogo
+            // Descomenta las siguientes líneas:
+            // if (_status?.isPermanentlyDenied ?? false)
+            //   const ElevatedButton(onPressed: openAppSettings, child: Text('Abrir Ajustes')),
           ],
         ),
       ),
     );
   }
 }
-
-// ============================================
-// PASO 1: verificar el estado sin pedirlo
-// ============================================
-// Agrega este método a `_HomeScreenState` y conéctalo al botón
-// "Verificar estado":
-//
-// Future<void> _checkStatus() async {
-//   final status = await Permission.camera.status;
-//   setState(() => _status = status);
-// }
-
-// ============================================
-// PASO 2: solicitar el permiso
-// ============================================
-// Agrega este método y conéctalo al botón "Solicitar permiso":
-//
-// Future<void> _requestPermission() async {
-//   final status = await Permission.camera.request();
-//   setState(() => _status = status);
-// }
-
-// ============================================
-// PASO 3: manejar permanentlyDenied con openAppSettings
-// ============================================
-// Agrega este método:
-//
-// Widget _buildActions() {
-//   if (_status?.isPermanentlyDenied ?? false) {
-//     return ElevatedButton(
-//       onPressed: () => openAppSettings(),
-//       child: const Text('Abrir Ajustes'),
-//     );
-//   }
-//   return ElevatedButton(onPressed: _requestPermission, child: const Text('Solicitar permiso'));
-// }
-//
-// Y reemplaza el segundo `ElevatedButton` fijo de `build()` por
-// `_buildActions()`.

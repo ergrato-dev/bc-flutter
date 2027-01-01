@@ -30,7 +30,7 @@ particularidad de Flutter — es una capa de seguridad del sistema operativo que
 |---|---|
 | `PermissionStatus.granted` | El usuario ya concedió el permiso — puedes usar la API directamente |
 | `PermissionStatus.denied` | El usuario aún no decidió, o denegó una vez — puedes volver a pedirlo |
-| `PermissionStatus.permanentlyDenied` | El usuario denegó marcando "no volver a preguntar" (Android) o denegó dos veces (iOS) — pedirlo de nuevo NO muestra el diálogo, hay que enviarlo a Ajustes |
+| `PermissionStatus.permanentlyDenied` | El usuario lo denegó dos veces (Android 11 o superior) o una sola (iOS) — pedirlo de nuevo NO muestra el diálogo, hay que enviarlo a Ajustes |
 | `PermissionStatus.restricted` | Bloqueado por control parental o política del dispositivo (principalmente iOS) |
 
 ### 3. El patrón: check → request → actuar según resultado
@@ -58,7 +58,9 @@ Future<bool> ensureCameraPermission() async {
 
 `Permission.camera.status` consulta sin mostrar ningún diálogo — úsalo para decidir si necesitas
 pedirlo. `Permission.camera.request()` sí puede mostrar el diálogo nativo (solo si el estado no es
-ya `permanentlyDenied`, en cuyo caso el sistema operativo lo ignora silenciosamente). Por eso
+ya `permanentlyDenied`, en cuyo caso el sistema operativo lo ignora silenciosamente). En Android, `.status` nunca
+responde `permanentlyDenied`: el sistema no permite distinguirlo de un permiso que nadie ha pedido, y solo lo sabes por
+la respuesta de `request()`. Por eso
 `permanentlyDenied` se maneja aparte, redirigiendo a `openAppSettings()` en vez de insistir con
 `request()`.
 
@@ -80,9 +82,13 @@ Pedir el permiso en runtime **no alcanza** — cada plataforma exige además que
 - **iOS**: una clave `NSCameraUsageDescription` (con el texto que el usuario verá en el diálogo)
   en `ios/Runner/Info.plist`.
 
-Sin esa declaración, `permission_handler` reporta el permiso como denegado sin siquiera mostrar el
-diálogo — un error común que parece un bug de `permission_handler` pero es, en realidad, una
-declaración faltante en el proyecto nativo.
+Si falta en Android, el permiso sale denegado sin que aparezca el diálogo. Si falta en iOS, el sistema cierra la app
+al tocar la cámara. Ambos parecen un fallo de `permission_handler` y son una declaración faltante.
+
+Además, `permission_handler` 13 exige compilar con el SDK 37 de Android, y Flutter 3.50 usa el 36 por defecto. En
+`android/app/build.gradle.kts` cambia `compileSdk = flutter.compileSdkVersion` por `compileSdk = 37`.
+
+> 📌 Declara solo los permisos que usas. Las tiendas revisan la lista y el usuario también.
 
 ## ✅ Checklist de Verificación
 

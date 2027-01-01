@@ -15,7 +15,8 @@ Al finalizar este archivo, comprenderás:
 
 Un `testWidgets` (semana 15 profundiza en esto) corre en un entorno simulado sin cámara, sin GPS y
 sin diálogos nativos de permisos — si tu widget llama `Permission.camera.request()` directamente,
-ese test se cuelga o falla, porque no hay un sistema operativo real detrás respondiendo.
+ese test se cuelga o falla, porque no hay un sistema operativo real detrás respondiendo. Se puede simular el canal
+(los tests de las prácticas lo hacen), pero tienes que conocer sus códigos internos; una interfaz tuya es más simple.
 
 ### 2. La solución: la misma que ya conoces desde semana 6
 

@@ -54,8 +54,8 @@ if (!serviceEnabled) {
 ```
 
 Ignorar esta verificación es una fuente común de bugs "funciona en mi dispositivo" — tu emulador
-casi siempre tiene una ubicación simulada activa, pero un dispositivo real con GPS apagado se
-queda esperando indefinidamente sin este chequeo.
+casi siempre tiene una ubicación simulada activa, pero en un dispositivo real con la ubicación apagada
+`getCurrentPosition()` lanza `LocationServiceDisabledException`. Con el chequeo avisas antes y con un mensaje claro.
 
 ### 3. Obtener la posición actual
 
@@ -71,6 +71,11 @@ debugPrint('lat: ${position.latitude}, lng: ${position.longitude}');
 consumo de batería. Para la mayoría de casos de una app de dominio (mostrar la sucursal más
 cercana, por ejemplo), `medium` es suficiente; reserva `best`/`bestForNavigation` para navegación
 turn-by-turn real.
+
+El permiso que declaras en Android sigue la misma idea. `ACCESS_COARSE_LOCATION` da una ubicación aproximada, de una
+manzana de la ciudad. Agrega `ACCESS_FINE_LOCATION` solo si necesitas la exacta, y siempre junto al anterior: desde
+Android 12 el usuario puede conceder solo la aproximada aunque pidas la precisa. En iOS basta
+`NSLocationWhenInUseUsageDescription` en `Info.plist`.
 
 ### 4. Streams de posición (mención, no requerido esta semana)
 

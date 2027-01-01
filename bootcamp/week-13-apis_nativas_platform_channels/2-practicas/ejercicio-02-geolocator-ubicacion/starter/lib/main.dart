@@ -6,9 +6,10 @@
 /// plugin distinto.
 library;
 
-import 'package:flutter/material.dart';
-// ignore: unused_import — se usa al descomentar los PASOS 1-3 (Geolocator, LocationPermission).
-import 'package:geolocator/geolocator.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: importa geolocator
+// Descomenta la siguiente línea:
+// import 'package:geolocator/geolocator.dart';
 
 void main() {
   debugPrint('--- Ejercicio 02: geolocator Ubicación Actual ---');
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -38,6 +39,37 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String _status = 'sin consultar';
 
+  // PASO 1: permiso de ubicación (API propia de geolocator)
+  // Descomenta las siguientes líneas:
+  // Future<bool> _ensurePermission() async {
+  //   var permission = await Geolocator.checkPermission();
+  //   if (permission == LocationPermission.denied) {
+  //     permission = await Geolocator.requestPermission();
+  //   }
+  //   return permission == LocationPermission.always || permission == LocationPermission.whileInUse;
+  // }
+
+  // PASO 2: el servicio de ubicación del dispositivo
+  // Descomenta la siguiente línea:
+  // Future<bool> _ensureServiceEnabled() => Geolocator.isLocationServiceEnabled();
+
+  // PASO 3: obtener la posición actual
+  // Descomenta las siguientes líneas:
+  // Future<String> _readLocation() async {
+  //   if (!await _ensurePermission()) return 'Permiso de ubicación denegado';
+  //   if (!await _ensureServiceEnabled()) return 'Activa la ubicación del dispositivo';
+  //   final position = await Geolocator.getCurrentPosition(
+  //     locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
+  //   );
+  //   return 'lat: ${position.latitude}, lng: ${position.longitude}';
+  // }
+  //
+  // Future<void> _getLocation() async {
+  //   final status = await _readLocation();
+  //   if (!mounted) return;
+  //   setState(() => _status = status);
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,10 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text(_status),
             const SizedBox(height: 24),
-            // TODO temporal: en el PASO 3, conecta este botón a
-            // `_getLocation` — ver instrucciones abajo.
             ElevatedButton(
-              onPressed: () => debugPrint('obtener ubicación'),
+              // PASO 3: conecta el botón
+              onPressed: () => setState(() => _status = 'sin conectar'), // Quita esta línea en el PASO 3
+              // Descomenta la siguiente línea:
+              // onPressed: _getLocation,
               child: const Text('Obtener ubicación'),
             ),
           ],
@@ -60,54 +93,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: permiso de ubicación (API propia de geolocator)
-// ============================================
-// Agrega este método a `_HomeScreenState`:
-//
-// Future<bool> _ensurePermission() async {
-//   var permission = await Geolocator.checkPermission();
-//
-//   if (permission == LocationPermission.denied) {
-//     permission = await Geolocator.requestPermission();
-//   }
-//
-//   if (permission == LocationPermission.deniedForever) {
-//     return false;
-//   }
-//
-//   return permission == LocationPermission.always ||
-//       permission == LocationPermission.whileInUse;
-// }
-
-// ============================================
-// PASO 2: verificar que el servicio de ubicación esté activo
-// ============================================
-// Agrega este método:
-//
-// Future<bool> _ensureServiceEnabled() async {
-//   final enabled = await Geolocator.isLocationServiceEnabled();
-//   if (!enabled) {
-//     setState(() => _status = 'Activa la ubicación del dispositivo');
-//   }
-//   return enabled;
-// }
-
-// ============================================
-// PASO 3: obtener la posición actual
-// ============================================
-// Agrega este método y conéctalo al botón "Obtener ubicación":
-//
-// Future<void> _getLocation() async {
-//   if (!await _ensurePermission()) {
-//     setState(() => _status = 'Permiso de ubicación denegado');
-//     return;
-//   }
-//   if (!await _ensureServiceEnabled()) return;
-//
-//   final position = await Geolocator.getCurrentPosition(
-//     locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
-//   );
-//   setState(() => _status = 'lat: ${position.latitude}, lng: ${position.longitude}');
-// }

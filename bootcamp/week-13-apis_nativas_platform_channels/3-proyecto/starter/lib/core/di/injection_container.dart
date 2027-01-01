@@ -16,8 +16,10 @@ import '../../features/items/data/datasources/items_local_data_source.dart';
 import '../../features/items/data/datasources/items_remote_data_source.dart';
 import '../../features/items/data/repositories/favorites_repository_impl.dart';
 import '../../features/items/data/repositories/items_repository_impl.dart';
+import '../../features/items/data/repositories/photo_repository_impl.dart';
 import '../../features/items/domain/repositories/favorites_repository.dart';
 import '../../features/items/domain/repositories/items_repository.dart';
+import '../../features/items/domain/repositories/photo_repository.dart';
 import '../../features/items/domain/usecases/create_item.dart';
 import '../../features/items/domain/usecases/get_favorite_ids.dart';
 import '../../features/items/domain/usecases/get_items.dart';
@@ -76,12 +78,13 @@ Future<void> initDependencies({
   getIt.registerLazySingleton<FavoritesRepository>(
     () => FavoritesRepositoryImpl(getIt()),
   );
+  getIt.registerLazySingleton<PhotoRepository>(() => PhotoRepositoryImpl());
   getIt.registerLazySingleton(() => GetItems(getIt()));
   getIt.registerLazySingleton(() => CreateItem(getIt()));
   getIt.registerLazySingleton(() => GetFavoriteIds(getIt()));
   getIt.registerLazySingleton(() => ToggleFavorite(getIt()));
   getIt.registerLazySingleton(() => ItemsCubit(getIt()));
-  getIt.registerLazySingleton(() => CreateItemCubit(getIt()));
+  getIt.registerLazySingleton(() => CreateItemCubit(getIt(), getIt()));
   getIt.registerLazySingleton(() => FavoritesCubit(getIt(), getIt()));
 
   // Feature: auth
@@ -89,7 +92,15 @@ Future<void> initDependencies({
     () => AuthRemoteDataSourceImpl(getIt(instanceName: _authDioInstance)),
   );
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(getIt(), getIt()),
+    () => AuthRepositoryImpl(
+      getIt(),
+      getIt(),
+      // Un segundo usuario en el mismo dispositivo no debe ver los datos del anterior.
+      clearUserData: () async {
+        await prefs.clear();
+        await itemsBox.clear();
+      },
+    ),
   );
   getIt.registerLazySingleton(() => GetAuthToken(getIt()));
   getIt.registerLazySingleton(() => Login(getIt()));

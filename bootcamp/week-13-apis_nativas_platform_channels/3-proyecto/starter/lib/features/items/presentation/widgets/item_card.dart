@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/app_motion.dart';
 import '../../domain/entities/item.dart';
 import '../cubit/favorites_cubit.dart';
 
@@ -17,8 +18,7 @@ import '../cubit/favorites_cubit.dart';
 // Este archivo ya está completo — no necesitas modificarlo. El Hero,
 // AnimatedContainer y el "pop" de _FavoriteButton (semanas 11-12) siguen
 // igual; solo se agregó mostrar `item.photoPath` cuando existe. Tu trabajo
-// esta semana está en photo_picker_field.dart, usado por
-// CreateItemScreen.
+// esta semana está en photo_repository_impl.dart y photo_picker_field.dart.
 class ItemCard extends StatelessWidget {
   const ItemCard({super.key, required this.item, this.onTap});
 
@@ -65,7 +65,7 @@ class _FavoriteButton extends StatefulWidget {
 
 class _FavoriteButtonState extends State<_FavoriteButton> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
-    duration: const Duration(milliseconds: 300),
+    duration: AppMotion.medium,
     vsync: this,
   );
 
@@ -83,8 +83,8 @@ class _FavoriteButtonState extends State<_FavoriteButton> with SingleTickerProvi
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeOut,
+      duration: AppMotion.medium,
+      curve: AppMotion.enter,
       decoration: BoxDecoration(
         color: widget.isFavorite ? Colors.red.withValues(alpha: 0.12) : Colors.transparent,
         shape: BoxShape.circle,
