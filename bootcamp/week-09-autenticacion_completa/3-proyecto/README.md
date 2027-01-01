@@ -27,6 +27,7 @@ para tus datos de dominio) — usuario de prueba `emilys`, contraseña `emilyspa
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -38,24 +39,28 @@ flutter run
 ## 🐳 Validar con Docker
 
 ```bash
+docker compose run --rm flutter dart run build_runner build
 docker compose run --rm flutter flutter analyze
 docker compose run --rm flutter flutter test
 ```
 
 ## 🛠️ Qué debes completar
 
-1. `lib/providers/auth_provider.dart` — dentro de `login()`, persiste el token en
-   `flutter_secure_storage`; dentro de `logout()`, borra el token y limpia el cache de semana 8
-   (favoritos e items) — ver teoría 03 y 06.
-2. `lib/providers/dio_provider.dart` — dentro del interceptor, lee el token guardado y agrégalo
-   como header `Authorization` a cada request — ver teoría 04.
+1. `lib/providers/auth_provider.dart` — en `_save()`, guarda los dos tokens en `flutter_secure_storage`; en
+   `logout()`, bórralos y limpia el cache de semana 8 (favoritos e items) — ver teoría 03 y 06.
+2. `lib/services/auth_interceptor.dart` — en `onRequest()`, agrega el token solo a las peticiones dirigidas a
+   `host`; en `onError()`, ante un `401` renueva la sesión y repite la petición una vez — ver teoría 04.
+
+Para comprobar el interceptor en la app, abre la pestaña "Acerca de": cuando funcione, dirá "Sesión de Emily".
 
 ## 🛠️ Entregables
 
 1. App funcional en emulador/simulador iOS y/o Android
 2. Login/logout funcionando, con el guard de rutas redirigiendo automáticamente
-3. README actualizado con descripción de tu implementación
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
+4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación
 
-Ver [../../rubrica-evaluacion.md](../rubrica-evaluacion.md)
+Ver [../rubrica-evaluacion.md](../rubrica-evaluacion.md)

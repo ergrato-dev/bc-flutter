@@ -12,20 +12,24 @@ part of 'secure_storage_provider.dart';
 @ProviderFor(secureStorage)
 final secureStorageProvider = SecureStorageProvider._();
 
-final class SecureStorageProvider extends $FunctionalProvider<
-    FlutterSecureStorage,
-    FlutterSecureStorage,
-    FlutterSecureStorage> with $Provider<FlutterSecureStorage> {
+final class SecureStorageProvider
+    extends
+        $FunctionalProvider<
+          FlutterSecureStorage,
+          FlutterSecureStorage,
+          FlutterSecureStorage
+        >
+    with $Provider<FlutterSecureStorage> {
   SecureStorageProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'secureStorageProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'secureStorageProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$secureStorageHash();
@@ -33,8 +37,8 @@ final class SecureStorageProvider extends $FunctionalProvider<
   @$internal
   @override
   $ProviderElement<FlutterSecureStorage> $createElement(
-          $ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   FlutterSecureStorage create(Ref ref) {

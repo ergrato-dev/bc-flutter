@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'secure_storage_provider.dart';
-
 part 'dio_provider.g.dart';
 
 // ============================================
@@ -13,9 +11,9 @@ part 'dio_provider.g.dart';
 // ============================================
 //
 // NOTA PARA EL APRENDIZ:
-// El Dio y el LogInterceptor ya están completos (semana 6). Tu trabajo esta
-// semana es completar el TODO del interceptor de autenticación — ver
-// teoría 04.
+// Este archivo ya está completo — no necesitas modificarlo. Este Dio no lleva
+// el interceptor de autenticación: el token es de dummyjson.com y esta API es
+// de otro servidor (ver teoría 04).
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
   final dio = Dio(
@@ -28,16 +26,5 @@ Dio dio(Ref ref) {
   if (kDebugMode) {
     dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   }
-  dio.interceptors.add(
-    InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        // TODO: lee el token con
-        // `await ref.read(secureStorageProvider).read(key: authTokenKey)`
-        // y, si no es null, agrégalo como header antes de continuar:
-        // `options.headers['Authorization'] = 'Bearer $token';`
-        handler.next(options);
-      },
-    ),
-  );
   return dio;
 }

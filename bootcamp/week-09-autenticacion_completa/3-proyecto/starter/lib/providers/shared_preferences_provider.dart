@@ -15,5 +15,5 @@ part 'shared_preferences_provider.g.dart';
 // SharedPreferences.getInstance().
 @riverpod
 SharedPreferences sharedPreferences(Ref ref) {
-  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de ProviderScope.');
+  throw UnimplementedError('Debe sobreescribirse en main() — ver overrides de MyApp.');
 }

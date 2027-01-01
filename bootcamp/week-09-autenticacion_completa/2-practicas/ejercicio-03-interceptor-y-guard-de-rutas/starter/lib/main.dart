@@ -5,35 +5,45 @@
 /// flutter_secure_storage en el proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:go_router/go_router.dart';
-import 'package:dio/dio.dart';
+// PASO 1: importa Dio y activa la generación de código (main.g.dart)
+// Descomenta las siguientes líneas:
+// import 'package:dio/dio.dart';
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
+// PASO 3: importa go_router
+// Descomenta la siguiente línea:
+// import 'package:go_router/go_router.dart';
+// PASO 1 (final): la directiva part va después de todos los import
 
-// TODO temporal: descomenta esta línea como parte del PASO 1 — build_runner
-// no genera main.g.dart mientras no exista ningún @riverpod en este archivo.
 // part 'main.g.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: Interceptor y Guard de Rutas ---');
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
-// TODO temporal: en el PASO 3 cambia esta clase de StatelessWidget a
-// ConsumerWidget (build recibe también WidgetRef ref), y usa
-// MaterialApp.router(routerConfig: ref.watch(appRouterProvider)) en vez de
-// MaterialApp(home: ...).
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const LoginScreen(),
-    );
+  Widget build(BuildContext context) => const ProviderScope(child: AppView());
+}
+
+/// Está separado de MyApp porque `ref` solo funciona por debajo de ProviderScope.
+class AppView extends ConsumerWidget {
+  const AppView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // PASO 3: usa el router con guard
+    return const MaterialApp(title: 'Ejercicio 03', home: LoginScreen()); // Quita esta línea en el PASO 3
+    // Descomenta las siguientes líneas:
+    // return MaterialApp.router(
+    //   title: 'Ejercicio 03',
+    //   theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+    //   routerConfig: ref.watch(appRouterProvider),
+    // );
   }
 }
 
@@ -46,9 +56,10 @@ class LoginScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Login')),
       body: Center(
         child: ElevatedButton(
-          // TODO temporal: en el PASO 1 reemplaza este onPressed por
-          // `() => ref.read(authProvider.notifier).login()`.
-          onPressed: () {},
+          // PASO 1: inicia sesión
+          onPressed: null, // Quita esta línea en el PASO 1
+          // Descomenta la siguiente línea:
+          // onPressed: () => ref.read(authProvider.notifier).login(),
           child: const Text('Iniciar sesión'),
         ),
       ),
@@ -64,12 +75,19 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  String _headersResult = '';
+  // PASO 2: resultado de la petición
+  final _headersResult = ''; // Quita esta línea en el PASO 2
+  // Descomenta la siguiente línea:
+  // String _headersResult = '';
 
   Future<void> _checkHeaders() async {
-    // TODO temporal: en el PASO 2 reemplaza este cuerpo por:
-    // final response = await ref.read(dioProvider).get('/headers');
-    // setState(() => _headersResult = '${response.data['headers']}');
+    // PASO 2: muestra los headers que recibió cada servidor
+    // Descomenta las siguientes líneas:
+    // final dio = ref.read(dioProvider);
+    // final own = await dio.get<Map<String, dynamic>>('/headers');
+    // final other = await dio.get<Map<String, dynamic>>('https://postman-echo.com/headers');
+    // if (!mounted) return;
+    // setState(() => _headersResult = 'httpbin.org: ${own.data}\n\npostman-echo.com: ${other.data}');
   }
 
   @override
@@ -80,9 +98,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            // TODO temporal: en el PASO 1 reemplaza este onPressed por
-            // `() => ref.read(authProvider.notifier).logout()`.
-            onPressed: () {},
+            // PASO 1: cierra la sesión
+            onPressed: null, // Quita esta línea en el PASO 1
+            // Descomenta la siguiente línea:
+            // onPressed: () => ref.read(authProvider.notifier).logout(),
           ),
         ],
       ),
@@ -107,11 +126,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 // ============================================
-// PASO 1: AuthNotifier + pantallas + dioProvider base
+// PASO 1: AuthNotifier y dioProvider
 // ============================================
-// Descomenta `part 'main.g.dart';` arriba (junto a los imports) Y las
-// siguientes líneas:
-//
+// Descomenta las siguientes líneas, deja comentado el bloque del PASO 2, y corre build_runner:
 // @riverpod
 // class AuthNotifier extends _$AuthNotifier {
 //   @override
@@ -123,47 +140,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 //
 // @Riverpod(keepAlive: true)
 // Dio dio(Ref ref) {
-//   return Dio(BaseOptions(baseUrl: 'https://httpbin.org'));
-// }
-//
-// Reemplaza el `onPressed: () {}` de LoginScreen por
-// `() => ref.read(authProvider.notifier).login()`, y el de HomeScreen
-// (el ícono de logout) por `() => ref.read(authProvider.notifier).logout()`.
-// Regenera con build_runner después de agregar estos providers.
-
-// ============================================
-// PASO 2: interceptor que agrega el header
-// ============================================
-// Reemplaza el `dioProvider` del PASO 1 por:
-//
-// @Riverpod(keepAlive: true)
-// Dio dio(Ref ref) {
 //   final dio = Dio(BaseOptions(baseUrl: 'https://httpbin.org'));
+// PASO 2: interceptor que agrega el header, solo para el servidor que emitió el token
 //   dio.interceptors.add(
 //     InterceptorsWrapper(
 //       onRequest: (options, handler) {
-//         if (ref.read(authProvider)) {
+//         if (ref.read(authProvider) && options.uri.host == 'httpbin.org') {
 //           options.headers['Authorization'] = 'Bearer demo-token';
 //         }
 //         handler.next(options);
 //       },
 //     ),
 //   );
+// PASO 1 (final): cierra la función
 //   return dio;
 // }
-//
-// Reemplaza el cuerpo de `_checkHeaders()` (después de "TODO temporal") por:
-//
-// final response = await ref.read(dioProvider).get('/headers');
-// setState(() => _headersResult = '${response.data['headers']}');
-//
-// Regenera con build_runner después de agregar el interceptor.
 
 // ============================================
 // PASO 3: appRouterProvider con redirect
 // ============================================
-// Agrega este provider junto a los del PASO 1-2:
-//
+// Descomenta las siguientes líneas y corre build_runner:
 // @riverpod
 // GoRouter appRouter(Ref ref) {
 //   final isLoggedIn = ref.watch(authProvider);
@@ -181,7 +177,3 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 //     ],
 //   );
 // }
-//
-// Sigue las instrucciones del comentario TODO temporal dentro de MyApp —
-// cambia a ConsumerWidget y usa MaterialApp.router(routerConfig:
-// ref.watch(appRouterProvider)). Regenera con build_runner.

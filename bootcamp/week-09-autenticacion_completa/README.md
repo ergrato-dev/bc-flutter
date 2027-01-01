@@ -13,9 +13,10 @@ Al finalizar esta semana, el estudiante será capaz de:
 - [ ] Explicar qué es un token de sesión (JWT) y cuándo preferir JWT propio sobre Firebase Auth
 - [ ] Hacer login vía `POST` y modelarlo con un `AuthRepository` (mismo patrón que semana 6)
 - [ ] Guardar y leer un token de forma segura con `flutter_secure_storage`
-- [ ] Agregar el token a cada request con un `Interceptor` de Dio
+- [ ] Agregar el token con un `Interceptor` de Dio, solo para el servidor que lo emitió
+- [ ] Renovar la sesión ante un `401` y cerrarla cuando ya no se puede renovar
 - [ ] Convertir `appRouter` de constante a provider de Riverpod, reactivo al estado de auth
-- [ ] Limpiar todo lo persistido (token + cache de semana 8) al cerrar sesión
+- [ ] Limpiar todo lo persistido (tokens + cache de semana 8) al cerrar sesión
 
 ## 📚 Requisitos previos
 

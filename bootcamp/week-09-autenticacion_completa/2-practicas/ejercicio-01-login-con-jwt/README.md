@@ -18,6 +18,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -49,7 +50,8 @@ FormBuilder(
 )
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y resuelve lo marcado como `PASO 1`: los `import`, `_formKey` y el `body`,
+donde además borras la línea marcada con `Quita esta línea`. Deja comentado el bloque del `PASO 3`.
 
 > 💡 Usa las credenciales de prueba de `dummyjson.com`: usuario `emilys`, contraseña
 > `emilyspass`.
@@ -61,11 +63,11 @@ FormBuilder(
 ```dart
 Future<String> login(String username, String password) async {
   try {
-    final response = await Dio(BaseOptions(baseUrl: 'https://dummyjson.com')).post(
-      '/auth/login',
+    final response = await Dio().post<Map<String, dynamic>>(
+      'https://dummyjson.com/auth/login',
       data: {'username': username, 'password': password},
     );
-    return response.data['accessToken'] as String;
+    return response.data!['accessToken'] as String;
   } on DioException catch (e) {
     if (e.response?.statusCode == 400) {
       throw Exception('Usuario o contraseña incorrectos');
@@ -75,7 +77,7 @@ Future<String> login(String username, String password) async {
 }
 ```
 
-**Descomenta la sección `PASO 2`** — esta función vive fuera de cualquier widget, la conectarás
+**Resuelve los dos bloques `PASO 2`**: el `import` de Dio y la función `login()` — esta función vive fuera de cualquier widget, la conectarás
 en el paso 3.
 
 ---
@@ -84,22 +86,25 @@ en el paso 3.
 
 ```dart
 onPressed: () async {
-  if (_formKey.currentState!.saveAndValidate()) {
-    final values = _formKey.currentState!.value;
-    try {
-      final token = await login(values['username'] as String, values['password'] as String);
-      setState(() => _result = 'Token recibido: ${token.substring(0, 20)}...');
-    } catch (e) {
-      setState(() => _result = '$e');
-    }
+  if (!_formKey.currentState!.saveAndValidate()) return;
+  final values = _formKey.currentState!.value;
+  String result;
+  try {
+    final token = await login(values['username'] as String, values['password'] as String);
+    result = 'Token recibido (${token.length} caracteres)';
+  } catch (e) {
+    result = '$e';
   }
+  if (mounted) setState(() => _result = result);
 },
 ```
 
-**Descomenta la sección `PASO 3`** y agrega el botón al `Column` del `FormBuilder`, junto con un
-`Text(_result)` debajo para mostrar el resultado.
+- Se muestra la longitud del token, no el token: es una credencial y no debe aparecer en pantalla ni en logs.
+- `mounted` comprueba que la pantalla siga abierta cuando llega la respuesta.
 
-✅ **Verifica**: con `emilys`/`emilyspass`, debe mostrarse un fragmento del token. Con una
+**Resuelve los dos bloques `PASO 3`**: la variable `_result` y, dentro del formulario, el botón con el `Text`.
+
+✅ **Verifica**: con `emilys`/`emilyspass`, debe mostrarse "Token recibido" con su longitud. Con una
 contraseña incorrecta, debe mostrarse "Usuario o contraseña incorrectos" — nunca el error crudo
 de Dio.
 

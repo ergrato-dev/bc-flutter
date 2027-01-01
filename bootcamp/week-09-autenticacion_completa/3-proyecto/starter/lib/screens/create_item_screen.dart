@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -48,7 +48,7 @@ class _CreateItemScreenState extends ConsumerState<CreateItemScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Nuevo elemento')),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: FormBuilder(
           key: _formKey,

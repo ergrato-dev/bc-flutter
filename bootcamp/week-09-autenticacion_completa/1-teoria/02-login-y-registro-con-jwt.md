@@ -33,8 +33,11 @@ cualquier `DioException` (semana 6).
 ### 2. AuthRepository — mismo patrón que ItemsRepository
 
 ```dart
+typedef AuthTokens = ({String access, String refresh});
+
 abstract class AuthRepository {
-  Future<String> login(String username, String password);
+  Future<AuthTokens> login(String username, String password);
+  Future<AuthTokens> refresh(String refreshToken); // teoría 04
 }
 
 class DioAuthRepository implements AuthRepository {
@@ -43,13 +46,14 @@ class DioAuthRepository implements AuthRepository {
   final Dio _dio;
 
   @override
-  Future<String> login(String username, String password) async {
+  Future<AuthTokens> login(String username, String password) async {
     try {
-      final response = await _dio.post('/auth/login', data: {
-        'username': username,
-        'password': password,
-      });
-      return response.data['accessToken'] as String;
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/auth/login',
+        data: {'username': username, 'password': password},
+      );
+      final json = response.data!;
+      return (access: json['accessToken'] as String, refresh: json['refreshToken'] as String);
     } on DioException catch (e) {
       throw Exception(_messageFor(e));
     }
@@ -62,6 +66,15 @@ class DioAuthRepository implements AuthRepository {
   }
 }
 ```
+
+El servidor entrega **dos tokens**:
+
+| Token | Para qué sirve | Duración |
+|---|---|---|
+| `accessToken` | Acompaña a cada petición y demuestra quién eres | Corta (minutos) |
+| `refreshToken` | Solo sirve para pedir otro par cuando el primero vence | Larga (días) |
+
+Así, si alguien intercepta un token de acceso, deja de servirle pronto.
 
 Mismo `abstract class` + implementación con Dio + traducción de errores que
 `ItemsRepository`/`DioItemsRepository` de semana 6 — la autenticación no introduce un patrón

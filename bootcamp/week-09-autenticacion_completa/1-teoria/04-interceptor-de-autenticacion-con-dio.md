@@ -4,81 +4,106 @@
 
 Al finalizar este archivo, comprenderás:
 
-- Cómo agregar el token a cada request con un `Interceptor` de Dio
-- Por qué el interceptor lee el token en cada request, no una sola vez
-- Qué hace un interceptor de `onError` ante un `401` (mención, no implementación esta semana)
+- Cómo agregar el token a cada petición con un `Interceptor` de Dio
+- Por qué el token solo puede viajar al servidor que lo emitió
+- Cómo renovar la sesión ante un `401`, y cuándo cerrarla
 
 ## 📋 Conceptos Clave
 
-### 1. InterceptorsWrapper.onRequest
+### 1. onRequest — agregar el token
 
-Ya conoces `LogInterceptor` desde semana 6. `InterceptorsWrapper` te deja escribir el tuyo:
+Ya conoces `LogInterceptor` y los interceptores propios desde semana 6. Este lee el token guardado y lo pone en el
+header antes de que salga la petición:
 
 ```dart
-dio.interceptors.add(
-  InterceptorsWrapper(
-    onRequest: (options, handler) async {
-      final token = await ref.read(secureStorageProvider).read(key: 'auth_token');
-      if (token != null) {
-        options.headers['Authorization'] = 'Bearer $token';
+@override
+Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    if (options.uri.host == host) {
+      final token = await readToken();
+      if (token != null) options.headers['Authorization'] = 'Bearer $token';
+    }
+    handler.next(options);
+}
+```
+
+El token se lee en **cada** petición, no al crear el `Dio`: esa instancia vive durante toda la app
+(`keepAlive: true`), y un token copiado al crearla quedaría congelado tras un login, un logout o una renovación.
+
+### 2. El token solo va al servidor que lo emitió
+
+Un token es una credencial: quien lo recibe puede usarlo para actuar en nombre del usuario. Por eso el interceptor
+compara `options.uri.host` antes de agregarlo.
+
+Este proyecto habla con dos servidores de dueños distintos:
+
+| Servidor | Qué pide la app | ¿Lleva token? |
+|---|---|---|
+| `dummyjson.com` | Login y perfil (`/auth/me`) | Sí: es quien lo emitió |
+| `jsonplaceholder.typicode.com` | Elementos de tu dominio | **No**: entregarle el token sería filtrarlo |
+
+Hay dos barreras. La primera es usar un `Dio` por servidor: `dioProvider` ni siquiera lleva el interceptor. La
+segunda es la comprobación del host, que hace falta porque Dio acepta una URL completa aunque tenga `baseUrl`:
+`dio.get('https://otro-servidor.com/foto.png')` pasaría igual por el interceptor.
+
+### 3. Dos Dio para el mismo servidor
+
+| Provider | Interceptor | Para qué |
+|---|---|---|
+| `authDioProvider` | No | `/auth/login` y `/auth/refresh`, que no llevan token de acceso |
+| `sessionDioProvider` | Sí | Lo que exige sesión, como `/auth/me` |
+
+Si la renovación pasara por el mismo interceptor que la dispara, un `401` al renovar pediría otra renovación, y así sin
+fin.
+
+### 4. onError — renovar la sesión ante un 401
+
+`401` significa "no sé quién eres": el token venció o no es válido. No es un fallo de red, y casi siempre se resuelve
+sin molestar al usuario, con el `refreshToken`:
+
+```dart
+@override
+Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+    final request = err.requestOptions;
+    if (err.response?.statusCode == 401 && request.uri.host == host) {
+      try {
+        final token = await refreshSession();
+        if (token != null) {
+          request.headers['Authorization'] = 'Bearer $token';
+          return handler.resolve(await retry(request));
+        }
+      } catch (_) {
+        // Sin red o con otro 401: quien hizo la petición recibe el error original.
       }
-      handler.next(options); // continúa el request con los headers ya modificados
-    },
-  ),
-);
+    }
+    handler.next(err);
+}
 ```
 
-`onRequest` se ejecuta **antes** de que Dio envíe cada request — es el lugar correcto para
-agregar un header común a todas las llamadas, en vez de repetirlo a mano en cada método del
-repository.
+- `handler.resolve(response)` convierte el error en éxito: quien hizo la petición no se entera de la renovación.
+- `handler.next(err)` deja seguir el error.
+- Se repite **una sola vez**, con `retry`, que usa el `Dio` sin interceptor.
+- La clase extiende `QueuedInterceptor`, no `Interceptor`: si varias peticiones reciben `401` a la vez, las atiende de
+  una en una y no renueva en paralelo.
 
-### 2. Por qué lee el token en cada request, no una sola vez
+### 5. Cuándo cerrar la sesión
 
-```dart
-// ❌ MAL — el token queda "congelado" en el momento en que se creó el Dio
-final token = await ref.read(secureStorageProvider).read(key: 'auth_token');
-dio.options.headers['Authorization'] = 'Bearer $token';
+`AuthNotifier.refreshSession()` distingue dos casos:
 
-// ✅ BIEN — el interceptor lee el token fresco en cada request
-onRequest: (options, handler) async {
-  final token = await ref.read(secureStorageProvider).read(key: 'auth_token');
-  if (token != null) options.headers['Authorization'] = 'Bearer $token';
-  handler.next(options);
-},
-```
+- **El servidor rechaza el `refreshToken`** (`SessionExpiredException`): la sesión terminó. Llama a `logout()` y el guard
+  de rutas (teoría 05) lleva a login.
+- **No hay red**: no se sabe si la sesión sigue viva. Se conserva y la petición falla como cualquier otra. Cerrar la
+  sesión aquí expulsaría al usuario cada vez que entra en un ascensor.
 
-`dioProvider` es `keepAlive: true` (semana 6) — se crea una sola vez y vive durante toda la app.
-Si el token se leyera solo al crear el Dio, un login posterior (o un logout) nunca se reflejaría
-en los requests siguientes. El interceptor resuelve esto: se ejecuta en **cada** request, así que
-siempre lee el valor actual.
-
-### 3. `handler.next()` vs `handler.reject()`
-
-- `handler.next(options)` — continúa el request con los `options` (posiblemente modificados).
-- `handler.reject(error)` — cancela el request antes de que salga, retornando un error
-  directamente (útil para rechazar un request si, por ejemplo, no hay token y el endpoint lo
-  requiere obligatoriamente).
-
-Este proyecto siempre usa `handler.next()` — el request continúa con o sin token, porque
-`jsonplaceholder` (la API de tus datos de dominio) no rechaza requests sin `Authorization`. En un
-backend propio que sí lo exija, `handler.reject()` te permite cortar el request localmente en vez
-de esperar el `401` del servidor.
-
-### 4. Mención: onError y logout automático en 401
-
-Un patrón común en apps de producción es agregar también un interceptor de `onError` que, ante
-una respuesta `401` (token expirado o inválido), dispare un logout automático y redirija a login.
-Esta semana no lo implementa — la app basada en `jsonplaceholder` nunca devuelve `401` real,
-así que no hay forma de probarlo con la API de práctica — pero ahora sabes dónde iría: otro
-`InterceptorsWrapper` con `onError: (error, handler) { if (error.response?.statusCode == 401) {
-...disparar logout... } handler.next(error); }`.
+> 💡 Para verlo en la app, pide un token de un minuto: agrega `'expiresInMins': '1'` al cuerpo de `/auth/login`, espera
+> ese tiempo y abre la pestaña "Acerca de". El nombre aparece igual: el interceptor renovó la sesión.
 
 ## ✅ Checklist de Verificación
 
-- [ ] Sé agregar un header a cada request con `InterceptorsWrapper.onRequest`
-- [ ] Sé por qué el token se lee dentro del interceptor y no al crear el Dio
-- [ ] Sé la diferencia entre `handler.next()` y `handler.reject()`
-- [ ] Sé dónde iría un interceptor de `onError` para logout automático en 401
+- [ ] Sé agregar un header a cada petición con `onRequest`
+- [ ] Sé por qué el interceptor comprueba el host antes de enviar el token
+- [ ] Sé por qué la renovación usa un `Dio` sin interceptor
+- [ ] Sé la diferencia entre `handler.next()` y `handler.resolve()`
+- [ ] Sé cuándo un `401` termina en renovación y cuándo en cierre de sesión
 
 ## 📚 Próximo paso
 

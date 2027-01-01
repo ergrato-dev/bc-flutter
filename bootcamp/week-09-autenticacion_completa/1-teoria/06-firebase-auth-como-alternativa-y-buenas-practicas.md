@@ -20,7 +20,7 @@ tres puntos concretos:
 | `AuthRepository` con `DioAuthRepository` | `FirebaseAuth.instance.signInWithEmailAndPassword()` |
 | `flutter_secure_storage` guarda el token a mano | El SDK de Firebase persiste la sesión solo — no necesitas guardar nada tú |
 | `AuthNotifier.build()` lee el token guardado | `FirebaseAuth.instance.authStateChanges()` — un `Stream` que ya te avisa de login/logout |
-| Interceptor de Dio agrega `Authorization: Bearer` | `await FirebaseAuth.instance.currentUser?.getIdToken()` en cada request que lo necesite |
+| Interceptor de Dio agrega `Authorization: Bearer` y renueva ante un `401` | `await FirebaseAuth.instance.currentUser?.getIdToken()` en cada request que lo necesite — el SDK lo renueva solo |
 
 El patrón de "guard de rutas con `appRouterProvider`" (archivo 5) se mantiene casi igual — solo
 cambiarías de dónde viene `isLoggedIn`: en vez de `ref.watch(authProvider).value != null`, sería
@@ -43,7 +43,9 @@ cosas persistidas hasta ahora:
 
 ```dart
 Future<void> logout() async {
-  await ref.read(secureStorageProvider).delete(key: _tokenKey);
+  final storage = ref.read(secureStorageProvider);
+  await storage.delete(key: authTokenKey);
+  await storage.delete(key: refreshTokenKey);
   await ref.read(sharedPreferencesProvider).clear();   // favoritos (semana 8)
   await ref.read(itemsCacheBoxProvider).clear();        // cache de items (semana 8)
   state = const AsyncData(null);
@@ -57,13 +59,16 @@ cache del usuario anterior hasta la primera sincronización.
 
 - **Nunca loguees el token completo** — ni con `LogInterceptor`, ni con `debugPrint`. Si
   necesitas verificar que existe, loguea solo si es `null` o no.
-- **No hardcodees credenciales de prueba en el código de producción** — los usuarios fijos de
-  `dummyjson.com` son solo para practicar; en tu proyecto real, nunca commitees contraseñas ni
-  API keys (`--dart-define` o `.env`, ya mencionado en semanas anteriores).
+- **Una app no puede guardar secretos.** Todo lo que va en el APK o IPA se puede extraer, también lo que entra por
+  `--dart-define` o `.env`: esos mecanismos sirven para configuración (la URL de cada entorno), no para claves. Una
+  clave secreta vive en tu backend, y la app le pide a él lo que necesita.
+- **No dejes credenciales de prueba en el código de producción** — los usuarios fijos de `dummyjson.com` son
+  solo para practicar.
+- **Envía el token solo al servidor que lo emitió** — nunca a otra API (teoría 04).
 - **Valida el formulario de login igual que cualquier otro** (`FormBuilderValidators.required()`
   en usuario y contraseña) — un campo vacío no debería siquiera intentar el `POST`.
-- **Un token expirado no es un error de red** — si tu backend responde `401` por token vencido,
-  trátalo como "sesión cerrada" (dispara `logout()`), no como un error genérico de conexión.
+- **Un token vencido no es un error de red** — ante un `401`, renueva la sesión; ciérrala solo si el servidor
+  rechaza la renovación (teoría 04).
 
 ## ✅ Checklist de Verificación
 

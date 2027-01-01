@@ -14,6 +14,7 @@ part 'secure_storage_provider.g.dart';
 // provider no necesita override en main(): FlutterSecureStorage() es un
 // constructor síncrono, no carga nada por adelantado.
 const authTokenKey = 'auth_token';
+const refreshTokenKey = 'refresh_token';
 
 @riverpod
 FlutterSecureStorage secureStorage(Ref ref) {

@@ -39,7 +39,7 @@ archivo 6 cubre Firebase Auth como alternativa y cuándo preferirla.
 ```yaml
 # pubspec.yaml
 dependencies:
-  flutter_secure_storage: 10.3.1
+  flutter_secure_storage: 11.2.0
 ```
 
 ```bash

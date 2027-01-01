@@ -19,6 +19,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 flutter run
 ```
@@ -36,12 +37,20 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _storage.read(key: _key).then((value) => setState(() => _storedValue = value));
+    _load();
+  }
+
+  Future<void> _load() async {
+    final value = await _storage.read(key: _key);
+    if (mounted) setState(() => _storedValue = value);
   }
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1`.
+**Abre `starter/lib/main.dart`** y descomenta los dos bloques `PASO 1`: el `import` y el código de
+`_HomeScreenState`.
+
+> 🧪 `flutter test` comprueba la práctica: falla hasta que completes todos los pasos.
 
 ✅ **Verifica**: la primera vez que corres la app, el texto muestra "(nada guardado)" — no hay
 valor todavía.
@@ -53,12 +62,11 @@ valor todavía.
 ```dart
 Future<void> _save() async {
   await _storage.write(key: _key, value: 'token-de-ejemplo-${DateTime.now().second}');
-  final value = await _storage.read(key: _key);
-  setState(() => _storedValue = value);
+  await _load();
 }
 ```
 
-**Descomenta la sección `PASO 2`** y conéctalo al botón "Guardar".
+**Descomenta el `PASO 2`**, dentro de `_save()`, que ya está conectado al botón "Guardar".
 
 ✅ **Verifica**: al presionar "Guardar", el texto cambia a mostrar el valor recién escrito. Haz
 un **hot restart** — el valor debe seguir ahí (viene de `initState`, no de memoria).
@@ -70,11 +78,11 @@ un **hot restart** — el valor debe seguir ahí (viene de `initState`, no de me
 ```dart
 Future<void> _delete() async {
   await _storage.delete(key: _key);
-  setState(() => _storedValue = null);
+  await _load();
 }
 ```
 
-**Descomenta la sección `PASO 3`** y conéctalo al botón "Borrar".
+**Descomenta el `PASO 3`**, dentro de `_delete()`, que ya está conectado al botón "Borrar".
 
 ✅ **Verifica**: al presionar "Borrar", el texto vuelve a "(nada guardado)". Haz un hot restart
 de nuevo — debe seguir sin nada guardado (la escritura del borrado también persistió).

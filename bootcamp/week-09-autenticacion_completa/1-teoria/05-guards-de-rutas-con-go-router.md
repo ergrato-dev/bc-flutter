@@ -41,7 +41,7 @@ volviera a evaluar.
 ```dart
 @riverpod
 GoRouter appRouter(Ref ref) {
-  final isLoggedIn = ref.watch(authProvider).value != null;
+  final isLoggedIn = ref.watch(authProvider.select((auth) => auth.value != null));
 
   return GoRouter(
     initialLocation: isLoggedIn ? '/' : '/login',
@@ -56,11 +56,14 @@ GoRouter appRouter(Ref ref) {
 }
 ```
 
-`ref.watch(authProvider)` dentro del provider hace que **todo `appRouterProvider` se vuelva a
-ejecutar** cada vez que el estado de auth cambia — login o logout construyen un `GoRouter` nuevo,
+`ref.watch()` dentro del provider hace que **todo `appRouterProvider` se vuelva a ejecutar** cada vez que
+cambia si hay sesión o no — login o logout construyen un `GoRouter` nuevo,
 con `isLoggedIn` ya actualizado capturado en el closure de `redirect`. En `main.dart`,
 `MaterialApp.router(routerConfig: ref.watch(appRouterProvider))` reemplaza el router activo por
 el nuevo automáticamente.
+
+`select` importa: sin él, el router se reconstruiría también cuando el login pasa a `loading` o a `error`.
+`LoginScreen` se montaría de nuevo y el usuario perdería lo que escribió por equivocarse en la contraseña.
 
 ### 4. Por qué no `refreshListenable` (y cuándo sí usarlo)
 
@@ -73,8 +76,7 @@ provider más, sin una clase `ChangeNotifier` adicional conectada a un `Stream`)
 perder el historial de navegación al hacer login/logout — es exactamente el comportamiento
 deseado: después de un logout no queremos poder "atrás" hacia pantallas de una sesión cerrada.
 Si tu app necesita preservar navegación profunda a través de cambios de auth, `refreshListenable`
-es la herramienta correcta — search "GoRouterRefreshStream" en la documentación de `go_router`
-cuando lo necesites.
+es la herramienta correcta — la usarás en semana 10.
 
 ## ✅ Checklist de Verificación
 

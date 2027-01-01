@@ -12,20 +12,24 @@ part of 'shared_preferences_provider.dart';
 @ProviderFor(sharedPreferences)
 final sharedPreferencesProvider = SharedPreferencesProvider._();
 
-final class SharedPreferencesProvider extends $FunctionalProvider<
-    SharedPreferences,
-    SharedPreferences,
-    SharedPreferences> with $Provider<SharedPreferences> {
+final class SharedPreferencesProvider
+    extends
+        $FunctionalProvider<
+          SharedPreferences,
+          SharedPreferences,
+          SharedPreferences
+        >
+    with $Provider<SharedPreferences> {
   SharedPreferencesProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'sharedPreferencesProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sharedPreferencesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$sharedPreferencesHash();
@@ -33,8 +37,8 @@ final class SharedPreferencesProvider extends $FunctionalProvider<
   @$internal
   @override
   $ProviderElement<SharedPreferences> $createElement(
-          $ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
   SharedPreferences create(Ref ref) {
@@ -50,4 +54,4 @@ final class SharedPreferencesProvider extends $FunctionalProvider<
   }
 }
 
-String _$sharedPreferencesHash() => r'be89a5e4b3ce8769ee6a31e1beb5357654c163b6';
+String _$sharedPreferencesHash() => r'55d75e3dae1eb96d1d6a46b1e49e282df6c3b2aa';

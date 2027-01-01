@@ -4,8 +4,10 @@
 /// sesión en el proyecto de esta semana.
 library;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: importa flutter_secure_storage
+// Descomenta la siguiente línea:
+// import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 void main() {
   debugPrint('--- Ejercicio 02: flutter_secure_storage ---');
@@ -19,7 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -33,16 +35,36 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // TODO temporal: descomenta estas líneas como parte del PASO 1.
-  // static const _storage = FlutterSecureStorage();
-  // static const _key = 'demo_token';
   String? _storedValue;
 
-  @override
-  void initState() {
-    super.initState();
-    // TODO temporal: en el PASO 1 reemplaza este cuerpo por:
-    // _storage.read(key: _key).then((value) => setState(() => _storedValue = value));
+  // PASO 1: lee el valor guardado al iniciar
+  // Descomenta las siguientes líneas:
+  // static const _storage = FlutterSecureStorage();
+  // static const _key = 'demo_token';
+  //
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _load();
+  // }
+  //
+  // Future<void> _load() async {
+  //   final value = await _storage.read(key: _key);
+  //   if (mounted) setState(() => _storedValue = value);
+  // }
+
+  Future<void> _save() async {
+    // PASO 2: guarda un valor y vuelve a leerlo
+    // Descomenta las siguientes líneas:
+    // await _storage.write(key: _key, value: 'token-de-ejemplo-${DateTime.now().second}');
+    // await _load();
+  }
+
+  Future<void> _delete() async {
+    // PASO 3: borra el valor y vuelve a leerlo
+    // Descomenta las siguientes líneas:
+    // await _storage.delete(key: _key);
+    // await _load();
   }
 
   @override
@@ -59,14 +81,12 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
-                  // TODO temporal: en el PASO 2 reemplaza este onPressed por `_save`.
-                  onPressed: () {},
+                  onPressed: _save,
                   child: const Text('Guardar'),
                 ),
                 const SizedBox(width: 12),
                 ElevatedButton(
-                  // TODO temporal: en el PASO 3 reemplaza este onPressed por `_delete`.
-                  onPressed: () {},
+                  onPressed: _delete,
                   child: const Text('Borrar'),
                 ),
               ],
@@ -77,36 +97,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// ============================================
-// PASO 1: instancia de FlutterSecureStorage + leer al iniciar
-// ============================================
-// Descomenta `_storage` y `_key` arriba, dentro de _HomeScreenState, y
-// reemplaza el cuerpo de initState() (después de `super.initState();`) por:
-//
-// _storage.read(key: _key).then((value) => setState(() => _storedValue = value));
-
-// ============================================
-// PASO 2: guardar un valor
-// ============================================
-// Agrega este método dentro de _HomeScreenState:
-//
-// Future<void> _save() async {
-//   await _storage.write(key: _key, value: 'token-de-ejemplo-${DateTime.now().second}');
-//   final value = await _storage.read(key: _key);
-//   setState(() => _storedValue = value);
-// }
-//
-// Reemplaza el `onPressed: () {}` del botón "Guardar" por `_save`.
-
-// ============================================
-// PASO 3: borrar el valor
-// ============================================
-// Agrega este método dentro de _HomeScreenState:
-//
-// Future<void> _delete() async {
-//   await _storage.delete(key: _key);
-//   setState(() => _storedValue = null);
-// }
-//
-// Reemplaza el `onPressed: () {}` del botón "Borrar" por `_delete`.

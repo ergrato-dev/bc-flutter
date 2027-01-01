@@ -22,8 +22,16 @@ texto plano, queda expuesto en un dispositivo rooteado, un backup no cifrado, o 
 | Plataforma | Mecanismo |
 |---|---|
 | iOS/macOS | Keychain |
-| Android | Keystore (vía `EncryptedSharedPreferences`) |
+| Android | AES-GCM, con la clave protegida por el Keystore |
 | Web | Web Crypto API (menos robusto — evita guardar secretos de producción) |
+
+> 📌 Verás tutoriales con `AndroidOptions(encryptedSharedPreferences: true)`. Esa opción usaba una biblioteca de
+> Jetpack hoy obsoleta: la versión 10 del paquete la reemplazó por cifrado propio y la 11, la de este curso, eliminó
+> lo que estaba obsoleto. `FlutterSecureStorage()` sin opciones ya usa los cifrados recomendados.
+
+> ⚠️ **Copias de seguridad en Android.** Android copia los datos de la app a Google Drive, pero la clave del Keystore
+> no sale del teléfono: al restaurar en otro, los valores no se pueden descifrar. Agrega
+> `android:allowBackup="false"` en `<application>`, en `android/app/src/main/AndroidManifest.xml`.
 
 ### 2. API — igual de simple que SharedPreferences
 
@@ -61,21 +69,25 @@ Este provider no necesita override en `main()` — a diferencia de `sharedPrefer
 ```dart
 @riverpod
 class AuthNotifier extends _$AuthNotifier {
-  static const _tokenKey = 'auth_token';
-
   @override
   Future<String?> build() async {
     final storage = ref.watch(secureStorageProvider);
-    return storage.read(key: _tokenKey); // auto-login si ya había sesión
+    return storage.read(key: authTokenKey); // auto-login si ya había sesión
   }
 
   Future<void> login(String username, String password) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final token = await ref.read(authRepositoryProvider).login(username, password);
-      await ref.read(secureStorageProvider).write(key: _tokenKey, value: token);
-      return token;
+      final tokens = await ref.read(authRepositoryProvider).login(username, password);
+      await _save(tokens);
+      return tokens.access;
     });
+  }
+
+  Future<void> _save(AuthTokens tokens) async {
+    final storage = ref.read(secureStorageProvider);
+    await storage.write(key: authTokenKey, value: tokens.access);
+    await storage.write(key: refreshTokenKey, value: tokens.refresh);
   }
 }
 ```

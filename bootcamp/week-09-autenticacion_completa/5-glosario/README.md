@@ -2,6 +2,10 @@
 
 Términos técnicos clave introducidos esta semana, ordenados alfabéticamente.
 
+## Números
+
+**401 (Unauthorized)**: respuesta del servidor cuando no reconoce el token: venció o no es válido.
+
 ## A
 
 **AuthRepository**: contrato + implementación con Dio para el login — mismo patrón que
@@ -30,7 +34,7 @@ request (posiblemente modificado), `reject()` lo cancela antes de enviarlo.
 
 **Interceptor**: clase de Dio que intercepta cada request antes de enviarse (`onRequest`), cada
 respuesta al recibirse, o cada error al ocurrir — usada esta semana para agregar el header
-`Authorization` a cada request automáticamente.
+`Authorization` a las peticiones dirigidas al servidor que emitió el token.
 
 ## J
 
@@ -43,6 +47,11 @@ identidad del usuario y su validez, sin que el servidor tenga que guardar sesion
 request — el lugar correcto para agregar headers comunes a todas las llamadas.
 
 ## R
+
+**refreshToken**: token de larga duración que solo sirve para pedir un par nuevo cuando vence el de acceso.
+
+**Renovación de sesión**: ante un `401`, cambiar el `refreshToken` por tokens nuevos y repetir la petición, sin
+pedirle la contraseña al usuario.
 
 **redirect**: función de `GoRouter` que se evalúa antes de cada navegación — retorna una ruta
 nueva para redirigir, o `null` para dejar pasar la navegación original.

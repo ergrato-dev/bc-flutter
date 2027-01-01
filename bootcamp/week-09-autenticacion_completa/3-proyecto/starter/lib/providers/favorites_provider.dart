@@ -13,7 +13,7 @@ part 'favorites_provider.g.dart';
 // NOTA PARA EL APRENDIZ:
 // Este archivo ya está completo (semana 8) — no necesitas modificarlo. Tu
 // trabajo esta semana está en lib/providers/auth_provider.dart y
-// lib/providers/dio_provider.dart.
+// lib/services/auth_interceptor.dart.
 @riverpod
 class FavoritesNotifier extends _$FavoritesNotifier {
   static const _prefsKey = 'favorite_ids';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -14,7 +14,7 @@ import '../providers/auth_provider.dart';
 //
 // NOTA PARA EL APRENDIZ:
 // Este archivo ya está completo — no necesitas modificarlo. El trabajo de
-// esta semana está en auth_provider.dart y dio_provider.dart, no aquí.
+// esta semana está en auth_provider.dart y auth_interceptor.dart, no aquí.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 

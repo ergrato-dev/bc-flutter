@@ -6,10 +6,14 @@
 /// el request en sí.
 library;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
-import 'package:dio/dio.dart';
+import 'package:material_ui/material_ui.dart';
+// PASO 1: importa FormBuilder y los validadores
+// Descomenta las siguientes líneas:
+// import 'package:flutter_form_builder/flutter_form_builder.dart';
+// import 'package:form_builder_validators/form_builder_validators.dart';
+// PASO 2: importa Dio
+// Descomenta la siguiente línea:
+// import 'package:dio/dio.dart';
 
 void main() {
   debugPrint('--- Ejercicio 01: Login con JWT ---');
@@ -23,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ejercicio 01',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
       home: const HomeScreen(),
     );
   }
@@ -37,69 +41,76 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // TODO temporal: descomenta esta línea como parte del PASO 1.
+  // PASO 1: la clave da acceso al estado del formulario
+  // Descomenta la siguiente línea:
   // final _formKey = GlobalKey<FormBuilderState>();
-  String _result = '';
+  // PASO 3: resultado del login
+  // Descomenta la siguiente línea:
+  // String _result = '';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 01')),
-      // TODO temporal: en el PASO 1 reemplaza este Placeholder por el
-      // FormBuilder — ver instrucciones abajo.
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Placeholder(fallbackHeight: 120),
-            const SizedBox(height: 16),
-            Text(_result),
-          ],
-        ),
-      ),
+      // PASO 1: formulario con usuario y contraseña
+      body: const Placeholder(), // Quita esta línea en el PASO 1
+      // Descomenta las siguientes líneas; deja comentado el bloque del PASO 3:
+      // body: Padding(
+      //   padding: const EdgeInsets.all(16),
+      //   child: FormBuilder(
+      //     key: _formKey,
+      //     child: Column(
+      //       children: [
+      //         FormBuilderTextField(
+      //           name: 'username',
+      //           decoration: const InputDecoration(labelText: 'Usuario'),
+      //           validator: FormBuilderValidators.required(errorText: 'El usuario es obligatorio'),
+      //         ),
+      //         FormBuilderTextField(
+      //           name: 'password',
+      //           decoration: const InputDecoration(labelText: 'Contraseña'),
+      //           obscureText: true,
+      //           validator: FormBuilderValidators.required(errorText: 'La contraseña es obligatoria'),
+      //         ),
+      // PASO 3: envía el formulario y muestra el resultado
+      //         const SizedBox(height: 24),
+      //         ElevatedButton(
+      //           onPressed: () async {
+      //             if (!_formKey.currentState!.saveAndValidate()) return;
+      //             final values = _formKey.currentState!.value;
+      //             String result;
+      //             try {
+      //               final token = await login(values['username'] as String, values['password'] as String);
+      //               result = 'Token recibido (${token.length} caracteres)';
+      //             } catch (e) {
+      //               result = '$e';
+      //             }
+      //             if (mounted) setState(() => _result = result);
+      //           },
+      //           child: const Text('Iniciar sesión'),
+      //         ),
+      //         const SizedBox(height: 16),
+      //         Text(_result),
+      // PASO 1 (final): cierra el formulario
+      //       ],
+      //     ),
+      //   ),
+      // ),
     );
   }
 }
 
 // ============================================
-// PASO 1: FormBuilder con usuario y contraseña
-// ============================================
-// 1. Descomenta el `GlobalKey<FormBuilderState>` arriba, dentro de
-//    _HomeScreenState.
-// 2. Reemplaza el `Placeholder` del body por:
-//
-// FormBuilder(
-//   key: _formKey,
-//   child: Column(
-//     mainAxisSize: MainAxisSize.min,
-//     children: [
-//       FormBuilderTextField(
-//         name: 'username',
-//         decoration: const InputDecoration(labelText: 'Usuario'),
-//         validator: FormBuilderValidators.required(errorText: 'El usuario es obligatorio'),
-//       ),
-//       FormBuilderTextField(
-//         name: 'password',
-//         decoration: const InputDecoration(labelText: 'Contraseña'),
-//         obscureText: true,
-//         validator: FormBuilderValidators.required(errorText: 'La contraseña es obligatoria'),
-//       ),
-//     ],
-//   ),
-// ),
-
-// ============================================
 // PASO 2: POST de login con Dio
 // ============================================
-// Agrega esta función fuera de cualquier clase (nivel de archivo):
-//
+// Descomenta las siguientes líneas:
 // Future<String> login(String username, String password) async {
 //   try {
-//     final response = await Dio(BaseOptions(baseUrl: 'https://dummyjson.com')).post(
-//       '/auth/login',
+//     final response = await Dio().post<Map<String, dynamic>>(
+//       'https://dummyjson.com/auth/login',
 //       data: {'username': username, 'password': password},
 //     );
-//     return response.data['accessToken'] as String;
+//     return response.data!['accessToken'] as String;
 //   } on DioException catch (e) {
 //     if (e.response?.statusCode == 400) {
 //       throw Exception('Usuario o contraseña incorrectos');
@@ -107,24 +118,3 @@ class _HomeScreenState extends State<HomeScreen> {
 //     throw Exception('No se pudo iniciar sesión');
 //   }
 // }
-
-// ============================================
-// PASO 3: conectar el botón y mostrar el resultado
-// ============================================
-// Agrega este botón como último hijo del Column del PASO 1:
-//
-// const SizedBox(height: 24),
-// ElevatedButton(
-//   onPressed: () async {
-//     if (_formKey.currentState!.saveAndValidate()) {
-//       final values = _formKey.currentState!.value;
-//       try {
-//         final token = await login(values['username'] as String, values['password'] as String);
-//         setState(() => _result = 'Token recibido: ${token.substring(0, 20)}...');
-//       } catch (e) {
-//         setState(() => _result = '$e');
-//       }
-//     }
-//   },
-//   child: const Text('Iniciar sesión'),
-// ),

@@ -14,7 +14,7 @@ import '../models/item.dart';
 // NOTA PARA EL APRENDIZ:
 // Este archivo ya está completo (semanas 6-8) — no necesitas modificarlo. Tu
 // trabajo esta semana está en lib/providers/auth_provider.dart y
-// lib/providers/dio_provider.dart.
+// lib/services/auth_interceptor.dart.
 abstract class ItemsRepository {
   Future<List<Item>> fetchItems();
   Future<void> createItem(Item item);

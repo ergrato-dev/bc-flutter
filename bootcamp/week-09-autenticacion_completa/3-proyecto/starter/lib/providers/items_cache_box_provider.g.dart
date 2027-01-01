@@ -16,15 +16,15 @@ final class ItemsCacheBoxProvider
     extends $FunctionalProvider<Box<dynamic>, Box<dynamic>, Box<dynamic>>
     with $Provider<Box<dynamic>> {
   ItemsCacheBoxProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'itemsCacheBoxProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'itemsCacheBoxProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$itemsCacheBoxHash();
@@ -48,4 +48,4 @@ final class ItemsCacheBoxProvider
   }
 }
 
-String _$itemsCacheBoxHash() => r'01e6eac86ca360b70b78d41c15d5ef2edef625f3';
+String _$itemsCacheBoxHash() => r'eea8641efb91c8261d071b768d20e5fce3df2e78';

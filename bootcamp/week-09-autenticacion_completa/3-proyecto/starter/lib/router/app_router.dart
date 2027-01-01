@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -11,6 +11,7 @@ import '../screens/create_item_screen.dart';
 import '../screens/detail_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
+import '../widgets/session_tile.dart';
 
 part 'app_router.g.dart';
 
@@ -20,14 +21,15 @@ part 'app_router.g.dart';
 //
 // NOTA PARA EL APRENDIZ:
 // Este archivo ya está completo — no necesitas modificarlo. Desde esta
-// semana, appRouter es un provider (no una constante): ref.watch(authProvider)
+// semana, appRouter es un provider (no una constante): ref.watch()
 // hace que se reconstruya completo en cada login/logout, con el redirect ya
 // actualizado (ver teoría 05).
 int _indexForLocation(String location) => location.startsWith('/about') ? 1 : 0;
 
 @riverpod
 GoRouter appRouter(Ref ref) {
-  final isLoggedIn = ref.watch(authProvider).value != null;
+  // select: el router se reconstruye solo si cambia "hay sesión", no con cada loading o error del login.
+  final isLoggedIn = ref.watch(authProvider.select((auth) => auth.value != null));
 
   return GoRouter(
     initialLocation: isLoggedIn ? '/' : '/login',
@@ -96,7 +98,7 @@ GoRouter appRouter(Ref ref) {
             path: '/about',
             builder: (context, state) => Scaffold(
               appBar: AppBar(title: const Text('Acerca de')),
-              body: const AboutScreen(),
+              body: const Column(children: [Expanded(child: AboutScreen()), SessionTile()]),
             ),
           ),
         ],
