@@ -64,14 +64,23 @@ archivo que las use — verás el resultado en el archivo 2 de esta semana.
 ### 4. ProviderScope: el nuevo punto de entrada
 
 ```dart
-void main() {
-  runApp(const ProviderScope(child: MyApp()));
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const ProviderScope(child: MaterialApp(home: HomeScreen()));
+  }
 }
 ```
 
 `ProviderScope` reemplaza al `ChangeNotifierProvider`/`MultiProvider` de semana 4 — es un solo
 widget en la raíz que almacena **todos** los providers de la app, sin importar cuántos declares.
 A diferencia de Provider, no necesitas envolver cada notifier individualmente.
+
+> 💡 En la documentación de Riverpod lo verás en `runApp(const ProviderScope(child: MyApp()))`. También es
+> válido. Este curso lo pone dentro de `MyApp`, como en la semana 4, para que un test que monte
+> `const MyApp()` ya lo incluya.
 
 ## ⚠️ Errores Comunes
 

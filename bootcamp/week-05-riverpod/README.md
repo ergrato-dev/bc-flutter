@@ -1,9 +1,9 @@
 # Semana 05 — Riverpod
 
-> **Fase 2 — Estado y Datos** | Semana 5 de 19 | ⏱️ 16 horas
+> **Fase 2 — Estado y Datos** | Semana 5 de 21 | ⏱️ 16 horas
 
 Riverpod se convierte en el **estándar de gestión de estado del resto del bootcamp** — desde
-aquí hasta semana 19 (con Bloc/Cubit sumándose, no reemplazando, en semana 10).
+aquí hasta semana 21 (con Bloc/Cubit sumándose, no reemplazando, en semana 10).
 
 ## 🎯 Objetivos de aprendizaje
 

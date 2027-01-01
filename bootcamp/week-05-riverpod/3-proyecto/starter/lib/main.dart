@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'router/app_router.dart';
@@ -13,11 +13,7 @@ import 'router/app_router.dart';
 // y adaptar lib/models/item.dart y lib/providers/items_provider.dart a tu
 // dominio.
 void main() {
-  // A diferencia de ChangeNotifierProvider en semana 4, ProviderScope SÍ
-  // puede quedarse en runApp() — es la convención oficial de Riverpod. La
-  // diferencia: en los tests, en vez de pumpWidget(const MyApp()), se
-  // envuelve explícitamente con ProviderScope (ver test/widget_test.dart).
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -25,10 +21,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Domain Riverpod App',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      routerConfig: appRouter,
+    // ProviderScope vive DENTRO de MyApp, igual que ChangeNotifierProvider en semana 4: así un test
+    // que monte `const MyApp()` también lo incluye. En la documentación de Riverpod lo verás en
+    // runApp(): también es válido, pero cada test tendría que agregarlo.
+    return ProviderScope(
+      child: MaterialApp.router(
+        title: 'Domain Riverpod App',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        routerConfig: appRouter,
+      ),
     );
   }
 }

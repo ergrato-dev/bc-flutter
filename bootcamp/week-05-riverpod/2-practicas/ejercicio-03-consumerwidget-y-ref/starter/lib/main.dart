@@ -5,17 +5,17 @@
 /// principales ventajas de Riverpod sobre Provider (semana 4).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+// PASO 1: activa la generación de código (main.g.dart)
+// Descomenta las siguientes líneas:
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// TODO temporal: descomenta esta línea como parte del PASO 1 — build_runner
-// no genera main.g.dart mientras no exista ningún @riverpod en este archivo.
 // part 'main.g.dart';
 
 void main() {
   debugPrint('--- Ejercicio 03: ConsumerWidget, ref y Composición ---');
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -23,10 +23,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ejercicio 03',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const HomeScreen(),
+    return ProviderScope(
+      child: MaterialApp(
+        title: 'Ejercicio 03',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        home: const HomeScreen(),
+      ),
     );
   }
 }
@@ -38,9 +40,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ejercicio 03')),
-      // TODO temporal: en el PASO 3 reemplaza este Placeholder por
-      // const Center(child: HomeContent())
-      body: const Center(child: Placeholder()),
+      // PASO 3: consume los providers
+      body: const Placeholder(), // Quita esta línea en el PASO 3
+      // Descomenta la siguiente línea:
+      // body: const Center(child: HomeContent()),
     );
   }
 }
@@ -48,8 +51,7 @@ class HomeScreen extends StatelessWidget {
 // ============================================
 // PASO 1: CartNotifier
 // ============================================
-// Descomenta `part 'main.g.dart';` arriba (junto a los imports) Y las
-// siguientes líneas, luego corre build_runner:
+// Descomenta las siguientes líneas y corre build_runner:
 // @riverpod
 // class CartNotifier extends _$CartNotifier {
 //   @override

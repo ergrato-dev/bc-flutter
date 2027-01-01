@@ -48,6 +48,7 @@ el estándar de estado del resto del bootcamp.
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -69,7 +70,8 @@ docker compose run --rm flutter flutter test
 1. App funcional en emulador/simulador iOS y/o Android: lista con spinner de carga inicial,
    buscador, favoritos y detalle, todo sobre tu dominio
 2. Código adaptado a tu dominio (modelo, provider de datos, pantallas)
-3. `flutter analyze` sin errores y `flutter test` pasando
+3. `flutter analyze` sin errores y `flutter test` pasando (los tests de `test/` fallan hasta que completes
+   los TODOs; no los modifiques)
 4. README actualizado con descripción de tu implementación
 
 ## 📊 Criterios de Evaluación

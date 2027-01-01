@@ -4,17 +4,17 @@
 /// APIs REST reales con Dio.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+// PASO 1: activa la generación de código (main.g.dart)
+// Descomenta las siguientes líneas:
+// import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// TODO temporal: descomenta esta línea como parte del PASO 1 — build_runner
-// no genera main.g.dart mientras no exista ningún @riverpod en este archivo.
 // part 'main.g.dart';
 
 void main() {
   debugPrint('--- Ejercicio 02: AsyncNotifier y AsyncValue ---');
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -22,10 +22,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ejercicio 02',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2), useMaterial3: true),
-      home: const HomeScreen(),
+    return ProviderScope(
+      child: MaterialApp(
+        title: 'Ejercicio 02',
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0175C2)),
+        home: const HomeScreen(),
+      ),
     );
   }
 }
@@ -38,11 +40,19 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Ejercicio 02'),
-        // TODO temporal: en el PASO 3 agrega un botón en `actions:` que
-        // llame ref.read(itemsProvider.notifier).addItem('Nuevo elemento')
+        // PASO 3: agrega un elemento a la lista ya cargada
+        // Descomenta las siguientes líneas:
+        // actions: [
+        //   IconButton(
+        //     icon: const Icon(Icons.add),
+        //     onPressed: () => ref.read(itemsProvider.notifier).addItem('Nuevo elemento'),
+        //   ),
+        // ],
       ),
-      // TODO temporal: en el PASO 1 y PASO 2 reemplaza este Placeholder.
-      body: const Center(child: Placeholder()),
+      // PASO 2: muestra la lista
+      body: const Placeholder(), // Quita esta línea en el PASO 2
+      // Descomenta la siguiente línea:
+      // body: const ItemsList(),
     );
   }
 }
@@ -50,8 +60,7 @@ class HomeScreen extends ConsumerWidget {
 // ============================================
 // PASO 1: Provider asíncrono
 // ============================================
-// Descomenta `part 'main.g.dart';` arriba (junto a los imports) Y las
-// siguientes líneas, luego corre build_runner:
+// Descomenta las siguientes líneas y corre build_runner:
 // @riverpod
 // class ItemsNotifier extends _$ItemsNotifier {
 //   @override
@@ -60,21 +69,18 @@ class HomeScreen extends ConsumerWidget {
 //     return ['Elemento 1', 'Elemento 2', 'Elemento 3'];
 //   }
 //
-//   // PASO 3: descomenta este método junto con el resto del PASO 3 abajo
-//   // Future<void> addItem(String name) async {
-//   //   final current = await future;
-//   //   state = AsyncData([...current, name]);
-//   // }
+//   Future<void> addItem(String name) async {
+//     final current = await future;
+//     state = AsyncData([...current, name]);
+//   }
 // }
 
 // ============================================
 // PASO 2: Manejar AsyncValue con .when()
 // ============================================
-// Descomenta las siguientes líneas y reemplaza el `body:` de HomeScreen por
-// `body: const _ItemsList()`:
-//
-// class _ItemsList extends ConsumerWidget {
-//   const _ItemsList();
+// Descomenta las siguientes líneas y el `body:` de HomeScreen:
+// class ItemsList extends ConsumerWidget {
+//   const ItemsList({super.key});
 //
 //   @override
 //   Widget build(BuildContext context, WidgetRef ref) {
@@ -89,14 +95,3 @@ class HomeScreen extends ConsumerWidget {
 //     );
 //   }
 // }
-
-// ============================================
-// PASO 3: Mutar estado async — agregar un elemento
-// ============================================
-// 1. Descomenta el método `addItem` dentro de ItemsNotifier (arriba, PASO 1)
-// 2. Descomenta el botón de abajo y agrégalo a `actions:` del AppBar en HomeScreen:
-//
-// IconButton(
-//   icon: const Icon(Icons.add),
-//   onPressed: () => ref.read(itemsProvider.notifier).addItem('Nuevo elemento'),
-// ),

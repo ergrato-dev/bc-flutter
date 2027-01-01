@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/item.dart';
-import '../providers/favorites_provider.dart';
 import '../providers/items_provider.dart';
 
 // ============================================
@@ -54,6 +53,7 @@ class _DetailContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // TODO: importa '../providers/favorites_provider.dart'.
     // TODO: lee `isFavorite` desde `ref.watch(favoritesProvider)`
     // usando `item.id`, y agrega un IconButton en `actions:` del AppBar
     // que llame `ref.read(favoritesProvider.notifier).toggle(item.id)`

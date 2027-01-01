@@ -15,15 +15,15 @@ final itemsProvider = ItemsNotifierProvider._();
 final class ItemsNotifierProvider
     extends $AsyncNotifierProvider<ItemsNotifier, List<Item>> {
   ItemsNotifierProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'itemsProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'itemsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$itemsNotifierHash();
@@ -41,11 +41,14 @@ abstract class _$ItemsNotifier extends $AsyncNotifier<List<Item>> {
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<Item>>, List<Item>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AsyncValue<List<Item>>, List<Item>>,
-        AsyncValue<List<Item>>,
-        Object?,
-        Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Item>>, List<Item>>,
+              AsyncValue<List<Item>>,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }

@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../providers/items_provider.dart';
-import '../widgets/item_card.dart';
 
 // ============================================
 // SCREEN: HomeScreen (tab "Lista")
@@ -24,7 +22,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchController = TextEditingController();
-  String _query = '';
+  // TODO: declara aquí `String _query = '';`, el texto que escribe el usuario.
 
   @override
   void dispose() {
@@ -43,7 +41,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: TextField(
             controller: _searchController,
             decoration: const InputDecoration(labelText: 'Buscar', prefixIcon: Icon(Icons.search)),
-            onChanged: (value) => setState(() => _query = value),
+            // TODO: guarda `value` en `_query` con setState.
+            onChanged: (value) {},
           ),
         ),
         Expanded(
@@ -51,6 +50,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, stackTrace) => Center(child: Text('Error: $error')),
             data: (items) {
+              // TODO: importa 'package:go_router/go_router.dart' y '../widgets/item_card.dart'.
               // TODO: filtra `items` según `_query` (case-insensitive, por
               // `item.name`) en una variable `filteredItems`.
               // TODO: si `filteredItems` está vacío, muestra un mensaje en

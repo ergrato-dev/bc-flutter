@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -37,7 +38,8 @@ String greeting(Ref ref) {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar `part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye el `import` de
+`riverpod_annotation` y `part 'main.g.dart';`, arriba del archivo). Regenera con build_runner.
 
 ✅ **Verifica**: la app compila y corre, aunque todavía no se ve nada nuevo en pantalla.
 
@@ -84,8 +86,8 @@ class HomeContent extends ConsumerWidget {
 }
 ```
 
-**Descomenta la sección `PASO 3`** y reemplaza el `body:` de `HomeScreen` por
-`body: const Center(child: HomeContent())`. Regenera con build_runner.
+**Resuelve las dos partes del `PASO 3`**: la clase `HomeContent` y el `body` de `HomeScreen`, donde
+además borras la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: debe verse el saludo, el contador en 0, y al tocar "Sumar" el número aumenta.
 

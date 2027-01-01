@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -37,7 +38,8 @@ class ItemsNotifier extends _$ItemsNotifier {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar `part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye el `import` de
+`riverpod_annotation` y `part 'main.g.dart';`, arriba del archivo). Regenera con build_runner.
 
 ---
 
@@ -54,7 +56,8 @@ itemsAsync.when(
 )
 ```
 
-**Descomenta la sección `PASO 2`.** Regenera con build_runner.
+**Resuelve las dos partes del `PASO 2`**: la clase `ItemsList` y el `body` de `HomeScreen`, donde además
+borras la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: durante ~800ms debe verse un spinner, luego la lista de 3 elementos.
 
@@ -69,8 +72,8 @@ Future<void> addItem(String name) async {
 }
 ```
 
-**Descomenta la sección `PASO 3`** (el método en `ItemsNotifier` y el botón que lo llama).
-Regenera con build_runner.
+El método ya venía en `ItemsNotifier` desde el paso 1. **Descomenta el `PASO 3`**: el botón del `AppBar`
+que lo llama.
 
 ✅ **Verifica**: al tocar "Agregar elemento", la lista debe crecer sin volver a mostrar el
 spinner (la carga inicial ya terminó).

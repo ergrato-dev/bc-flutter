@@ -17,6 +17,7 @@
 
 ```bash
 cd starter
+flutter create . --platforms=android,ios   # solo la primera vez: genera android/ e ios/
 flutter pub get
 dart run build_runner build
 flutter run
@@ -36,7 +37,8 @@ class CartNotifier extends _$CartNotifier {
 }
 ```
 
-**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye descomentar `part 'main.g.dart';` junto a los imports). Regenera con build_runner.
+**Abre `starter/lib/main.dart`** y descomenta la sección `PASO 1` (incluye el `import` de
+`riverpod_annotation` y `part 'main.g.dart';`, arriba del archivo). Regenera con build_runner.
 
 ---
 
@@ -69,9 +71,8 @@ ref.listen(cartItemCountProvider, (previous, next) {
 });
 ```
 
-**Descomenta la sección `PASO 3`** (incluye el `ref.listen` dentro de `build()` de
-`HomeContent`, y reemplaza el `body:` de `HomeScreen` por `body: const Center(child: HomeContent())`).
-Regenera con build_runner.
+**Resuelve las dos partes del `PASO 3`**: la clase `HomeContent`, con el `ref.listen` dentro de
+`build()`, y el `body` de `HomeScreen`, donde además borras la línea marcada con `Quita esta línea`.
 
 ✅ **Verifica**: agrega productos uno por uno. Al llegar exactamente al tercero, debe aparecer
 un `SnackBar` — ni antes ni en los siguientes.
