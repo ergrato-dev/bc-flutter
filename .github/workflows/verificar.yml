@@ -3,29 +3,62 @@ name: Verificar contenido
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # A mano: todas las semanas migradas
 
 # Principio de mínimo privilegio: solo lectura
 permissions:
   contents: read
 
 jobs:
-  verificar:
+  normas:
     runs-on: ubuntu-24.04
+    outputs:
+      weeks: ${{ steps.weeks.outputs.weeks }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Enlaces, SVG y normas
+        run: ./scripts/verificar-enlaces.sh
+
+      # Solo las semanas con cambios que no sean Markdown. Todas si cambia lo que comparten, si se lanza
+      # a mano o si no se conoce el commit anterior (push forzado).
+      - name: Elegir semanas
+        id: weeks
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          migrated=$(grep -oE '^week-[0-9]{2}' scripts/semanas-migradas.txt || true)
+          shared='^(Dockerfile|docker-compose\.yml|scripts/(compilar-starters\.sh|revisar_dependencias\.py)|\.github/workflows/verificar\.yml)$'
+          if [[ -n "$BEFORE" ]] && changed=$(git diff --name-only --no-renames "$BEFORE" HEAD) &&
+            ! grep -qE "$shared" <<<"$changed"; then
+            touched=$(grep -v '\.md$' <<<"$changed" | grep -oE '^bootcamp/week-[0-9]{2}' | cut -d/ -f2 | sort -u || true)
+            migrated=$(grep -xF "${touched:-ninguna}" <<<"$migrated" || true)
+          fi
+          echo "weeks=$(jq -Rnc '[inputs | select(. != "")]' <<<"$migrated")" | tee -a "$GITHUB_OUTPUT"
+
+  semana:
+    needs: normas
+    if: needs.normas.outputs.weeks != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        week: ${{ fromJSON(needs.normas.outputs.weeks) }}
+    name: ${{ matrix.week }}
+    env:
+      WEEK: ${{ matrix.week }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Enlaces, SVG y normas
-        run: ./scripts/verificar-enlaces.sh
+      - name: Versiones de dependencias
+        run: python3 -I scripts/revisar_dependencias.py "$WEEK"
 
       # Las soluciones viven en el repo privado del instructor: aquí solo se prueban los starters.
-      - name: Prácticas y starters de las semanas migradas
-        run: |
-          for week in $(grep -oE '^week-[0-9]{2}' scripts/semanas-migradas.txt || true); do
-            echo "::group::$week"
-            python3 -I scripts/revisar_dependencias.py "$week"
-            ./scripts/compilar-starters.sh "$week"
-            echo "::endgroup::"
-          done
+      - name: Prácticas y starter del proyecto
+        run: ./scripts/compilar-starters.sh "$WEEK"
