@@ -1,0 +1,54 @@
+{
+  "@@locale": "es",
+  "appTitle": "Mi Dominio",
+  "homeTitle": "Mi Dominio",
+  "navList": "Lista",
+  "navAbout": "Acerca de",
+  "aboutBody": "Acerca de mi dominio — reemplaza este texto por una descripción breve de tu dominio asignado.",
+  "favoritesCount": "{count, plural, =0{Sin favoritos} =1{1 favorito} other{{count} favoritos}}",
+  "@favoritesCount": {
+    "description": "Lo que oye el lector de pantalla en el contador de favoritos",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFavorite": "Agregar a favoritos",
+  "removeFavorite": "Quitar de favoritos",
+  "logout": "Cerrar sesión",
+  "search": "Buscar",
+  "noResults": "No se encontraron elementos",
+  "loading": "Cargando",
+  "loadError": "No se pudo cargar la lista. Revisa tu conexión.",
+  "retry": "Reintentar",
+  "detailTitle": "Detalle",
+  "notFound": "Elemento no encontrado",
+  "loginTitle": "Iniciar sesión",
+  "loginHint": "Usa las credenciales de prueba: emilys / emilyspass",
+  "loginError": "No se pudo iniciar sesión. Revisa tus datos y tu conexión.",
+  "username": "Usuario",
+  "usernameRequired": "El usuario es obligatorio",
+  "password": "Contraseña",
+  "passwordRequired": "La contraseña es obligatoria",
+  "createItem": "Nuevo elemento",
+  "create": "Crear",
+  "itemCreated": "Elemento creado con éxito",
+  "createError": "No se pudo crear. Inténtalo de nuevo.",
+  "takePhoto": "Tomar foto",
+  "pickPhoto": "Elegir de la galería",
+  "name": "Nombre",
+  "nameRequired": "El nombre es obligatorio",
+  "description": "Descripción",
+  "descriptionRequired": "La descripción es obligatoria",
+  "minLength": "Mínimo {count} caracteres",
+  "@minLength": {
+    "description": "Error de un texto demasiado corto",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "similarItems": "Elementos parecidos"
+}

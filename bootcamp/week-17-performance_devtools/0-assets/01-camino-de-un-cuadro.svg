@@ -1,0 +1,24 @@
+<svg width="800" height="330" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg">
+  <title>El camino de un cuadro: 16,6 ms a 60 Hz, 8,3 ms a 120 Hz</title>
+  <desc>El hilo de la interfaz ejecuta build, layout y paint; el hilo de raster convierte el resultado en píxeles con Impeller. Cada hilo tiene el presupuesto completo.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker></defs>
+  <rect width="800" height="330" fill="#0d1117"/>
+  <text x="400" y="38" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">El camino de un cuadro: 16,6 ms a 60 Hz, 8,3 ms a 120 Hz</text>
+  <rect x="40" y="70" width="440" height="150" rx="8" fill="#161b22" stroke="#54C5F8" stroke-width="2"/>
+  <text x="260" y="98" fill="#54C5F8" font-size="15" font-weight="bold" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Hilo de la interfaz (tu código Dart)</text>
+  <rect x="65" y="120" width="120" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="125" y="150" fill="#ffffff" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">build</text>
+  <rect x="200" y="120" width="120" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="260" y="150" fill="#ffffff" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">layout</text>
+  <rect x="335" y="120" width="120" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="395" y="150" fill="#ffffff" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">paint</text>
+  <text x="260" y="200" fill="#8b949e" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">También corren aquí tus cálculos y el JSON</text>
+  <line x1="485" y1="145" x2="525" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="530" y="70" width="230" height="150" rx="8" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+  <text x="645" y="98" fill="#d29922" font-size="15" font-weight="bold" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Hilo de raster</text>
+  <rect x="570" y="120" width="150" height="50" rx="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="645" y="150" fill="#ffffff" font-size="13" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Impeller → GPU</text>
+  <text x="645" y="200" fill="#8b949e" font-size="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Sombras, recortes, imágenes</text>
+  <text x="400" y="258" fill="#ffffff" font-size="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Si cualquiera de los dos pasa del presupuesto, el cuadro llega tarde y se ve un salto (jank).</text>
+  <text x="400" y="290" fill="#8b949e" font-size="13" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">Cálculo largo en Dart: barra de interfaz alta. Demasiado que pintar: barra de raster alta.</text>
+</svg>

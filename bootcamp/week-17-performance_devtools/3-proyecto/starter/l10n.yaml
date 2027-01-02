@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: app_es.arb
+output-localization-file: app_localizations.dart
+# El primer idioma es el que se usa cuando el del teléfono no está traducido.
+preferred-supported-locales: [es]
+# AppLocalizations.of(context) no devuelve null: evita un "!" en cada texto.
+nullable-getter: false

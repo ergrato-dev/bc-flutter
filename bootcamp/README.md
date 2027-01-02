@@ -37,7 +37,7 @@
 | [14](week-14-push_notifications/README.md) | [Push Notifications](week-14-push_notifications/README.md) | ✅ |
 | [15](week-15-testing/README.md) | [Testing](week-15-testing/README.md) | ✅ |
 | [16](week-16-adaptativo_accesibilidad_i18n/README.md) | [Interfaz Adaptativa, Accesibilidad e i18n](week-16-adaptativo_accesibilidad_i18n/README.md) | ✅ |
-| 17 | Performance y DevTools | 🚧 |
+| [17](week-17-performance_devtools/README.md) | [Performance y DevTools](week-17-performance_devtools/README.md) | ✅ |
 | 18 | Seguridad Móvil y Reporte de Fallos | 🚧 |
 
 ### Fase 4 — Producción (S19-21, 48 h)
