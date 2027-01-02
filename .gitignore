@@ -149,6 +149,9 @@ _exports/
 # =============================================================================
 
 coverage/
+
+# Traducciones generadas por gen-l10n en cada `flutter pub get`
+**/lib/l10n/app_localizations*.dart
 .test_coverage.dart
 integration_test/.driver_temp/
 

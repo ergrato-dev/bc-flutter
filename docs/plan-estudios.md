@@ -27,21 +27,20 @@
 | 08 | `week-08-persistencia_local` | SharedPreferences, Hive (`hive_ce`), sqflite | Riverpod |
 | 09 | `week-09-autenticacion_completa` | Firebase Auth / JWT, flutter_secure_storage | Riverpod |
 | 10 | `week-10-clean_architecture_y_bloc` | Clean Architecture en Flutter, Bloc/Cubit | **Bloc/Cubit** (introducido) |
-| 11 | `week-11-animaciones_basicas` | Implicit animations, AnimatedContainer, Hero | Riverpod |
-| 12 | `week-12-animaciones_avanzadas` | Explicit animations, AnimationController, CustomPainter | Riverpod |
-| 13 | `week-13-apis_nativas_platform_channels` | Cámara, ubicación, permisos, platform channels | Riverpod |
-| 14 | `week-14-push_notifications` | Firebase Cloud Messaging, notificaciones locales | Riverpod |
-| 15 | `week-15-testing` | Unit/widget tests, integration_test, golden tests, mocktail | Riverpod |
-| 16 | `week-16-adaptativo_accesibilidad_i18n` | Pantallas grandes, `LayoutBuilder`, `Semantics`, contraste y escala de texto, `gen-l10n` | Riverpod |
-| 17 | `week-17-performance_devtools` | Flutter DevTools, rebuilds, const, profiling, `Isolate.run`, Impeller | Riverpod |
-| 18 | `week-18-seguridad_y_reporte_de_fallos` | OWASP MASVS, secretos en el cliente, ofuscación y símbolos, errores globales, reporte de fallos sin datos personales | Riverpod |
-| 19 | `week-19-build_release_publicacion` | APK/AAB/IPA, firma, flavors, Play Store + App Store | Riverpod |
-| 20 | `week-20-cicd` | GitHub Actions, Fastlane, OTA con Shorebird | Riverpod |
+| 11 | `week-11-animaciones_basicas` | Implicit animations, AnimatedContainer, Hero | Bloc/Cubit en el proyecto |
+| 12 | `week-12-animaciones_avanzadas` | Explicit animations, AnimationController, CustomPainter | Bloc/Cubit en el proyecto |
+| 13 | `week-13-apis_nativas_platform_channels` | Cámara, ubicación, permisos, platform channels | Bloc/Cubit en el proyecto |
+| 14 | `week-14-push_notifications` | Firebase Cloud Messaging, notificaciones locales | Bloc/Cubit en el proyecto |
+| 15 | `week-15-testing` | Unit/widget tests, integration_test, golden tests, mocktail | Bloc/Cubit en el proyecto |
+| 16 | `week-16-adaptativo_accesibilidad_i18n` | Pantallas grandes, `LayoutBuilder`, `Semantics`, contraste y escala de texto, `gen-l10n` | Bloc/Cubit en el proyecto |
+| 17 | `week-17-performance_devtools` | Flutter DevTools, rebuilds, const, profiling, `Isolate.run`, Impeller | Bloc/Cubit en el proyecto |
+| 18 | `week-18-seguridad_y_reporte_de_fallos` | OWASP MASVS, secretos en el cliente, ofuscación y símbolos, errores globales, reporte de fallos sin datos personales | Bloc/Cubit en el proyecto |
+| 19 | `week-19-build_release_publicacion` | APK/AAB/IPA, firma, flavors, Play Store + App Store | Bloc/Cubit en el proyecto |
+| 20 | `week-20-cicd` | GitHub Actions, Fastlane, OTA con Shorebird | Bloc/Cubit en el proyecto |
 | 21 | `week-21-proyecto_final` | Consolidación del proyecto de dominio único (sin `1-teoria/2-practicas`) | A elección del estudiante |
 
-> A partir de semana 5, todo ejemplo nuevo usa **Riverpod** salvo que la semana lo indique
-> explícitamente distinto (semana 10 introduce Bloc como alternativa dentro de Clean
-> Architecture, no como reemplazo).
+> A partir de la semana 5, los ejemplos usan **Riverpod**. El proyecto que se construye desde la semana 10 (Clean
+> Architecture) usa **Bloc/Cubit**, y las semanas 11 a 20 continúan ese mismo proyecto.
 
 ## Progresión arquitectónica de estado
 

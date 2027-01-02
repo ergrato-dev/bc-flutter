@@ -36,7 +36,7 @@
 | [13](week-13-apis_nativas_platform_channels/README.md) | [APIs Nativas y Platform Channels](week-13-apis_nativas_platform_channels/README.md) | ✅ |
 | [14](week-14-push_notifications/README.md) | [Push Notifications](week-14-push_notifications/README.md) | ✅ |
 | [15](week-15-testing/README.md) | [Testing](week-15-testing/README.md) | ✅ |
-| 16 | Interfaz Adaptativa, Accesibilidad e i18n | 🚧 |
+| [16](week-16-adaptativo_accesibilidad_i18n/README.md) | [Interfaz Adaptativa, Accesibilidad e i18n](week-16-adaptativo_accesibilidad_i18n/README.md) | ✅ |
 | 17 | Performance y DevTools | 🚧 |
 | 18 | Seguridad Móvil y Reporte de Fallos | 🚧 |
 

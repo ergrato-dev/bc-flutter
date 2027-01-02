@@ -42,7 +42,7 @@ codegen() { ! grep -q 'build_runner:' pubspec.yaml || quiet dart run build_runne
 solve() {
   local files
   # En la semana 15 la práctica son los propios tests: también se resuelven los que traen pasos.
-  files=$(find . -name '*.dart' -not -name '*.g.dart' -not -path './.dart_tool/*' -not -path './test/*'
+  files=$(find . -name '*.dart' -not -name '*.g.dart' -not -name 'app_localizations*.dart' -not -path './.dart_tool/*' -not -path './test/*'
     grep -rl '// PASO ' test 2>/dev/null || true)
   xargs sed -i -E -e '/\/\/ Quita esta línea/d' \
     -e '1,/^$/!{/^ *\/\/ (=====|PASO|Descomenta)/!s#^( *)// ?([^/]|$)#\1\2#}' <<<"$files"

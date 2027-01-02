@@ -54,6 +54,7 @@ Flutter 3.44.0.
 | S14 | `flutter_local_notifications` | 23.2.0 | 2026-12-15 | Notificaciones en primer plano |
 | S15 | `mocktail` | 1.0.5 | 2026-04-10 | Dobles de prueba |
 | S15 | `bloc_test` | 10.0.2 | 2026-12-07 | Pruebas de Cubit y Bloc |
+| S16 | `intl` | 0.20.3 | 2026-06-25 | Plurales, fechas y monedas. `flutter_localizations` exige esta serie |
 
 `flutter_test`, `integration_test` y `flutter_localizations` vienen con el SDK y no llevan versión propia.
 `sqflite` y `firebase_auth` aparecen solo en la teoría.
